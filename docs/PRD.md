@@ -66,7 +66,7 @@ Every lesson opens with a one-sentence hook, ends with a three-line recap, and u
 
 1. **Commit (ChoiceQuestion + confidence).** A small hospital has about 10 births a day, a large one about 100. Over a year, which records more days when more than 60% of babies are boys: small, large, or about the same?
 2. **Simulate (SampleExplorer).** Simulate 365 days for each hospital (p = 0.5) as two dot plots of daily share of boys, days above 60% highlighted.
-3. **Reconcile.** Expected: about 63 days for the small hospital, about 6 for the large one (exact probabilities 0.172 and 0.018).
+3. **Reconcile.** Expected: about 63 days for the small hospital, about 6 for the large one (probabilities rounded to 0.172 and 0.018).
 4. **Explore (SampleExplorer with slider + PredictChoice).** Before moving the births-per-day slider (5 to 500), predict whether the spread gets narrower, stays the same, or gets wider.
 5. **Explain (ChoiceQuestion).**
 6. **Transfer (ChoiceQuestion, 3 items).** Counties with the highest *and* lowest cancer rates are mostly small; a restaurant with 3 reviews averaging 5.0 vs one with 400 averaging 4.7; the top-scoring schools are disproportionately small.
@@ -377,8 +377,8 @@ A client-only React app built by Vite into static files and deployed to GitHub P
 | --- | --- | --- |
 | `rng` | `createRng(seed)`, `deriveSeed(base, key)` | Same seed gives the same sequence |
 | `coin` | `flips`, `longestRun`, `simulateLongestRuns` | P(longest run ≥ 4 in 30 flips) ≈ 0.900; ≥ 5 ≈ 0.625 (exact, by recursion) |
-| `binomial` | `pmf`, `tailAtLeast`, `sample` | P(X ≥ 7 of 10) = 0.1719; P(X ≥ 61 of 100) ≈ 0.0176 |
-| `samples` | `simulateDailyShares(n, days, p)` | Mean days above 60% ≈ 63 (n = 10) and ≈ 6 (n = 100) over 365 days |
+| `binomial` | `pmf`, `tailAtLeast`, `sample` | P(X ≥ 7 of 10) ≈ 0.1719; P(X ≥ 61 of 100) ≈ 0.0176 |
+| `samples` | `simulateDailyShares(n, days, p, seed)` | Mean days above 60% ≈ 63 (n = 10) and ≈ 6 (n = 100) over 365 days |
 | `conditional` | `fromTable(counts)` | 160/200, 160/280, 160/1,000 for the lesson 3 table |
 | `bayes` | `naturalFrequencies({ population, prevalence, sensitivity, falsePositiveRate })` | 9 and 89 of 1,000 (lesson 4); 180 and 72 at 1 in 5; 19 of 68; 4 of 14 |
 | `calibration` | `bucketByConfidence(results)` | Correct counts per level |

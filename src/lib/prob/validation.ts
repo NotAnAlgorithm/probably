@@ -4,3 +4,10 @@ export function assertCount(count: number, label: string): void {
     throw new RangeError(`${label} must be a nonnegative safe integer.`);
   }
 }
+
+/** Checks that a probability is a finite number between zero and one. */
+export function assertProbability(probability: number, label: string): void {
+  if (!(probability >= 0 && probability <= 1)) {
+    throw new RangeError(`${label} must be between zero and one.`);
+  }
+}
