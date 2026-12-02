@@ -1,0 +1,52 @@
+:root {
+  /* Surfaces and text */
+  --paper: #f6f7f5;
+  --stage: #eceff0;
+  --ink: #1b2b4b;
+  --ink-muted: #5a6475;
+  --rule: #d8dde3;
+
+  /* Data and focus */
+  --dot: #c3cad3;
+  --has: #d55e00;
+  --positive: #0072b2;
+  --correct: #007a5a;
+  --focus: #0072b2;
+
+  /* Typography */
+  --font: "Atkinson Hyperlegible Next", "Public Sans", system-ui, sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1.125rem;
+  --text-md: 1.375rem;
+  --text-lg: 1.75rem;
+  --text-xl: 2.25rem;
+  --text-figure: 2.75rem;
+  --leading-body: 1.55;
+  --measure: 64ch;
+
+  /* Spacing and shape */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-control: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12161c;
+    --stage: #1a1f27;
+    --ink: #e6e9ee;
+    --ink-muted: #a3acb9;
+    --rule: #2e3541;
+    --dot: #4a5361;
+    --has: #f0793a;
+    --positive: #56b4e9;
+    --correct: #3fbf9b;
+    --focus: #56b4e9;
+  }
+}
