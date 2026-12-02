@@ -453,7 +453,7 @@ Nine milestones, each ending in something deployed and usable. The flagship less
 - [x] Vite + React + TypeScript (strict) scaffold, ESLint, Prettier, Vitest
 - [x] `tokens.css`, `base.css`, self-hosted font, light and dark themes
 - [x] Layout shell, hash router, placeholder landing page
-- [ ] `deploy.yml` builds, tests and publishes to GitHub Pages
+- [x] `deploy.yml` builds, tests and publishes to GitHub Pages
 - [x] `AGENTS.md`, `README.md`, `LICENSE`, `LICENSE-CONTENT`, `ATTRIBUTION.md`, `docs/PRD.md`
 
 Done when: the placeholder page is live at the Pages URL and CI is green.

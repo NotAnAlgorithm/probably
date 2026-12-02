@@ -2,7 +2,7 @@
 
 **Thinking in chances** is a free pilot of five interactive lessons on chance, conditional probability, and base rates. Each lesson asks you to make a prediction, test it by building a representation or running a simulation, and apply what you learned in a new context.
 
-The foundation currently serves a placeholder landing page. See the [PRD](docs/PRD.md) for the build plan and [research notes](docs/RESEARCH.md) for the learning design.
+The [GitHub Pages site](https://notanalgorithm.github.io/probably/#/) currently shows the placeholder landing page. See the [PRD](docs/PRD.md) for the build plan and [research notes](docs/RESEARCH.md) for the learning design.
 
 ## Run locally
 
@@ -31,7 +31,7 @@ Vite writes the static site to `dist/`. Use the URL printed by `npm run preview`
 ## Deploy to GitHub Pages
 
 1. In the GitHub repository, open **Settings → Pages** and select **GitHub Actions** as the publishing source. [GitHub Pages setup guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow)
-2. Once `.github/workflows/deploy.yml` is in place, push to `main`. The workflow installs dependencies, runs lint, type-checking and tests, builds `dist/`, and publishes after the checks pass.
+2. Push to `main`. The [deployment workflow](.github/workflows/deploy.yml) installs dependencies, runs lint, type-checking, tests and formatting checks, then builds and publishes `dist/`.
 3. Open the Pages URL from the successful deployment in the **Actions** tab.
 
 ## Add a lesson
