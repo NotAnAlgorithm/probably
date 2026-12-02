@@ -460,8 +460,8 @@ Done when: the placeholder page is live at the Pages URL and CI is green.
 
 ### M1. Probability library
 
-- [ ] `rng`, `coin`, `binomial`, `samples`, `conditional`, `bayes`, `calibration` with tests
-- [ ] Tests reproduce every number in the section 6 table
+- [x] `rng`, `coin`, `binomial`, `samples`, `conditional`, `bayes`, `calibration` with tests
+- [x] Tests reproduce every number in the section 6 table
 
 Done when: tests pass and each module has a doc comment explaining what it computes.
 
