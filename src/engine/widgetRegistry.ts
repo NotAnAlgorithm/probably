@@ -10,6 +10,16 @@ import {
   predictSliderSchema,
   predictValueSchema,
 } from "../widgets/PredictSlider";
+import {
+  RevealCompare,
+  revealCompareSchema,
+  revealValueSchema,
+} from "../widgets/RevealCompare";
+import {
+  StatementSet,
+  statementSetSchema,
+  statementValueSchema,
+} from "../widgets/StatementSet";
 import type { JsonValue, WidgetProps } from "./widgetTypes";
 
 export interface WidgetReference {
@@ -42,6 +52,22 @@ export function defineWidget<Config, Value extends JsonValue>(
 }
 
 export const widgetRegistry = {
+  "reveal-compare": defineWidget(
+    revealCompareSchema,
+    revealValueSchema,
+    RevealCompare,
+    (config) => [
+      {
+        stepId: config.predictionFrom,
+        type: config.mode === "numeric" ? "predict-slider" : "choice",
+      },
+    ],
+  ),
+  "statement-set": defineWidget(
+    statementSetSchema,
+    statementValueSchema,
+    StatementSet,
+  ),
   choice: defineWidget(choiceSchema, choiceValueSchema, ChoiceQuestion),
   "predict-slider": defineWidget(
     predictSliderSchema,

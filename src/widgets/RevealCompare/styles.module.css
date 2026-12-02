@@ -1,0 +1,61 @@
+.scale {
+  display: grid;
+  justify-self: stretch;
+  gap: var(--space-2);
+  padding-inline: var(--space-2);
+}
+
+.track {
+  position: relative;
+  block-size: var(--space-4);
+}
+
+.track::before {
+  position: absolute;
+  inset-block-start: calc(50% - 1px);
+  inset-inline: 0;
+  block-size: 2px;
+  background: var(--ink-muted);
+  content: "";
+}
+
+.marker {
+  position: absolute;
+  inset-inline-start: var(--position);
+  inset-block-start: 50%;
+  inline-size: var(--space-4);
+  block-size: var(--space-4);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--stage);
+  transform: translate(-50%, -50%);
+}
+
+.marker[data-kind="actual"] {
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.marker[data-animate="true"] {
+  animation: arrive 700ms ease-in-out both;
+}
+
+@keyframes arrive {
+  from {
+    inset-inline-start: 0;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker[data-animate="true"] {
+    animation: none;
+  }
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}

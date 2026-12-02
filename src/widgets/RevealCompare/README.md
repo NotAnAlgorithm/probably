@@ -1,0 +1,8 @@
+# RevealCompare
+
+Compare an earlier prediction with the answer, then continue.
+
+- `predictionFrom` identifies an earlier prediction. In `numeric` mode, set `min`, `max`, `actual`, `unit`, and range-based `feedback`.
+- In `choice` mode, provide labelled `options`, the correct option ID as `actual`, and option-based `feedback`.
+
+Both values are always available as text. The ring marks the learner’s guess and the square marks the answer. The markers move once when introduced and appear immediately with reduced motion.
