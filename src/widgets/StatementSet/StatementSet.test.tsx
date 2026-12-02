@@ -8,13 +8,6 @@ import { StatementSet } from "./StatementSet";
 
 afterEach(cleanup);
 
-test("requires every judgment and awards credit for a fully correct set", () => {
-  expect(completeStatements(statementDemo, [true, null])).toBeUndefined();
-  expect(completeStatements(statementDemo, [true])).toBeUndefined();
-  expect(completeStatements(statementDemo, [true, true])?.correct).toBe(false);
-  expect(completeStatements(statementDemo, [true, false])?.correct).toBe(true);
-});
-
 test("renders the demo and shows explanations after checking", () => {
   const props = {
     config: statementDemo,

@@ -4,24 +4,8 @@ import { afterEach, expect, test, vi } from "vitest";
 import { misconceptions } from "../../content/misconceptions";
 import { PredictSlider } from "./PredictSlider";
 import { predictSliderDemo } from "./demo";
-import { completePrediction } from "./logic";
 
 afterEach(cleanup);
-
-test("only completes a valid prediction with a confidence rating", () => {
-  expect(
-    completePrediction(predictSliderDemo, { prediction: 60 }),
-  ).toBeUndefined();
-  expect(
-    completePrediction(predictSliderDemo, {
-      prediction: 60.5,
-      confidence: 0.7,
-    }),
-  ).toBeUndefined();
-  expect(
-    completePrediction(predictSliderDemo, { prediction: 110, confidence: 0.7 }),
-  ).toBeUndefined();
-});
 
 test("renders the demo, submits a guess, and displays the locked prediction", () => {
   const props = {

@@ -7,3 +7,5 @@ Choose one option and submit it. When required, the learner also rates their con
 - `feedbackMode` is immediate by default. Commit steps defer correctness to reconcile automatically. Use `deferred` when the standalone widget also needs to withhold feedback.
 
 The options and confidence levels are native radio groups. The locked answer stays readable after submission.
+
+![A single-choice question with a confidence picker](gallery.png)

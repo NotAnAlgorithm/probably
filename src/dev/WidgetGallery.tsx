@@ -1,0 +1,76 @@
+import { useState } from "react";
+import { misconceptions } from "../content/misconceptions";
+import type { JsonValue, WidgetConfig, WidgetResult } from "../engine/types";
+import { useReducedMotion } from "../engine/useReducedMotion";
+import { widgetRegistry } from "../engine/widgetRegistry";
+import { Button } from "../ui/Button";
+import { StepFrame } from "../ui/StepFrame";
+import { choiceDemo } from "../widgets/ChoiceQuestion/demo";
+import { predictSliderDemo } from "../widgets/PredictSlider/demo";
+import { revealDemo, revealDemoResults } from "../widgets/RevealCompare/demo";
+import { statementDemo } from "../widgets/StatementSet/demo";
+
+type Demo = WidgetConfig & {
+  name: string;
+  results?: Record<string, WidgetResult>;
+};
+const demos: readonly Demo[] = [
+  { type: "choice", name: "Choice question", config: choiceDemo },
+  {
+    type: "predict-slider",
+    name: "Prediction slider",
+    config: predictSliderDemo,
+  },
+  {
+    type: "reveal-compare",
+    name: "Reveal comparison",
+    config: revealDemo,
+    results: revealDemoResults,
+  },
+  { type: "statement-set", name: "Statement set", config: statementDemo },
+];
+
+function InteractiveWidget({ demo }: { demo: Demo }) {
+  const [value, setValue] = useState<JsonValue>();
+  const [result, setResult] = useState<WidgetResult>();
+  const reducedMotion = useReducedMotion();
+
+  return widgetRegistry[demo.type].render(demo.config, {
+    value,
+    result,
+    locked: result?.complete ?? false,
+    onChange: setValue,
+    onComplete: setResult,
+    context: {
+      results: demo.results ?? {},
+      seed: 42,
+      reducedMotion,
+      misconceptions,
+    },
+  });
+}
+
+function Preview({ demo }: { demo: Demo }) {
+  const [revision, setRevision] = useState(0);
+  return (
+    <>
+      <StepFrame prompt={demo.name} stage>
+        <InteractiveWidget key={revision} demo={demo} />
+      </StepFrame>
+      <Button onClick={() => setRevision((count) => count + 1)}>
+        Reset {demo.name.toLowerCase()} demo
+      </Button>
+    </>
+  );
+}
+
+export default function WidgetGallery() {
+  return (
+    <>
+      <h1>Widget gallery</h1>
+      {demos.map((demo) => (
+        <Preview key={demo.type} demo={demo} />
+      ))}
+    </>
+  );
+}

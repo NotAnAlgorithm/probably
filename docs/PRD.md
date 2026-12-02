@@ -467,12 +467,12 @@ Done when: tests pass and each module has a doc comment explaining what it compu
 
 ### M2. Lesson engine and core widgets
 
-- [ ] Types, zod schemas, widget registry, `LessonPlayer`, `StepRenderer`, gating, locking, storage
-- [ ] UI primitives and `PhaseProgress`
-- [ ] Widgets: ChoiceQuestion, PredictSlider, RevealCompare, StatementSet
-- [ ] Widget gallery at `#/dev/widgets`
-- [ ] Lesson validation suite
-- [ ] A throwaway three-step sample lesson that exercises all of the above
+- [x] Types, zod schemas, widget registry, `LessonPlayer`, `StepRenderer`, gating, locking, storage
+- [x] UI primitives and `PhaseProgress`
+- [x] Widgets: ChoiceQuestion, PredictSlider, RevealCompare, StatementSet
+- [x] Widget gallery at `#/dev/widgets`
+- [x] Lesson validation suite
+- [x] A throwaway three-step sample lesson with PredictSlider, RevealCompare, and ChoiceQuestion. StatementSet is exercised in the gallery
 
 Done when: the sample lesson can be completed, reloaded mid-way and resumed, by mouse and by keyboard.
 

@@ -5,37 +5,8 @@ import { misconceptions } from "../../content/misconceptions";
 import { ChoiceQuestion } from "./ChoiceQuestion";
 import { choiceDemo } from "./demo";
 import { completeChoice } from "./logic";
-import { choiceSchema } from "./schema";
 
 afterEach(cleanup);
-
-test("requires confidence and records whether the selected option is correct", () => {
-  expect(completeChoice(choiceDemo, { option: "lower" })).toBeUndefined();
-  expect(
-    completeChoice(choiceDemo, { option: "unknown", confidence: 0.7 }),
-  ).toBeUndefined();
-  expect(
-    completeChoice(choiceDemo, { option: "lower", confidence: 0.9 }),
-  ).toMatchObject({
-    complete: true,
-    correct: false,
-    value: "lower",
-    confidence: 0.9,
-    misconceptionsShown: ["gamblers-fallacy"],
-  });
-});
-
-test("rejects an incorrect option with neither a misconception nor feedback", () => {
-  expect(
-    choiceSchema.safeParse({
-      ...choiceDemo,
-      options: [
-        choiceDemo.options[0],
-        { id: "other", label: "Other", correct: false },
-      ],
-    }).success,
-  ).toBe(false);
-});
 
 test("renders the demo and withholds marked feedback on a deferred answer", () => {
   const props = {

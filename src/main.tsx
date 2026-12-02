@@ -11,10 +11,26 @@ if (!root) {
   throw new Error("Missing application root.");
 }
 
-createRoot(root).render(
-  <StrictMode>
-    <HashRouter>
-      <App />
-    </HashRouter>
-  </StrictMode>,
-);
+const app = createRoot(root);
+const render = () =>
+  app.render(
+    <StrictMode>
+      <HashRouter>
+        <App />
+      </HashRouter>
+    </StrictMode>,
+  );
+
+if (import.meta.env.DEV) {
+  void import("./content/course")
+    .then(({ validateCourse }) => {
+      validateCourse();
+      render();
+    })
+    .catch((error: unknown) => {
+      root.textContent = error instanceof Error ? error.message : String(error);
+      console.error(error);
+    });
+} else {
+  render();
+}

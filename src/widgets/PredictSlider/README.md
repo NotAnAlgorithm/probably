@@ -6,3 +6,5 @@ Capture a numeric prediction and confidence before showing a result.
 - `label` names the slider and `unit` labels the displayed value.
 
 The native range input supports arrow keys. Hold Shift to move ten steps. The displayed value is also available to screen readers, and the learner selects confidence through a labeled radio group.
+
+![A prediction slider with confidence options](gallery.png)

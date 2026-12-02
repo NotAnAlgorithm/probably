@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL Vite prints. The course landing route is `#/`.
+Open the URL Vite prints. The course landing route is `#/`. Open `#/learn/sample` for the three-step sample and `#/dev/widgets` for the development widget gallery.
 
 ## Check and build
 
@@ -36,7 +36,7 @@ Vite writes the static site to `dist/`. Use the URL printed by `npm run preview`
 
 ## Add a lesson
 
-Lesson authoring starts with the engine in M2. Follow the PRD’s [content model](docs/PRD.md#3-lesson-engine-and-content-model) and [engineering conventions](docs/PRD.md#7-engineering-conventions).
+Follow the PRD’s [content model](docs/PRD.md#3-lesson-engine-and-content-model) and [engineering conventions](docs/PRD.md#7-engineering-conventions).
 
 1. Define a typed lesson in `src/content/lessons/<slug>.ts` with a title, hook, estimated minutes, seed, misconception IDs, steps, and a three-line recap.
 2. Add the lesson to `src/content/course.ts` and use misconception IDs from `src/content/misconceptions.ts`. Cross-step references must point to earlier steps in the lesson.
