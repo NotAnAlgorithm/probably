@@ -450,7 +450,7 @@ Nine milestones, each ending in something deployed and usable. The flagship less
 
 ### M0. Foundation
 
-- [ ] Vite + React + TypeScript (strict) scaffold, ESLint, Prettier, Vitest
+- [x] Vite + React + TypeScript (strict) scaffold, ESLint, Prettier, Vitest
 - [ ] `tokens.css`, `base.css`, self-hosted font, light and dark themes
 - [ ] Layout shell, hash router, placeholder landing page
 - [ ] `deploy.yml` builds, tests and publishes to GitHub Pages
