@@ -1,0 +1,47 @@
+.column {
+  inline-size: min(880px, 100% - 2 * 20px);
+  margin-inline: auto;
+}
+
+.header {
+  border-block-end: 1px solid var(--rule);
+}
+
+.headerContent {
+  position: relative;
+  padding-block: var(--space-2);
+}
+
+.homeLink,
+.skipLink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+}
+
+.homeLink {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skipLink {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: 0;
+  z-index: 1;
+  padding-inline: var(--space-3);
+  background-color: var(--paper);
+}
+
+.skipLink:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.main {
+  padding-block: clamp(var(--space-6), 8vw, var(--space-8)) var(--space-8);
+}
+
+.main > :first-child {
+  margin-block-start: 0;
+}
