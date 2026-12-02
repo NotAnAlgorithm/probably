@@ -1,5 +1,15 @@
 import { createElement, type ComponentType } from "react";
 import type { z } from "zod";
+import {
+  ChoiceQuestion,
+  choiceSchema,
+  choiceValueSchema,
+} from "../widgets/ChoiceQuestion";
+import {
+  PredictSlider,
+  predictSliderSchema,
+  predictValueSchema,
+} from "../widgets/PredictSlider";
 import type { JsonValue, WidgetProps } from "./widgetTypes";
 
 export interface WidgetReference {
@@ -31,7 +41,14 @@ export function defineWidget<Config, Value extends JsonValue>(
   };
 }
 
-export const widgetRegistry = {};
+export const widgetRegistry = {
+  choice: defineWidget(choiceSchema, choiceValueSchema, ChoiceQuestion),
+  "predict-slider": defineWidget(
+    predictSliderSchema,
+    predictValueSchema,
+    PredictSlider,
+  ),
+};
 
 type Registry = typeof widgetRegistry;
 export type WidgetConfig = {

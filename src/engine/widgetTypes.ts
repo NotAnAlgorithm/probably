@@ -6,6 +6,8 @@ import type {
 } from "../content/misconceptions";
 import { confidenceLevels } from "../lib/prob/calibration";
 
+import type { Phase } from "./schema";
+
 export type { Confidence } from "../lib/prob/calibration";
 export const misconceptionIdSchema = z.custom<MisconceptionId>(
   (value) => typeof value === "string" && isMisconceptionId(value),
@@ -45,6 +47,7 @@ export interface WidgetContext {
   results: Readonly<Partial<Record<string, Readonly<WidgetResult>>>>;
   seed: number;
   reducedMotion: boolean;
+  phase?: Phase;
   misconceptions: Readonly<Record<MisconceptionId, MisconceptionFeedback>>;
 }
 

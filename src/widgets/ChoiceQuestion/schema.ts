@@ -1,0 +1,54 @@
+import { z } from "zod";
+import {
+  confidenceSchema,
+  misconceptionIdSchema,
+} from "../../engine/widgetTypes";
+
+const text = z.string().trim().min(1);
+const option = z
+  .object({
+    id: text,
+    label: text,
+    correct: z.boolean(),
+    misconception: misconceptionIdSchema.optional(),
+    feedback: text.optional(),
+  })
+  .refine(
+    ({ correct, misconception, feedback }) =>
+      correct || Boolean(misconception || feedback),
+    {
+      message: "An incorrect choice needs feedback or a misconception",
+      path: ["feedback"],
+    },
+  );
+
+export const choiceSchema = z
+  .object({
+    label: text,
+    options: z.array(option).min(2),
+    requireConfidence: z.boolean().optional(),
+    feedbackMode: z.enum(["immediate", "deferred"]).optional(),
+  })
+  .superRefine(({ options }, context) => {
+    if (options.filter(({ correct }) => correct).length !== 1) {
+      context.addIssue({
+        code: "custom",
+        path: ["options"],
+        message: "A single-choice question needs exactly one correct choice",
+      });
+    }
+    if (new Set(options.map(({ id }) => id)).size !== options.length) {
+      context.addIssue({
+        code: "custom",
+        path: ["options"],
+        message: "Option IDs must be unique",
+      });
+    }
+  });
+
+export const choiceValueSchema = z.object({
+  option: text.optional(),
+  confidence: confidenceSchema.optional(),
+});
+export type ChoiceConfig = z.infer<typeof choiceSchema>;
+export type ChoiceValue = z.infer<typeof choiceValueSchema>;

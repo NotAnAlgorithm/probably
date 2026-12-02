@@ -1,0 +1,23 @@
+.stack {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.stack > * {
+  max-inline-size: 100%;
+}
+
+.stack > p {
+  margin: 0;
+}
+
+.stretch {
+  justify-self: stretch;
+}
+
+.figure {
+  font-size: var(--text-figure);
+  font-weight: 700;
+  line-height: 1.2;
+}
