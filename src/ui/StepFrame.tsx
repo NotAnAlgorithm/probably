@@ -3,10 +3,12 @@ import styles from "./controls.module.css";
 
 export function StepFrame({
   prompt,
+  id,
   stage,
   children,
 }: {
   prompt?: string;
+  id?: string;
   stage?: boolean;
   children: ReactNode;
 }) {
@@ -14,6 +16,8 @@ export function StepFrame({
   return (
     <section
       className={styles.step}
+      id={id}
+      tabIndex={id ? -1 : undefined}
       aria-labelledby={prompt ? label : undefined}
     >
       {prompt && <h2 id={label}>{prompt}</h2>}

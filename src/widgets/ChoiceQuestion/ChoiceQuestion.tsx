@@ -75,9 +75,7 @@ export function ChoiceQuestion({
         disabled={!submission}
         onClick={() => submission && onComplete(submission)}
       >
-        {config.feedbackMode === "deferred"
-          ? "Lock in my answer"
-          : "Check my answer"}
+        {deferred ? "Lock in my answer" : "Check my answer"}
       </Button>
     </div>
   );
