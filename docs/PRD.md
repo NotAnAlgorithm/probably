@@ -383,7 +383,7 @@ A client-only React app built by Vite into static files and deployed to GitHub P
 | `bayes` | `naturalFrequencies({ population, prevalence, sensitivity, falsePositiveRate })` | 9 and 89 of 1,000 (lesson 4); 180 and 72 at 1 in 5; 19 of 68; 4 of 14 |
 | `calibration` | `bucketByConfidence(results)` | Correct counts per level |
 
-Rounding rule for `bayes`: round each group to whole people, then compute the displayed share from the rounded counts, so the picture and the percent always agree.
+Rounding rule for `bayes`: round the number with the condition, use the remainder for the other group, then round the positive count within each group. Compute the displayed share from the rounded positive counts, so the picture and the percent always agree.
 
 **Deployment.** Vite `base` set to the repository name. `deploy.yml` runs install, lint, type-check, tests and build on every push to `main`, then publishes with the official Pages actions (`upload-pages-artifact`, `deploy-pages`). A failed check blocks the deploy.
 
