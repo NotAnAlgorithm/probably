@@ -57,13 +57,16 @@
 }
 
 .field input[aria-invalid="true"] {
-  border-width: 2px;
-  border-color: var(--ink);
+  border: 2px dashed var(--ink);
 }
 
 .error,
 .derived {
   color: var(--ink-muted);
+}
+
+.error strong {
+  color: var(--ink);
 }
 
 .result {

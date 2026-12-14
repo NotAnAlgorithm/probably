@@ -85,7 +85,7 @@ export function FrequencyTree({
         />
         {error && (
           <p id={`${inputId}-error`} className={styles.error}>
-            {error}
+            <strong>Incorrect.</strong> {error}
           </p>
         )}
       </div>

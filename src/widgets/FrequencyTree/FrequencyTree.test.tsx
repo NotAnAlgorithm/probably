@@ -63,8 +63,16 @@ test("checks the demo, focuses the first error and lays out all four leaves afte
   const field = entry("Without the condition", "Tested positive");
   expect(document.activeElement).toBe(field);
   expect(field.getAttribute("aria-invalid")).toBe("true");
+  const feedback = document.getElementById(
+    field.getAttribute("aria-describedby")!,
+  );
+  expect(feedback?.textContent).toBe(
+    "Incorrect. Check this count against the crowd.",
+  );
   expect(screen.getByText("Check this count against the crowd.")).toBeDefined();
   fireEvent.change(field, { target: { value: "89" } });
+  expect(field.hasAttribute("aria-invalid")).toBe(false);
+  expect(screen.queryByText("Incorrect.")).toBeNull();
   expect(screen.queryByText("9 out of 98")).toBeNull();
   fireEvent.click(button("Check counts"));
   expect(screen.getByText("9 out of 98")).toBeDefined();
