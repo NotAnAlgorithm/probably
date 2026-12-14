@@ -6,6 +6,7 @@ import { misconceptions } from "../../content/misconceptions";
 import type { WidgetResult } from "../../engine/types";
 import { prevalenceExplorerDemo } from "./demo";
 import { prevalenceScale } from "./logic";
+import { prevalenceStep } from "./schema";
 import { PrevalenceExplorer } from "./PrevalenceExplorer";
 import type { PrevalenceValue } from "./schema";
 
@@ -53,7 +54,7 @@ test("the demo locks a prediction, updates the same crowd, and checks it at the 
   ).toBe(true);
 
   const dot = container.querySelector('[data-person-id="42"]');
-  const target = prevalenceScale(5).indexOf(5);
+  const target = prevalenceScale(5).indexOf(5) * prevalenceStep;
   fireEvent.change(slider, { target: { value: String(target) } });
   expect(slider.getAttribute("aria-valuetext")).toBe("1 in 5");
   expect(container.querySelector('[data-person-id="42"]')).toBe(dot);
@@ -62,6 +63,12 @@ test("the demo locks a prediction, updates the same crowd, and checks it at the 
     screen.getByRole("status", { name: "Test results" }).textContent,
   ).toContain("180 true positives and 72 false positives.");
   expect(screen.getByText("60%")).toBeDefined();
+
+  fireEvent.change(slider, { target: { value: "99.75" } });
+  expect(slider.getAttribute("aria-valuetext")).toBe("1 in 2.03");
+  expect(
+    screen.getByRole("status", { name: "Test results" }).textContent,
+  ).toContain("492 of 1,000");
 
   fireEvent.change(slider, { target: { value: "0" } });
   expect(screen.getByText(/At 1 in 5, 71.4%/)).toBeDefined();

@@ -6,12 +6,14 @@ import { Slider } from "../../ui/Slider";
 import widgetStyles from "../widget.module.css";
 import {
   crowdFor,
+  denominatorAt,
   exploreAt,
   frequenciesAt,
   prevalenceScale,
   startExploring,
 } from "./logic";
 import {
+  prevalenceStep,
   prevalenceValueSchema,
   type PrevalenceConfig,
   type PrevalenceValue,
@@ -23,7 +25,11 @@ const percent = new Intl.NumberFormat("en", {
   style: "percent",
   maximumFractionDigits: 1,
 });
-const oneIn = (denominator: number) => `1 in ${number.format(denominator)}`;
+const denominatorFormat = new Intl.NumberFormat("en", {
+  maximumFractionDigits: 2,
+});
+const oneIn = (denominator: number) =>
+  `1 in ${denominatorFormat.format(denominator)}`;
 
 // Numeric labels stay in sync with the count used to make the crowd.
 export function PrevalenceExplorer({
@@ -86,7 +92,7 @@ export function PrevalenceExplorer({
   }
 
   const position = state.position;
-  const denominator = scale[position];
+  const denominator = denominatorAt(scale, position);
   const totals = frequenciesAt(config, denominator);
   const ratio = totals.chanceGivenPositive;
   const comparison =
@@ -101,11 +107,11 @@ export function PrevalenceExplorer({
           <Slider
             label="How common is the condition?"
             min={0}
-            max={scale.length - 1}
-            step={1}
+            max={100}
+            step={prevalenceStep}
             unit=""
             value={position}
-            formatValue={(index) => oneIn(scale[index])}
+            formatValue={(position) => oneIn(denominatorAt(scale, position))}
             onChange={(index) =>
               onChange(exploreAt(state, index, scale, config.predictAt))
             }
