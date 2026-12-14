@@ -1,14 +1,8 @@
-import type { CrowdPerson } from "../../ui/crowdLayout";
+import { crowdFromAttributes, type CrowdPerson } from "../../ui/crowdLayout";
 import type { IconArrayConfig } from "./schema";
 
 export function peopleFor({ n, attributes }: IconArrayConfig): CrowdPerson[] {
-  const has = new Set(attributes.has);
-  const positive = new Set(attributes.positive);
-  return Array.from({ length: n }, (_, id) => ({
-    id,
-    has: has.has(id),
-    positive: positive.has(id),
-  }));
+  return crowdFromAttributes(n, attributes);
 }
 
 export function countAttributes(people: readonly CrowdPerson[]) {

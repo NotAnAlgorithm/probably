@@ -52,3 +52,12 @@
   block-size: 22px;
   flex: none;
 }
+
+.grid[data-paintable="true"] {
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.paintSurface {
+  fill: transparent;
+}

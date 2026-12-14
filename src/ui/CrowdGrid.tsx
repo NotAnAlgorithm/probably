@@ -1,4 +1,6 @@
+import { useRef, type PointerEvent } from "react";
 import {
+  cellsAlongStroke,
   layoutCrowd,
   type CrowdAttribute,
   type CrowdPerson,
@@ -7,30 +9,86 @@ import styles from "./CrowdGrid.module.css";
 
 const pitch = 22;
 
+interface CrowdPainting {
+  eligible: ReadonlySet<number>;
+  onStroke: (ids: number[], start: boolean) => void;
+}
+
 export function CrowdGrid({
   people,
   groupBy,
   grouped = false,
   highlight,
   animate = false,
+  painting,
 }: {
   people: readonly CrowdPerson[];
   groupBy?: CrowdAttribute;
   grouped?: boolean;
   highlight?: CrowdAttribute;
   animate?: boolean;
+  painting?: CrowdPainting;
 }) {
+  const stroke = useRef<{ pointerId: number; slot: number } | null>(null);
   if (!people.length) return null;
   const layout = layoutCrowd(people, grouped ? groupBy : undefined);
   const { columns, slots } = layout;
   const rows =
     groupBy && !grouped ? layoutCrowd(people, groupBy).rows : layout.rows;
 
+  function slotAt(event: PointerEvent<SVGSVGElement>) {
+    const transform = event.currentTarget.getScreenCTM();
+    if (!transform) return;
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(
+      transform.inverse(),
+    );
+    const column = Math.floor(point.x / pitch);
+    const row = Math.floor(point.y / pitch);
+    if (column >= 0 && column < columns && row >= 0 && row < rows)
+      return row * columns + column;
+  }
+
+  function end(event: PointerEvent<SVGSVGElement>) {
+    if (stroke.current?.pointerId === event.pointerId) stroke.current = null;
+  }
+
+  const handlers = painting && {
+    onPointerDown(event: PointerEvent<SVGSVGElement>) {
+      if (event.button !== 0 || stroke.current) return;
+      const slot = slotAt(event);
+      if (slot === undefined) return;
+      const person = people[slots.indexOf(slot)];
+      if (!person || !painting.eligible.has(person.id)) return;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      stroke.current = { pointerId: event.pointerId, slot };
+      painting.onStroke([person.id], true);
+    },
+    onPointerMove(event: PointerEvent<SVGSVGElement>) {
+      const current = stroke.current;
+      if (!current || current.pointerId !== event.pointerId) return;
+      const slot = slotAt(event);
+      if (slot === undefined || slot === current.slot) return;
+      const ids = cellsAlongStroke(current.slot, slot, columns).flatMap(
+        (cell) => {
+          const person = people[slots.indexOf(cell)];
+          return person && painting.eligible.has(person.id) ? [person.id] : [];
+        },
+      );
+      current.slot = slot;
+      if (ids.length) painting.onStroke(ids, false);
+    },
+    onPointerUp: end,
+    onPointerCancel: end,
+    onLostPointerCapture: end,
+  };
+
   return (
     <svg
       className={styles.grid}
       viewBox={`0 0 ${columns * pitch} ${rows * pitch}`}
       aria-hidden="true"
+      data-paintable={painting ? "true" : undefined}
+      {...handlers}
     >
       {people.map((person, index) => {
         const slot = slots[index];
@@ -42,7 +100,12 @@ export function CrowdGrid({
             className={styles.person}
             data-person-id={person.id}
             data-animate={animate ? "true" : undefined}
-            data-dimmed={highlight && !person[highlight] ? "true" : undefined}
+            data-dimmed={
+              (painting && !painting.eligible.has(person.id)) ||
+              (highlight && !person[highlight])
+                ? "true"
+                : undefined
+            }
             style={{ transform: `translate(${x}px, ${y}px)` }}
           >
             {person.has ? (
@@ -61,6 +124,13 @@ export function CrowdGrid({
           </g>
         );
       })}
+      {painting && (
+        <rect
+          className={styles.paintSurface}
+          width={columns * pitch}
+          height={rows * pitch}
+        />
+      )}
     </svg>
   );
 }

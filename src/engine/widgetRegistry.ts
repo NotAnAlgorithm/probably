@@ -11,6 +11,11 @@ import {
   iconArrayValueSchema,
 } from "../widgets/IconArray";
 import {
+  IconArrayBuilder,
+  builderSchema,
+  builderValueSchema,
+} from "../widgets/IconArrayBuilder";
+import {
   PredictSlider,
   predictSliderSchema,
   predictValueSchema,
@@ -57,6 +62,11 @@ export function defineWidget<Config, Value extends JsonValue>(
 }
 
 export const widgetRegistry = {
+  "icon-array-builder": defineWidget(
+    builderSchema,
+    builderValueSchema,
+    IconArrayBuilder,
+  ),
   "icon-array": defineWidget(iconArraySchema, iconArrayValueSchema, IconArray),
   "reveal-compare": defineWidget(
     revealCompareSchema,

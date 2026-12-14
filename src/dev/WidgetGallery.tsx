@@ -7,6 +7,7 @@ import { Button } from "../ui/Button";
 import { StepFrame } from "../ui/StepFrame";
 import { choiceDemo } from "../widgets/ChoiceQuestion/demo";
 import { iconArrayDemo } from "../widgets/IconArray/demo";
+import { iconArrayBuilderDemo } from "../widgets/IconArrayBuilder/demo";
 import { predictSliderDemo } from "../widgets/PredictSlider/demo";
 import { revealDemo, revealDemoResults } from "../widgets/RevealCompare/demo";
 import { statementDemo } from "../widgets/StatementSet/demo";
@@ -30,6 +31,11 @@ const demos: readonly Demo[] = [
   },
   { type: "statement-set", name: "Statement set", config: statementDemo },
   { type: "icon-array", name: "Icon array", config: iconArrayDemo },
+  {
+    type: "icon-array-builder",
+    name: "Icon array builder",
+    config: iconArrayBuilderDemo,
+  },
 ];
 
 function InteractiveWidget({ demo }: { demo: Demo }) {

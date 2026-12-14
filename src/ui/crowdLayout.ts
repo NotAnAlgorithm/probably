@@ -6,6 +6,41 @@ export interface CrowdPerson {
   positive: boolean;
 }
 
+export type CrowdAttributes = Record<CrowdAttribute, number[]>;
+
+export function crowdFromAttributes(
+  n: number,
+  attributes: CrowdAttributes,
+): CrowdPerson[] {
+  const has = new Set(attributes.has);
+  const positive = new Set(attributes.positive);
+  return Array.from({ length: n }, (_, id) => ({
+    id,
+    has: has.has(id),
+    positive: positive.has(id),
+  }));
+}
+
+/** Fills cells crossed between pointer events, excluding the starting cell. */
+export function cellsAlongStroke(
+  from: number,
+  to: number,
+  columns: number,
+): number[] {
+  const column = from % columns;
+  const row = Math.floor(from / columns);
+  const across = (to % columns) - column;
+  const down = Math.floor(to / columns) - row;
+  const steps = Math.max(Math.abs(across), Math.abs(down));
+  return Array.from({ length: steps }, (_, index) => {
+    const progress = (index + 1) / steps;
+    return (
+      Math.round(row + down * progress) * columns +
+      Math.round(column + across * progress)
+    );
+  });
+}
+
 /** Assigns slots in a grid while keeping person IDs in their original order. */
 export function layoutCrowd(
   people: readonly CrowdPerson[],

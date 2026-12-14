@@ -1,0 +1,36 @@
+.instructions h3 {
+  margin-block: 0 var(--space-2);
+}
+
+.instructions p,
+.crowd p {
+  margin-block: var(--space-2) 0;
+}
+
+.crowd {
+  justify-self: stretch;
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.count {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.count div,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.count input {
+  inline-size: 7ch;
+  min-block-size: 44px;
+  padding-inline: var(--space-2);
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+}
