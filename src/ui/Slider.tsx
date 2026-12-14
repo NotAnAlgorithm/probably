@@ -7,6 +7,7 @@ interface SliderProps {
   max: number;
   step: number;
   unit: string;
+  formatValue?: (value: number) => string;
   value: number;
   onChange: (value: number) => void;
 }
@@ -17,11 +18,16 @@ export function Slider({
   max,
   step,
   unit,
+  formatValue,
   value,
   onChange,
 }: SliderProps) {
   const id = useId();
-  const display = unit === "%" ? `${value}%` : `${value} ${unit}`.trimEnd();
+  const display = formatValue
+    ? formatValue(value)
+    : unit === "%"
+      ? `${value}%`
+      : `${value} ${unit}`.trimEnd();
 
   return (
     <div className={styles.slider}>

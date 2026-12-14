@@ -1,4 +1,4 @@
-import { useMemo, useRef, type PointerEvent } from "react";
+import { memo, useMemo, useRef, type PointerEvent } from "react";
 import { shuffle } from "../lib/prob/rng";
 import {
   cellsAlongStroke,
@@ -14,6 +14,40 @@ interface CrowdPainting {
   eligible: ReadonlySet<number>;
   onStroke: (ids: number[], start: boolean) => void;
 }
+
+const CrowdMark = memo(function CrowdMark({
+  id,
+  has,
+  positive,
+  x,
+  y,
+  animate,
+  dimmed,
+}: CrowdPerson & { x: number; y: number; animate: boolean; dimmed: boolean }) {
+  return (
+    <g
+      className={styles.person}
+      data-person-id={id}
+      data-animate={animate ? "true" : undefined}
+      data-dimmed={dimmed ? "true" : undefined}
+      style={{ transform: `translate(${x}px, ${y}px)` }}
+    >
+      {has ? (
+        <circle r={5.5} className={styles.has} />
+      ) : (
+        <rect
+          x={-2}
+          y={-2}
+          width={4}
+          height={4}
+          rx={1}
+          className={styles.neutral}
+        />
+      )}
+      {positive && <circle r={8} className={styles.positive} />}
+    </g>
+  );
+});
 
 export function CrowdGrid({
   people,
@@ -108,33 +142,17 @@ export function CrowdGrid({
         const x = ((slot % columns) + 0.5) * pitch;
         const y = (Math.floor(slot / columns) + 0.5) * pitch;
         return (
-          <g
+          <CrowdMark
             key={person.id}
-            className={styles.person}
-            data-person-id={person.id}
-            data-animate={animate ? "true" : undefined}
-            data-dimmed={
+            {...person}
+            x={x}
+            y={y}
+            animate={animate}
+            dimmed={Boolean(
               (painting && !painting.eligible.has(person.id)) ||
-              (highlight && !person[highlight])
-                ? "true"
-                : undefined
-            }
-            style={{ transform: `translate(${x}px, ${y}px)` }}
-          >
-            {person.has ? (
-              <circle r={5.5} className={styles.has} />
-            ) : (
-              <rect
-                x={-2}
-                y={-2}
-                width={4}
-                height={4}
-                rx={1}
-                className={styles.neutral}
-              />
+              (highlight && !person[highlight]),
             )}
-            {person.positive && <circle r={8} className={styles.positive} />}
-          </g>
+          />
         );
       })}
       {painting && (

@@ -26,6 +26,11 @@ import {
   predictValueSchema,
 } from "../widgets/PredictSlider";
 import {
+  PrevalenceExplorer,
+  prevalenceExplorerSchema,
+  prevalenceValueSchema,
+} from "../widgets/PrevalenceExplorer";
+import {
   RevealCompare,
   revealCompareSchema,
   revealValueSchema,
@@ -67,6 +72,11 @@ export function defineWidget<Config, Value extends JsonValue>(
 }
 
 export const widgetRegistry = {
+  "prevalence-explorer": defineWidget(
+    prevalenceExplorerSchema,
+    prevalenceValueSchema,
+    PrevalenceExplorer,
+  ),
   "frequency-tree": defineWidget(
     frequencyTreeSchema,
     frequencyValueSchema,

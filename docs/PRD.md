@@ -478,7 +478,7 @@ Done when: the sample lesson can be completed, reloaded mid-way and resumed, by 
 
 ### M3. Lesson 4: The positive test
 
-- [ ] Widgets: IconArray, IconArrayBuilder, FrequencyTree, PrevalenceExplorer
+- [x] Widgets: IconArray, IconArrayBuilder, FrequencyTree, PrevalenceExplorer
 - [ ] Full lesson content and misconception entries
 - [ ] Design review: screenshots on desktop and phone, light and dark, checked against section 5
 - [ ] Share with 2 or 3 people for first reactions

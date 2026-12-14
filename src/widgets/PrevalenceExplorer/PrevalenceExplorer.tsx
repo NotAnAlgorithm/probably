@@ -1,0 +1,174 @@
+import { useLayoutEffect, useMemo, useRef } from "react";
+import type { WidgetProps } from "../../engine/types";
+import { Button } from "../../ui/Button";
+import { CrowdGrid, CrowdLegend } from "../../ui/CrowdGrid";
+import { Slider } from "../../ui/Slider";
+import widgetStyles from "../widget.module.css";
+import {
+  crowdFor,
+  exploreAt,
+  frequenciesAt,
+  prevalenceScale,
+  startExploring,
+} from "./logic";
+import {
+  prevalenceValueSchema,
+  type PrevalenceConfig,
+  type PrevalenceValue,
+} from "./schema";
+import styles from "./PrevalenceExplorer.module.css";
+
+const number = new Intl.NumberFormat("en");
+const percent = new Intl.NumberFormat("en", {
+  style: "percent",
+  maximumFractionDigits: 1,
+});
+const oneIn = (denominator: number) => `1 in ${number.format(denominator)}`;
+
+// Numeric labels stay in sync with the count used to make the crowd.
+export function PrevalenceExplorer({
+  config,
+  value,
+  context,
+  result,
+  locked,
+  onChange,
+  onComplete,
+}: WidgetProps<PrevalenceConfig, PrevalenceValue>) {
+  const scale = useMemo(
+    () => prevalenceScale(config.predictAt),
+    [config.predictAt],
+  );
+  const saved = prevalenceValueSchema.safeParse(result?.value);
+  const state = saved.success ? saved.data : value;
+  const finished = locked || Boolean(result?.complete);
+  const exploring = state?.phase === "explore";
+  const focusSlider = useRef(false);
+  const controls = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    if (exploring && focusSlider.current) {
+      controls.current?.querySelector("input")?.focus();
+      focusSlider.current = false;
+    }
+  }, [exploring]);
+
+  if (state?.phase !== "explore") {
+    const estimate = state?.estimate ?? 0;
+    return (
+      <div className={widgetStyles.stack}>
+        <p>
+          If <strong>{oneIn(config.predictAt)}</strong> people have the
+          condition, what share of positive tests would be from people who have
+          it?
+        </p>
+        <div className={widgetStyles.stretch}>
+          <Slider
+            label="Your estimate"
+            min={0}
+            max={100}
+            step={1}
+            unit="%"
+            value={estimate}
+            onChange={(next) => onChange({ phase: "predict", estimate: next })}
+          />
+        </div>
+        <Button
+          onClick={() => {
+            focusSlider.current = true;
+            onChange(startExploring(estimate, config.predictAt));
+          }}
+        >
+          Lock in my estimate
+        </Button>
+      </div>
+    );
+  }
+
+  const position = state.position;
+  const denominator = scale[position];
+  const totals = frequenciesAt(config, denominator);
+  const ratio = totals.chanceGivenPositive;
+  const comparison =
+    state.checkedPrediction && denominator !== config.predictAt
+      ? frequenciesAt(config, config.predictAt).chanceGivenPositive
+      : undefined;
+
+  return (
+    <div className={widgetStyles.stack}>
+      {!finished && (
+        <div ref={controls} className={styles.controls}>
+          <Slider
+            label="How common is the condition?"
+            min={0}
+            max={scale.length - 1}
+            step={1}
+            unit=""
+            value={position}
+            formatValue={(index) => oneIn(scale[index])}
+            onChange={(index) =>
+              onChange(exploreAt(state, index, scale, config.predictAt))
+            }
+          />
+          <div className={styles.ends} aria-hidden="true">
+            <span>1 in 1,000</span>
+            <span>1 in 2</span>
+          </div>
+        </div>
+      )}
+      {finished && <p>Prevalence: {oneIn(denominator)}.</p>}
+      <p>
+        Your estimate at {oneIn(config.predictAt)}:{" "}
+        <strong>{state.estimate}%</strong>.
+      </p>
+      {!state.checkedPrediction && (
+        <p>
+          Move the slider to {oneIn(config.predictAt)} to check your estimate.
+        </p>
+      )}
+      {comparison && (
+        <p>
+          {comparison.proportion === null
+            ? `At ${oneIn(config.predictAt)}, nobody tested positive.`
+            : `At ${oneIn(config.predictAt)}, ${percent.format(comparison.proportion)} of people who tested positive had the condition.`}
+        </p>
+      )}
+      <div role="status" aria-label="Test results" className={styles.summary}>
+        {ratio.proportion === null ? (
+          <p>Nobody tested positive.</p>
+        ) : (
+          <>
+            <p>
+              <strong className={widgetStyles.figure}>
+                {number.format(ratio.numerator)} out of{" "}
+                {number.format(ratio.denominator)}
+              </strong>
+            </p>
+            <p>
+              {percent.format(ratio.proportion)} of people who tested positive
+              had the condition.
+            </p>
+          </>
+        )}
+        <p>
+          {number.format(totals.withCondition)} of{" "}
+          {number.format(totals.population)} people have the condition.{" "}
+          {number.format(totals.truePositives)} true positives and{" "}
+          {number.format(totals.falsePositives)} false positives.
+        </p>
+      </div>
+      <div className={styles.crowd}>
+        <CrowdLegend has="With the condition" positive="Tested positive" />
+        <CrowdGrid people={crowdFor(totals)} seed={context.seed} />
+      </div>
+      {!finished && (
+        <Button
+          disabled={!state.checkedPrediction}
+          onClick={() => onComplete({ complete: true, value: state })}
+        >
+          Continue
+        </Button>
+      )}
+    </div>
+  );
+}

@@ -10,6 +10,7 @@ import { frequencyTreeDemo } from "../widgets/FrequencyTree/demo";
 import { iconArrayDemo } from "../widgets/IconArray/demo";
 import { iconArrayBuilderDemo } from "../widgets/IconArrayBuilder/demo";
 import { predictSliderDemo } from "../widgets/PredictSlider/demo";
+import { prevalenceExplorerDemo } from "../widgets/PrevalenceExplorer/demo";
 import { revealDemo, revealDemoResults } from "../widgets/RevealCompare/demo";
 import { statementDemo } from "../widgets/StatementSet/demo";
 
@@ -38,6 +39,11 @@ const demos: readonly Demo[] = [
     config: iconArrayBuilderDemo,
   },
   { type: "frequency-tree", name: "Frequency tree", config: frequencyTreeDemo },
+  {
+    type: "prevalence-explorer",
+    name: "Prevalence explorer",
+    config: prevalenceExplorerDemo,
+  },
 ];
 
 function InteractiveWidget({ demo }: { demo: Demo }) {
