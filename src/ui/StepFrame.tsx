@@ -5,11 +5,15 @@ export function StepFrame({
   prompt,
   id,
   stage,
+  describedBy,
+  after,
   children,
 }: {
   prompt?: string;
   id?: string;
   stage?: boolean;
+  describedBy?: string;
+  after?: ReactNode;
   children: ReactNode;
 }) {
   const label = useId();
@@ -19,9 +23,11 @@ export function StepFrame({
       id={id}
       tabIndex={id ? -1 : undefined}
       aria-labelledby={prompt ? label : undefined}
+      aria-describedby={describedBy}
     >
       {prompt && <h2 id={label}>{prompt}</h2>}
       <div className={stage ? styles.stage : undefined}>{children}</div>
+      {after}
     </section>
   );
 }

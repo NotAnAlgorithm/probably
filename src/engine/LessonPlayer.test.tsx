@@ -128,6 +128,51 @@ test("restores an in-progress answer before submission", () => {
   expect(button("Lock in my answer").disabled).toBe(true);
 });
 
+test("keeps scored feedback visible until Next, including after reload", () => {
+  const [guess] = lesson.steps;
+  if (guess.kind !== "widget" || guess.widget.type !== "choice")
+    throw new Error("Expected a choice question");
+
+  const first = {
+    ...guess,
+    id: "first",
+    phase: "transfer",
+    prompt: "Question 1 of 2",
+    widget: {
+      ...guess.widget,
+      config: { ...guess.widget.config, requireConfidence: false },
+    },
+  } as const;
+  const transferLesson = {
+    ...lesson,
+    steps: [first, { ...first, id: "second", prompt: "Question 2 of 2" }],
+  };
+  const mounted = render(<LessonPlayer lesson={transferLesson} />);
+  fireEvent.click(screen.getByRole("radio", { name: "Heads" }));
+  fireEvent.click(button("Check my answer"));
+  expect(screen.getByText("Incorrect")).toBeDefined();
+  expect(screen.queryByRole("heading", { name: "Question 2 of 2" })).toBeNull();
+  mounted.unmount();
+
+  render(<LessonPlayer lesson={transferLesson} />);
+  expect(screen.getByText("The coin is fair.")).toBeDefined();
+  expect(screen.queryByRole("heading", { name: "Question 2 of 2" })).toBeNull();
+  fireEvent.click(button("Next question"));
+  expect(document.activeElement).toBe(
+    screen.getByRole("region", { name: "Question 2 of 2" }),
+  );
+  expect(screen.getByText("Incorrect")).toBeDefined();
+
+  fireEvent.click(screen.getByRole("radio", { name: "Either outcome" }));
+  fireEvent.click(button("Check my answer"));
+  expect(screen.getByText("Correct")).toBeDefined();
+  expect(screen.queryByRole("heading", { name: "Recap" })).toBeNull();
+  fireEvent.click(button("Read the recap"));
+  expect(document.activeElement).toBe(
+    screen.getByRole("heading", { name: "Recap" }),
+  );
+});
+
 test("continues when storage is unavailable and starts clean with invalid data", () => {
   localStorage.setItem(key, "invalid");
   const mounted = render(<LessonPlayer lesson={lesson} />);

@@ -49,6 +49,7 @@ const testCrowd = base.extend({
   mode: z.literal("test-crowd"),
   crowdFrom: text,
   labels: crowdLabelsSchema,
+  conditionName: text.optional(),
   feedback: z.array(rangeFeedbackSchema),
 });
 

@@ -8,6 +8,7 @@ export const prevalenceExplorerSchema = z.object({
   sensitivity: rate,
   falsePositiveRate: rate,
   predictAt: denominator,
+  conditionName: z.string().trim().min(1).optional(),
 });
 
 const prediction = z.object({ phase: z.literal("predict"), estimate });

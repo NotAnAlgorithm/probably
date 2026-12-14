@@ -10,12 +10,14 @@ import type { JsonValue, Lesson, WidgetResult } from "./types";
 type Action =
   | { kind: "change"; id: string; value: JsonValue }
   | { kind: "complete"; id: string; result: WidgetResult }
+  | { kind: "next"; id: string }
   | { kind: "reset" };
 
 function currentStep(lesson: Lesson, progress: LessonProgress): number {
-  const index = lesson.steps.findIndex(
-    ({ id }) => !stepProgress(progress, id)?.result?.complete,
-  );
+  const index = lesson.steps.findIndex(({ id }) => {
+    const step = stepProgress(progress, id);
+    return !step?.result?.complete || step.awaitingNext;
+  });
   return index === -1 ? lesson.steps.length : index;
 }
 
@@ -49,6 +51,14 @@ function reduce(
   if (action.kind === "complete" && !action.result.complete) return progress;
 
   const previous = stepProgress(progress, action.id);
+  if (action.kind === "next") {
+    if (index !== active || !previous?.awaitingNext) return progress;
+    return {
+      ...progress,
+      [action.id]: { ...previous, awaitingNext: undefined },
+    };
+  }
+  if (previous?.awaitingNext) return progress;
   if (action.kind === "change" && previous?.value === action.value)
     return progress;
 
@@ -57,7 +67,16 @@ function reduce(
     [action.id]:
       action.kind === "change"
         ? { ...previous, value: action.value }
-        : { ...previous, result: action.result },
+        : {
+            ...previous,
+            result: action.result,
+            awaitingNext:
+              index === active &&
+              lesson.steps[index].phase !== "commit" &&
+              action.result.correct !== undefined
+                ? true
+                : undefined,
+          },
   };
 }
 

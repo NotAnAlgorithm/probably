@@ -25,6 +25,7 @@ export const frequencyTreeSchema = z.object({
     positive: label,
     negative: label,
   }),
+  conditionName: label.optional(),
   expected: expected.refine((counts) => {
     try {
       return summarizeTestCounts(counts).population > 0;

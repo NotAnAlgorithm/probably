@@ -9,7 +9,9 @@ const example = {
 };
 const { withCondition, withoutCondition, truePositives, falsePositives } =
   naturalFrequencies(example);
-const labels = { has: "With the condition", positive: "Tested positive" };
+const conditionName = "Luma";
+const startingPrevalence = "1 in 100 people have Luma (10 out of 1,000).";
+const labels = { has: "With Luma", positive: "Tested positive" };
 
 type Choice = Extract<WidgetConfig, { type: "choice" }>["config"];
 
@@ -141,7 +143,7 @@ const bloodTestQuestion: Choice = {
 export const positiveTestLesson: Lesson = {
   slug: "positive-test",
   title: "The positive test",
-  hook: "Your friend gets a positive test result and wants to know what it means.",
+  hook: "Your friend tests positive for Luma, a fictional condition. What are the chances they have it?",
   minutes: 12,
   seed: 487,
   misconceptions: ["base-rate-neglect", "inverse-conditional"],
@@ -151,12 +153,13 @@ export const positiveTestLesson: Lesson = {
       phase: "commit",
       kind: "widget",
       prompt: "Make your guess",
+      reference: startingPrevalence,
       widget: {
         type: "predict-slider",
         config: {
-          label: "What is the chance your friend has the condition?",
+          label: "What is the chance your friend has Luma?",
           description:
-            "In this example, 1 in 100 people have the condition. The test catches 90% of those people. It also flags 9% of people without the condition.",
+            "The test catches 90% of people with Luma. It also flags 9% of people without Luma.",
           confidenceHint:
             "You’ll see your confidence alongside the answer after you build the crowd.",
           min: 0,
@@ -171,6 +174,7 @@ export const positiveTestLesson: Lesson = {
       phase: "build",
       kind: "widget",
       prompt: "Try it with 1,000 people",
+      reference: startingPrevalence,
       widget: {
         type: "icon-array-builder",
         config: {
@@ -179,7 +183,7 @@ export const positiveTestLesson: Lesson = {
           stages: [
             {
               attribute: "has",
-              label: "Start with the 10 people who have the condition",
+              label: "Mark the 10 people who have Luma",
               target: withCondition,
             },
             {
@@ -204,6 +208,7 @@ export const positiveTestLesson: Lesson = {
       phase: "reconcile",
       kind: "widget",
       prompt: "Start with the positive results",
+      reference: startingPrevalence,
       widget: {
         type: "reveal-compare",
         config: {
@@ -211,12 +216,13 @@ export const positiveTestLesson: Lesson = {
           predictionFrom: "estimate",
           crowdFrom: "build",
           labels,
+          conditionName,
           feedback: [
             {
               range: [85, 95],
               misconception: "base-rate-neglect",
               message:
-                "The test does catch 90% of people with the condition. Your friend is in a different group: everyone who got a positive result, including the 89 people without the condition.",
+                "The test catches 90% of people with Luma. Your friend is one of the people who tested positive. That group includes 89 people without Luma.",
             },
           ],
         },
@@ -227,16 +233,18 @@ export const positiveTestLesson: Lesson = {
       phase: "explain",
       kind: "widget",
       prompt: "Put the counts in a tree",
+      reference: startingPrevalence,
       widget: {
         type: "frequency-tree",
         config: {
           labels: {
             population: "people tested",
-            withCondition: "With the condition",
-            withoutCondition: "Without the condition",
+            withCondition: "With Luma",
+            withoutCondition: "Without Luma",
             positive: "Tested positive",
             negative: "Tested negative",
           },
+          conditionName,
           expected: {
             withCondition,
             withoutCondition,
@@ -251,11 +259,11 @@ export const positiveTestLesson: Lesson = {
       phase: "explain",
       kind: "widget",
       prompt: "Why so few?",
+      reference: startingPrevalence,
       widget: {
         type: "choice",
         config: {
-          label:
-            "Why do only about 9% of people who test positive have the condition?",
+          label: "Why do only about 9% of people who test positive have Luma?",
           options: [
             {
               id: "sensitivity",
@@ -267,7 +275,7 @@ export const positiveTestLesson: Lesson = {
             {
               id: "rare",
               label:
-                "The condition is rare, so there are many more people who can get a false positive.",
+                "Luma is rare, so there are many more people who can get a false positive.",
               correct: true,
               feedback:
                 "The 9 true positives are outnumbered by 89 false positives.",
@@ -295,13 +303,14 @@ export const positiveTestLesson: Lesson = {
       id: "explore",
       phase: "explore",
       kind: "widget",
-      prompt: "What if the condition were more common?",
+      prompt: "What if Luma were more common?",
       widget: {
         type: "prevalence-explorer",
         config: {
           sensitivity: example.sensitivity,
           falsePositiveRate: example.falsePositiveRate,
           predictAt: 5,
+          conditionName,
         },
       },
     },
@@ -309,21 +318,21 @@ export const positiveTestLesson: Lesson = {
       id: "workplace",
       phase: "transfer",
       kind: "widget",
-      prompt: "A workplace drug test",
+      prompt: "Question 1 of 3 · A workplace drug test",
       widget: { type: "choice", config: workplaceQuestion },
     },
     {
       id: "spam",
       phase: "transfer",
       kind: "widget",
-      prompt: "A spam filter",
+      prompt: "Question 2 of 3 · A spam filter",
       widget: { type: "choice", config: spamQuestion },
     },
     {
       id: "blood-test",
       phase: "transfer",
       kind: "widget",
-      prompt: "A headline about a blood test",
+      prompt: "Question 3 of 3 · A headline about a blood test",
       widget: { type: "choice", config: bloodTestQuestion },
     },
   ],

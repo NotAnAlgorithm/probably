@@ -1,4 +1,4 @@
-import { Fragment, useId, useLayoutEffect, useRef } from "react";
+import { useId, useLayoutEffect, useRef } from "react";
 import { misconceptions } from "../content/misconceptions";
 import { deriveSeed } from "../lib/prob/rng";
 import { Button } from "../ui/Button";
@@ -29,6 +29,8 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
   const target = (index: number) => `${id}-step-${index}`;
   const heading = `${id}-heading`;
   const recap = `${id}-recap`;
+  const referenceId = `${id}-reference`;
+  const reference = lesson.steps[active]?.reference;
   const focus = useRef<{ id: string; animate: boolean } | undefined>(
     active > 0 && !finished
       ? { id: target(active), animate: false }
@@ -77,14 +79,17 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
           phases={phases}
           current={finished ? undefined : current}
         />
+        {reference && (
+          <p className={styles.reference} id={referenceId}>
+            {reference}
+          </p>
+        )}
       </div>
       <p>{lesson.hook}</p>
       {visible.map((step, index) => {
         const saved = stepProgress(progress, step.id);
-        const next =
-          index + 1 < lesson.steps.length ? target(index + 1) : recap;
-        const scored =
-          step.phase !== "commit" && saved?.result?.correct !== undefined;
+        const following = lesson.steps[index + 1];
+        const next = following ? target(index + 1) : recap;
         const results = Object.fromEntries(
           visible.slice(0, index).flatMap(({ id: earlier }) => {
             const result = stepProgress(progress, earlier)?.result;
@@ -106,31 +111,52 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
         };
 
         return (
-          <Fragment key={step.id}>
-            <StepRenderer
-              step={step}
-              targetId={target(index)}
-              locked={finished || (step.phase === "commit" && index < active)}
-              value={saved?.value}
-              result={saved?.result}
-              onChange={(value) =>
-                dispatch({ kind: "change", id: step.id, value })
-              }
-              onComplete={complete}
-              context={{
-                results,
-                seed: deriveSeed(lesson.seed, step.id),
-                reducedMotion,
-                phase: step.phase,
-                misconceptions,
-              }}
-            />
-            {scored && index === active - 1 && (
-              <Button onClick={() => show(next)}>
-                {finished ? "Read the recap" : "Go to next step"}
-              </Button>
-            )}
-          </Fragment>
+          <StepRenderer
+            key={step.id}
+            step={step}
+            targetId={target(index)}
+            describedBy={
+              reference && index === active ? referenceId : undefined
+            }
+            locked={
+              finished ||
+              Boolean(saved?.awaitingNext) ||
+              (step.phase === "commit" && index < active)
+            }
+            value={saved?.value}
+            result={saved?.result}
+            onChange={(value) =>
+              dispatch({ kind: "change", id: step.id, value })
+            }
+            onComplete={complete}
+            context={{
+              results,
+              seed: deriveSeed(lesson.seed, step.id),
+              reducedMotion,
+              phase: step.phase,
+              misconceptions,
+            }}
+            after={
+              index === active &&
+              saved?.awaitingNext && (
+                <div className={styles.next}>
+                  <Button
+                    onClick={() => {
+                      focus.current = { id: next, animate: true };
+                      dispatch({ kind: "next", id: step.id });
+                    }}
+                  >
+                    {!following
+                      ? "Read the recap"
+                      : step.phase === "transfer" &&
+                          following.phase === "transfer"
+                        ? "Next question"
+                        : "Go to next step"}
+                  </Button>
+                </div>
+              )
+            }
+          />
         );
       })}
       {finished && (

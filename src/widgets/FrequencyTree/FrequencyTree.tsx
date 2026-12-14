@@ -139,7 +139,7 @@ export function FrequencyTree({
                 {number.format(ratio.denominator)}
               </strong>{" "}
               {percent.format(ratio.proportion)} of those who tested positive
-              had the condition.
+              had {config.conditionName ?? "the condition"}.
             </p>
           )}
         </div>

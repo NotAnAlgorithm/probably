@@ -6,6 +6,7 @@ const progressSchema = z.record(
   z.object({
     value: jsonSchema.optional(),
     result: widgetResultSchema.optional(),
+    awaitingNext: z.literal(true).optional(),
   }),
 );
 export type LessonProgress = z.infer<typeof progressSchema>;

@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, type CSSProperties } from "react";
 import styles from "./controls.module.css";
 
 interface SliderProps {
@@ -8,6 +8,7 @@ interface SliderProps {
   step: number;
   unit: string;
   formatValue?: (value: number) => string;
+  tick?: { value: number; label: string };
   value: number;
   onChange: (value: number) => void;
 }
@@ -19,6 +20,7 @@ export function Slider({
   step,
   unit,
   formatValue,
+  tick,
   value,
   onChange,
 }: SliderProps) {
@@ -61,6 +63,19 @@ export function Slider({
           control.value = String(value);
         }}
       />
+      {tick && (
+        <div
+          className={styles.sliderTick}
+          style={
+            {
+              "--tick-position": `${((tick.value - min) / (max - min)) * 100}%`,
+            } as CSSProperties
+          }
+          aria-hidden="true"
+        >
+          <span>{tick.label}</span>
+        </div>
+      )}
     </div>
   );
 }

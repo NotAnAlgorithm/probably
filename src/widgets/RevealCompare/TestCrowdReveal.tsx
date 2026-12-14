@@ -69,13 +69,14 @@ export function TestCrowdReveal({
   const misconception = feedback?.misconception
     ? context.misconceptions[feedback.misconception]
     : undefined;
+  const condition = config.conditionName ?? "the condition";
 
   return (
     <div className={widgetStyles.stack}>
       {!grouped && (
         <p>
           Pull the positive results together. Then count how many of those
-          people have the condition.
+          people have {condition}.
         </p>
       )}
       {!grouped && !locked && (
@@ -104,7 +105,7 @@ export function TestCrowdReveal({
               </strong>
               <br />
               {percent.format(ratio.proportion)} of the people who tested
-              positive had the condition.
+              positive had {condition}.
             </p>
           ))}
       </div>
@@ -120,12 +121,38 @@ export function TestCrowdReveal({
       </div>
       {grouped && ratio.proportion !== null && (
         <>
-          <p>
-            Your estimate: <strong>{estimate}%</strong>. Answer:{" "}
-            <strong>{percent.format(ratio.proportion)}</strong>.
-          </p>
-          <div className={styles.scale} aria-hidden="true">
-            <div className={`${styles.track} ${styles.sharedTrack}`}>
+          <figure className={`${styles.scale} ${styles.crowdComparison}`}>
+            <figcaption>
+              Chance of having {condition} after a positive test
+            </figcaption>
+            <dl className={styles.values}>
+              <div>
+                <dt>
+                  <span
+                    className={styles.swatch}
+                    data-kind="guess"
+                    aria-hidden="true"
+                  />
+                  Your estimate
+                </dt>
+                <dd>{estimate}%</dd>
+              </div>
+              <div>
+                <dt>
+                  <span
+                    className={styles.swatch}
+                    data-kind="actual"
+                    aria-hidden="true"
+                  />
+                  Crowd result
+                </dt>
+                <dd>{percent.format(ratio.proportion)}</dd>
+              </div>
+            </dl>
+            <div
+              className={`${styles.track} ${styles.sharedTrack}`}
+              aria-hidden="true"
+            >
               <span
                 className={styles.marker}
                 data-kind="guess"
@@ -136,16 +163,17 @@ export function TestCrowdReveal({
                 data-kind="actual"
                 style={
                   {
-                    "--position": percent.format(ratio.proportion),
+                    "--position": `${ratio.proportion * 100}%`,
                   } as CSSProperties
                 }
               />
             </div>
-            <div className={styles.ends}>
+            <div className={styles.ends} aria-hidden="true">
               <span>0%</span>
+              <span>50%</span>
               <span>100%</span>
             </div>
-          </div>
+          </figure>
           <FeedbackCallout title={misconception?.name}>
             {estimateStep?.confidence !== undefined && (
               <p>

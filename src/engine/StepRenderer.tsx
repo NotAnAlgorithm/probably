@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Button } from "../ui/Button";
 import { StepFrame } from "../ui/StepFrame";
 import type { JsonValue, Step, WidgetContext, WidgetResult } from "./types";
@@ -6,6 +7,8 @@ import { widgetRegistry } from "./widgetRegistry";
 interface StepRendererProps {
   step: Step;
   targetId: string;
+  describedBy?: string;
+  after?: ReactNode;
   locked: boolean;
   value: JsonValue | undefined;
   result?: WidgetResult;
@@ -14,10 +17,16 @@ interface StepRendererProps {
   onComplete: (result: WidgetResult) => void;
 }
 
-export function StepRenderer({ step, targetId, ...props }: StepRendererProps) {
+export function StepRenderer({
+  step,
+  targetId,
+  describedBy,
+  after,
+  ...props
+}: StepRendererProps) {
   if (step.kind === "prose") {
     return (
-      <StepFrame prompt={step.prompt} id={targetId}>
+      <StepFrame prompt={step.prompt} id={targetId} describedBy={describedBy}>
         <p>{step.body}</p>
         {!props.result?.complete && (
           <Button
@@ -32,7 +41,13 @@ export function StepRenderer({ step, targetId, ...props }: StepRendererProps) {
 
   const { type, config } = step.widget;
   return (
-    <StepFrame prompt={step.prompt} id={targetId} stage>
+    <StepFrame
+      prompt={step.prompt}
+      id={targetId}
+      stage
+      describedBy={describedBy}
+      after={after}
+    >
       {widgetRegistry[type].render(config, props)}
     </StepFrame>
   );

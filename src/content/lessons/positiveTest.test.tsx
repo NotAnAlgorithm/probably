@@ -43,6 +43,12 @@ test("reuses the learner’s exact crowd before regrouping and reveals the count
   const reveal = screen.getByRole("region", {
     name: "Start with the positive results",
   });
+  expect(
+    screen.getByRole("region", {
+      name: "Start with the positive results",
+      description: "1 in 100 people have Luma (10 out of 1,000).",
+    }),
+  ).toBe(reveal);
   const digit = '[data-person-id="0"]';
   const builtDot = build.querySelector(digit);
   const revealDot = reveal.querySelector(digit);
@@ -57,6 +63,7 @@ test("reuses the learner’s exact crowd before regrouping and reveals the count
   expect(reveal.querySelector(digit)).toBe(revealDot);
   expect(within(reveal).getByText("9 out of 98")).toBeDefined();
   expect(within(reveal).getByText("Ignoring the base rate")).toBeDefined();
+  expect(within(reveal).getByText("9.2%")).toBeDefined();
   expect(document.activeElement).toBe(within(reveal).getByRole("status"));
 });
 

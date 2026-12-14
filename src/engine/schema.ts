@@ -21,6 +21,7 @@ const stepBase = z.object({
   id: text,
   phase: z.enum(phases),
   prompt: text.optional(),
+  reference: text.optional(),
 });
 const proseStep = stepBase.extend({ kind: z.literal("prose"), body: text });
 const widgetStep = stepBase.extend({

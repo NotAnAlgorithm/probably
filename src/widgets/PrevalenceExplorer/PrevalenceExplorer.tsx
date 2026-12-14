@@ -49,6 +49,7 @@ export function PrevalenceExplorer({
   const state = saved.success ? saved.data : value;
   const finished = locked || Boolean(result?.complete);
   const exploring = state?.phase === "explore";
+  const condition = config.conditionName ?? "the condition";
   const focusSlider = useRef(false);
   const controls = useRef<HTMLDivElement>(null);
 
@@ -64,9 +65,8 @@ export function PrevalenceExplorer({
     return (
       <div className={widgetStyles.stack}>
         <p>
-          If <strong>{oneIn(config.predictAt)}</strong> people have the
-          condition, what share of positive tests would be from people who have
-          it?
+          If <strong>{oneIn(config.predictAt)}</strong> people have {condition},
+          what share of positive tests would be from people who have it?
         </p>
         <div className={widgetStyles.stretch}>
           <Slider
@@ -105,13 +105,17 @@ export function PrevalenceExplorer({
       {!finished && (
         <div ref={controls} className={styles.controls}>
           <Slider
-            label="How common is the condition?"
+            label={`How common is ${condition}?`}
             min={0}
             max={100}
             step={prevalenceStep}
             unit=""
             value={position}
             formatValue={(position) => oneIn(denominatorAt(scale, position))}
+            tick={{
+              value: scale.indexOf(config.predictAt) * prevalenceStep,
+              label: oneIn(config.predictAt),
+            }}
             onChange={(index) =>
               onChange(exploreAt(state, index, scale, config.predictAt))
             }
@@ -136,7 +140,7 @@ export function PrevalenceExplorer({
         <p>
           {comparison.proportion === null
             ? `At ${oneIn(config.predictAt)}, nobody tested positive.`
-            : `At ${oneIn(config.predictAt)}, ${percent.format(comparison.proportion)} of people who tested positive had the condition.`}
+            : `At ${oneIn(config.predictAt)}, ${percent.format(comparison.proportion)} of people who tested positive had ${condition}.`}
         </p>
       )}
       <div role="status" aria-label="Test results" className={styles.summary}>
@@ -152,19 +156,19 @@ export function PrevalenceExplorer({
             </p>
             <p>
               {percent.format(ratio.proportion)} of people who tested positive
-              had the condition.
+              had {condition}.
             </p>
           </>
         )}
         <p>
           {number.format(totals.withCondition)} of{" "}
-          {number.format(totals.population)} people have the condition.{" "}
+          {number.format(totals.population)} people have {condition}.{" "}
           {number.format(totals.truePositives)} true positives and{" "}
           {number.format(totals.falsePositives)} false positives.
         </p>
       </div>
       <div className={styles.crowd}>
-        <CrowdLegend has="With the condition" positive="Tested positive" />
+        <CrowdLegend has={`With ${condition}`} positive="Tested positive" />
         <CrowdGrid people={crowdFor(totals)} seed={context.seed} />
       </div>
       {!finished && (

@@ -11,6 +11,15 @@
   background: var(--paper);
 }
 
+.reference {
+  margin-block: var(--space-1) 0;
+  font-size: var(--text-sm);
+}
+
+.next {
+  margin-block-start: var(--space-3);
+}
+
 .lesson section,
 .recap h2,
 .lesson > h1 {
