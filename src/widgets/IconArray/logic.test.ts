@@ -28,11 +28,37 @@ test("moves each person to a unique slot, with the chosen group first", () => {
       (_, index) => !people[index][attribute],
     );
     expect(new Set(grouped.slots).size).toBe(1000);
-    expect(groupSlots).toEqual(groupSlots.map((_, index) => index));
-    expect(otherSlots[0]).toBe(
+    expect(groupSlots.sort((a, b) => a - b)).toEqual(
+      groupSlots.map((_, index) => index),
+    );
+    expect(Math.min(...otherSlots)).toBe(
       (Math.ceil(groupSlots.length / grouped.columns) + 1) * grouped.columns,
     );
   }
+});
+
+test("puts people with the condition first within each test-result group", () => {
+  const people = peopleFor(iconArrayDemo);
+  const { slots, columns } = layoutCrowd(people, "positive");
+  const negativeStart = (Math.ceil(98 / columns) + 1) * columns;
+
+  expect(
+    people
+      .filter((person) => person.has && person.positive)
+      .map(({ id }) => slots[id]),
+  ).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8]);
+  expect(
+    people
+      .filter((person) => person.has && !person.positive)
+      .map(({ id }) => slots[id]),
+  ).toEqual([negativeStart]);
+  expect(
+    Math.min(
+      ...people
+        .filter((person) => !person.has && person.positive)
+        .map(({ id }) => slots[id]),
+    ),
+  ).toBe(9);
 });
 
 test("keeps the grid for an empty or unsplit crowd", () => {

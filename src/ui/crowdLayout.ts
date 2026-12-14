@@ -24,15 +24,26 @@ export function layoutCrowd(
   }
 
   const groupSize = people.filter((person) => person[groupBy]).length;
-  if (groupSize === 0 || groupSize === people.length)
-    return layoutCrowd(people);
+  const otherStart =
+    groupSize > 0 && groupSize < people.length
+      ? (Math.ceil(groupSize / columns) + 1) * columns
+      : groupSize;
+  const ordered = people
+    .map((_, index) => index)
+    .sort(
+      (left, right) =>
+        Number(people[right][groupBy]) - Number(people[left][groupBy]) ||
+        Number(people[right].has) - Number(people[left].has),
+    );
+  const slots = new Array<number>(people.length);
+  ordered.forEach((index, position) => {
+    slots[index] =
+      position < groupSize ? position : otherStart + position - groupSize;
+  });
 
-  const otherStart = (Math.ceil(groupSize / columns) + 1) * columns;
-  let inGroup = 0;
-  let outsideGroup = otherStart;
-  const slots = people.map((person) =>
-    person[groupBy] ? inGroup++ : outsideGroup++,
-  );
-
-  return { columns, rows: Math.ceil(outsideGroup / columns), slots };
+  return {
+    columns,
+    rows: Math.ceil((otherStart + people.length - groupSize) / columns),
+    slots,
+  };
 }
