@@ -6,6 +6,11 @@ import {
   choiceValueSchema,
 } from "../widgets/ChoiceQuestion";
 import {
+  FrequencyTree,
+  frequencyTreeSchema,
+  frequencyValueSchema,
+} from "../widgets/FrequencyTree";
+import {
   IconArray,
   iconArraySchema,
   iconArrayValueSchema,
@@ -62,6 +67,11 @@ export function defineWidget<Config, Value extends JsonValue>(
 }
 
 export const widgetRegistry = {
+  "frequency-tree": defineWidget(
+    frequencyTreeSchema,
+    frequencyValueSchema,
+    FrequencyTree,
+  ),
   "icon-array-builder": defineWidget(
     builderSchema,
     builderValueSchema,

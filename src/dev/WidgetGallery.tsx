@@ -6,6 +6,7 @@ import { widgetRegistry } from "../engine/widgetRegistry";
 import { Button } from "../ui/Button";
 import { StepFrame } from "../ui/StepFrame";
 import { choiceDemo } from "../widgets/ChoiceQuestion/demo";
+import { frequencyTreeDemo } from "../widgets/FrequencyTree/demo";
 import { iconArrayDemo } from "../widgets/IconArray/demo";
 import { iconArrayBuilderDemo } from "../widgets/IconArrayBuilder/demo";
 import { predictSliderDemo } from "../widgets/PredictSlider/demo";
@@ -36,6 +37,7 @@ const demos: readonly Demo[] = [
     name: "Icon array builder",
     config: iconArrayBuilderDemo,
   },
+  { type: "frequency-tree", name: "Frequency tree", config: frequencyTreeDemo },
 ];
 
 function InteractiveWidget({ demo }: { demo: Demo }) {

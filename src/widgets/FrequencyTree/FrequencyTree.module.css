@@ -1,0 +1,82 @@
+.tree {
+  justify-self: stretch;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.root,
+.branch p,
+.result p {
+  margin: 0;
+}
+
+.root strong {
+  font-size: var(--text-md);
+}
+
+.branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.branch {
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-inline-start: 2px solid var(--rule);
+}
+
+.branch legend {
+  padding: 0;
+  font-weight: 700;
+}
+
+.leaves {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-start: var(--space-3);
+  padding-inline-start: var(--space-3);
+  border-inline-start: 1px solid var(--rule);
+}
+
+.field {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+}
+
+.field input {
+  inline-size: 8ch;
+  min-block-size: 44px;
+  padding-inline: var(--space-2);
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+}
+
+.field input[aria-invalid="true"] {
+  border-width: 2px;
+  border-color: var(--ink);
+}
+
+.error,
+.derived {
+  color: var(--ink-muted);
+}
+
+.result {
+  padding-inline-start: var(--space-4);
+  border-inline-start: 2px solid var(--rule);
+}
+
+.result strong {
+  display: block;
+}
+
+@media (max-width: 36rem) {
+  .branches {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { naturalFrequencies } from "./bayes";
+import { naturalFrequencies, summarizeTestCounts } from "./bayes";
 
 test.each([
   {
@@ -133,4 +133,23 @@ test("rejects fractional populations and out-of-range test rates", () => {
   expect(() =>
     naturalFrequencies({ ...scenario, falsePositiveRate: NaN }),
   ).toThrow(RangeError);
+});
+
+test("derives the complete frequency tree from the four entered counts", () => {
+  const counts = {
+    withCondition: 10,
+    withoutCondition: 990,
+    truePositives: 9,
+    falsePositives: 89,
+  };
+  expect(summarizeTestCounts(counts)).toMatchObject({
+    population: 1000,
+    falseNegatives: 1,
+    trueNegatives: 901,
+    positiveTotal: 98,
+    chanceGivenPositive: { numerator: 9, denominator: 98, proportion: 9 / 98 },
+  });
+  expect(() => summarizeTestCounts({ ...counts, truePositives: 11 })).toThrow(
+    RangeError,
+  );
 });
