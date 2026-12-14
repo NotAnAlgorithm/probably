@@ -43,17 +43,10 @@
   gap: var(--space-3);
   max-inline-size: var(--measure);
   margin: 0;
-  padding: clamp(var(--space-3), 4vw, var(--space-5));
-  border-radius: var(--radius-control);
-  background: var(--stage);
+  padding: 0;
   list-style: none;
 }
 
 .recap li:first-child {
   font-weight: 700;
-}
-
-.recap li + li {
-  padding-block-start: var(--space-3);
-  border-block-start: 1px solid var(--rule);
 }

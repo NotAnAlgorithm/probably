@@ -109,7 +109,7 @@ export function TestCrowdReveal({
             </p>
           ))}
       </div>
-      <div className={styles.crowd}>
+      <div className={styles.crowd} data-grouped={grouped}>
         <CrowdLegend {...config.labels} />
         <CrowdGrid
           people={people}

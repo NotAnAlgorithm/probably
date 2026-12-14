@@ -64,6 +64,16 @@
   .marker[data-animate="true"] {
     animation: none;
   }
+
+  .crowd[data-grouped="true"] > svg {
+    animation: show-crowd 150ms ease-out;
+  }
+}
+
+@keyframes show-crowd {
+  from {
+    opacity: 0.55;
+  }
 }
 
 .ends {

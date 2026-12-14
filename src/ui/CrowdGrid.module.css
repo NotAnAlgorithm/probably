@@ -25,9 +25,17 @@
   transition: transform 700ms ease-in-out;
 }
 
+.person[data-animate="true"]:nth-child(3n + 2) {
+  transition-delay: 20ms;
+}
+
+.person[data-animate="true"]:nth-child(3n) {
+  transition-delay: 40ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .person[data-animate="true"] {
-    transition: none;
+    transition-property: none;
   }
 }
 
@@ -56,6 +64,10 @@
 .grid[data-paintable="true"] {
   touch-action: none;
   cursor: crosshair;
+}
+
+.grid[data-paintable="true"] .person:not([data-dimmed]) .neutral {
+  fill: var(--ink-muted);
 }
 
 .paintSurface {
