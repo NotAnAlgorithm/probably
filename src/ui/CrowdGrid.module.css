@@ -14,7 +14,7 @@
 .positive {
   fill: none;
   stroke: var(--positive);
-  stroke-width: 2.5;
+  stroke-width: 2;
 }
 
 .person[data-dimmed="true"] {

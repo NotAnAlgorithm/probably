@@ -4,6 +4,7 @@ import { confidenceSchema } from "../../engine/widgetTypes";
 export const predictSliderSchema = z
   .object({
     label: z.string().trim().min(1),
+    description: z.string().trim().min(1).optional(),
     min: z.number(),
     max: z.number(),
     step: z.number().positive(),

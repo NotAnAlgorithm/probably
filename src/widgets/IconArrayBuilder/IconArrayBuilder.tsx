@@ -2,6 +2,7 @@ import { useId, useLayoutEffect, useRef } from "react";
 import type { WidgetProps } from "../../engine/types";
 import { Button } from "../../ui/Button";
 import { CrowdGrid, CrowdLegend } from "../../ui/CrowdGrid";
+import { crowdMarksSchema } from "../../ui/crowdSchema";
 import { crowdFromAttributes } from "../../ui/crowdLayout";
 import widgetStyles from "../widget.module.css";
 import styles from "./IconArrayBuilder.module.css";
@@ -12,11 +13,7 @@ import {
   emptyDraft,
   setCount,
 } from "./logic";
-import {
-  builderResultSchema,
-  type BuilderConfig,
-  type BuilderValue,
-} from "./schema";
+import { type BuilderConfig, type BuilderValue } from "./schema";
 
 export function IconArrayBuilder({
   config,
@@ -43,7 +40,7 @@ export function IconArrayBuilder({
   }, [stageIndex]);
 
   const marked = attributesFor(config, [...draft.completed, draft.selected]);
-  const saved = builderResultSchema.safeParse(result?.value);
+  const saved = crowdMarksSchema.safeParse(result?.value);
   const displayed = saved.success ? saved.data : marked;
   const people = crowdFromAttributes(config.n, displayed);
   if (locked || result?.complete || !stage) {
@@ -157,7 +154,11 @@ export function IconArrayBuilder({
         <Button
           disabled={remaining !== 0}
           onClick={() => {
-            if (last) onComplete({ complete: true, value: marked });
+            if (last)
+              onComplete({
+                complete: true,
+                value: { ...marked, n: config.n, seed: context.seed },
+              });
             else {
               focusStage.current = true;
               onChange({

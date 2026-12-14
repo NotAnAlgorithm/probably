@@ -38,6 +38,7 @@ export function PredictSlider({
 
   return (
     <div className={styles.stack}>
+      {config.description && <p>{config.description}</p>}
       <div className={styles.stretch}>
         <Slider
           {...config}

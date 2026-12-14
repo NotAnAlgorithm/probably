@@ -1,9 +1,12 @@
+import { CrowdGrid, CrowdLegend } from "../../ui/CrowdGrid";
+import { crowdFromAttributes } from "../../ui/crowdLayout";
 import type { WidgetProps } from "../../engine/types";
 import { Button } from "../../ui/Button";
 import { ConfidencePicker } from "../../ui/ConfidencePicker";
 import { FeedbackCallout } from "../../ui/FeedbackCallout";
 import { SegmentedControl } from "../../ui/SegmentedControl";
 import styles from "../widget.module.css";
+import choiceStyles from "./ChoiceQuestion.module.css";
 import { completeChoice } from "./logic";
 import type { ChoiceConfig, ChoiceValue } from "./schema";
 
@@ -61,6 +64,9 @@ export function ChoiceQuestion({
             )}
           </FeedbackCallout>
         )}
+        {selected && !deferred && config.answerCrowd && (
+          <AnswerCrowd config={config.answerCrowd} seed={context.seed} />
+        )}
       </div>
     );
   }
@@ -87,5 +93,33 @@ export function ChoiceQuestion({
         {deferred ? "Lock in my answer" : "Check my answer"}
       </Button>
     </div>
+  );
+}
+
+function AnswerCrowd({
+  config,
+  seed,
+}: {
+  config: NonNullable<ChoiceConfig["answerCrowd"]>;
+  seed: number;
+}) {
+  const { positives, matches, matchLabel, positiveLabel, caption } = config;
+  const ids = (length: number) => Array.from({ length }, (_, id) => id);
+  const people = crowdFromAttributes(positives, {
+    has: ids(matches),
+    positive: ids(positives),
+  });
+
+  return (
+    <figure className={choiceStyles.answerCrowd}>
+      <CrowdLegend has={matchLabel} positive={positiveLabel} />
+      <CrowdGrid people={people} seed={seed} />
+      <figcaption>
+        <strong>
+          {matches} out of {positives}
+        </strong>{" "}
+        {caption}
+      </figcaption>
+    </figure>
   );
 }

@@ -1,7 +1,7 @@
 import type { WidgetResult } from "../../engine/types";
 import type { RevealCompareConfig } from "./schema";
 
-export const revealDemo: RevealCompareConfig = {
+export const revealDemo: Extract<RevealCompareConfig, { mode: "numeric" }> = {
   mode: "numeric",
   predictionFrom: "guess",
   min: 0,

@@ -74,6 +74,6 @@ export const builderValueSchema = z.object({
   painted: ids,
   typedCount: z.string().optional(),
 });
-export const builderResultSchema = z.object({ has: ids, positive: ids });
+
 export type BuilderConfig = z.infer<typeof builderSchema>;
 export type BuilderValue = z.infer<typeof builderValueSchema>;

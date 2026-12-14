@@ -9,6 +9,8 @@ import {
 import styles from "./CrowdGrid.module.css";
 
 const pitch = 22;
+const conditionRadius = 5;
+const resultRadius = 8.5;
 
 interface CrowdPainting {
   eligible: ReadonlySet<number>;
@@ -33,7 +35,7 @@ const CrowdMark = memo(function CrowdMark({
       style={{ transform: `translate(${x}px, ${y}px)` }}
     >
       {has ? (
-        <circle r={5.5} className={styles.has} />
+        <circle r={conditionRadius} className={styles.has} />
       ) : (
         <rect
           x={-2}
@@ -44,7 +46,7 @@ const CrowdMark = memo(function CrowdMark({
           className={styles.neutral}
         />
       )}
-      {positive && <circle r={8} className={styles.positive} />}
+      {positive && <circle r={resultRadius} className={styles.positive} />}
     </g>
   );
 });
@@ -177,13 +179,13 @@ export function CrowdLegend({
     <ul className={styles.legend}>
       <li>
         <svg viewBox="-11 -11 22 22" aria-hidden="true">
-          <circle r={5.5} className={styles.has} />
+          <circle r={conditionRadius} className={styles.has} />
         </svg>
         {has}
       </li>
       <li>
         <svg viewBox="-11 -11 22 22" aria-hidden="true">
-          <circle r={8} className={styles.positive} />
+          <circle r={resultRadius} className={styles.positive} />
         </svg>
         {positive}
       </li>

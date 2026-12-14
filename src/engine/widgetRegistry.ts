@@ -95,8 +95,11 @@ export const widgetRegistry = {
     (config) => [
       {
         stepId: config.predictionFrom,
-        type: config.mode === "numeric" ? "predict-slider" : "choice",
+        type: config.mode === "choice" ? "choice" : "predict-slider",
       },
+      ...(config.mode === "test-crowd"
+        ? [{ stepId: config.crowdFrom, type: "icon-array-builder" }]
+        : []),
     ],
   ),
   "statement-set": defineWidget(

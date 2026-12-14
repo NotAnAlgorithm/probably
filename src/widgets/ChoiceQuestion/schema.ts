@@ -28,6 +28,19 @@ export const choiceSchema = z
     options: z.array(option).min(2),
     requireConfidence: z.boolean().optional(),
     feedbackMode: z.enum(["immediate", "deferred"]).optional(),
+    answerCrowd: z
+      .object({
+        positives: z.int().positive(),
+        matches: z.int().nonnegative(),
+        matchLabel: text,
+        positiveLabel: text,
+        caption: text,
+      })
+      .refine(
+        ({ positives, matches }) => matches <= positives,
+        "The match count must fit the positive group",
+      )
+      .optional(),
   })
   .superRefine(({ options }, context) => {
     if (options.filter(({ correct }) => correct).length !== 1) {

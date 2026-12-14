@@ -1,8 +1,8 @@
 import type { WidgetResult } from "../../engine/types";
-import type { RevealCompareConfig } from "./schema";
+import type { StandardRevealConfig } from "./schema";
 
 export function comparePrediction(
-  config: RevealCompareConfig,
+  config: StandardRevealConfig,
   previous?: Readonly<WidgetResult>,
 ) {
   if (!previous?.complete) return;

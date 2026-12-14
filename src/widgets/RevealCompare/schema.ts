@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { crowdLabelsSchema } from "../../ui/crowdSchema";
 import {
   optionFeedbackSchema,
   rangeFeedbackSchema,
@@ -44,9 +45,22 @@ const choice = base
     },
   );
 
+const testCrowd = base.extend({
+  mode: z.literal("test-crowd"),
+  crowdFrom: text,
+  labels: crowdLabelsSchema,
+  feedback: z.array(rangeFeedbackSchema),
+});
+
+export type TestCrowdConfig = z.infer<typeof testCrowd>;
 export const revealCompareSchema = z.discriminatedUnion("mode", [
   numeric,
   choice,
+  testCrowd,
 ]);
 export const revealValueSchema = z.literal(true);
 export type RevealCompareConfig = z.infer<typeof revealCompareSchema>;
+export type StandardRevealConfig = Exclude<
+  RevealCompareConfig,
+  TestCrowdConfig
+>;

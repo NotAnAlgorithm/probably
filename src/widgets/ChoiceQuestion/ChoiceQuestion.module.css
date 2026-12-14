@@ -1,0 +1,7 @@
+.answerCrowd {
+  display: grid;
+  justify-self: stretch;
+  inline-size: min(100%, 28rem);
+  gap: var(--space-2);
+  margin: 0;
+}

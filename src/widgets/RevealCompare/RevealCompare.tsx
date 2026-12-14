@@ -5,13 +5,20 @@ import { FeedbackCallout } from "../../ui/FeedbackCallout";
 import widgetStyles from "../widget.module.css";
 import styles from "./styles.module.css";
 import { comparePrediction } from "./logic";
-import type { RevealCompareConfig } from "./schema";
+import { TestCrowdReveal } from "./TestCrowdReveal";
+import type { RevealCompareConfig, StandardRevealConfig } from "./schema";
 
 function format(value: number, unit: string) {
   return unit === "%" ? `${value}%` : `${value} ${unit}`.trimEnd();
 }
 
-export function RevealCompare({
+export function RevealCompare(props: WidgetProps<RevealCompareConfig, true>) {
+  if (props.config.mode === "test-crowd")
+    return <TestCrowdReveal {...props} config={props.config} />;
+  return <PredictionReveal {...props} config={props.config} />;
+}
+
+function PredictionReveal({
   config,
   value,
   context,
@@ -19,7 +26,7 @@ export function RevealCompare({
   onComplete,
   locked,
   result,
-}: WidgetProps<RevealCompareConfig, true>) {
+}: WidgetProps<StandardRevealConfig, true>) {
   const comparison = comparePrediction(
     config,
     context.results[config.predictionFrom],

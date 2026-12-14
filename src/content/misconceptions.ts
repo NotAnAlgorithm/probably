@@ -21,12 +21,13 @@ export const misconceptions = {
   },
   "inverse-conditional": {
     name: "Reversing the condition",
-    correction: "Switching which group you start with can change the answer.",
+    correction:
+      "The share of cases the test catches starts with people who have the condition. The chance after a positive starts with people who tested positive.",
   },
   "base-rate-neglect": {
     name: "Ignoring the base rate",
     correction:
-      "The chance after a positive test also depends on how common the condition is.",
+      "When the condition is rare, false positives can outnumber true positives even if the test usually gets it right.",
   },
 } as const;
 

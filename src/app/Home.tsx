@@ -1,3 +1,6 @@
+import { Link } from "react-router";
+import styles from "./Home.module.css";
+
 export function Home() {
   return (
     <>
@@ -5,6 +8,11 @@ export function Home() {
       <p>
         Five interactive lessons on chance, conditional probability and base
         rates are in development.
+      </p>
+      <p>
+        <Link className={styles.lessonLink} to="/learn/positive-test">
+          Try The positive test
+        </Link>
       </p>
     </>
   );

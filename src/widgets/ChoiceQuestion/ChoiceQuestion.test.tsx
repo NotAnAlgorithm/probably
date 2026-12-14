@@ -50,3 +50,41 @@ test("renders the demo and withholds marked feedback on a deferred answer", () =
   );
   expect(screen.getByText("Correct", { exact: true })).toBeDefined();
 });
+
+test("shows the answer crowd only after immediate feedback", () => {
+  const config = {
+    ...choiceDemo,
+    answerCrowd: {
+      matches: 2,
+      positives: 5,
+      caption: "flagged emails were spam.",
+      matchLabel: "Spam",
+      positiveLabel: "Flagged",
+    },
+  };
+  const props = {
+    config,
+    value: undefined,
+    onChange: vi.fn(),
+    onComplete: vi.fn(),
+    context: { seed: 1, results: {}, reducedMotion: true, misconceptions },
+  };
+  const { container, rerender } = render(
+    <ChoiceQuestion {...props} locked={false} />,
+  );
+  expect(container.querySelectorAll("[data-person-id]")).toHaveLength(0);
+  const result = completeChoice(config, { option: "lower", confidence: 0.9 });
+  rerender(<ChoiceQuestion {...props} locked result={result} />);
+  expect(screen.getByText("2 out of 5")).toBeDefined();
+  expect(container.querySelectorAll("[data-person-id]")).toHaveLength(5);
+
+  rerender(
+    <ChoiceQuestion
+      {...props}
+      config={{ ...config, feedbackMode: "deferred" }}
+      locked
+      result={result}
+    />,
+  );
+  expect(container.querySelectorAll("[data-person-id]")).toHaveLength(0);
+});
