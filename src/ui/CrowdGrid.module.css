@@ -1,0 +1,54 @@
+.grid {
+  display: block;
+  inline-size: 100%;
+}
+
+.neutral {
+  fill: var(--dot);
+}
+
+.has {
+  fill: var(--has);
+}
+
+.positive {
+  fill: none;
+  stroke: var(--positive);
+  stroke-width: 2.5;
+}
+
+.person[data-dimmed="true"] {
+  opacity: 0.3;
+}
+
+.person[data-animate="true"] {
+  transition: transform 700ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .person[data-animate="true"] {
+    transition: none;
+  }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.legend li {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.legend svg {
+  inline-size: 22px;
+  block-size: 22px;
+  flex: none;
+}
