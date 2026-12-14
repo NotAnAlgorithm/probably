@@ -164,7 +164,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
           <h2 id={recap} tabIndex={-1}>
             Recap
           </h2>
-          <ul>
+          <ul role="list">
             {lesson.recap.map((line, index) => (
               <li key={index}>{line}</li>
             ))}

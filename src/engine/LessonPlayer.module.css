@@ -39,6 +39,21 @@
 }
 
 .recap ul {
+  display: grid;
+  gap: var(--space-3);
   max-inline-size: var(--measure);
-  padding-inline-start: var(--space-5);
+  margin: 0;
+  padding: clamp(var(--space-3), 4vw, var(--space-5));
+  border-radius: var(--radius-control);
+  background: var(--stage);
+  list-style: none;
+}
+
+.recap li:first-child {
+  font-weight: 700;
+}
+
+.recap li + li {
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--rule);
 }

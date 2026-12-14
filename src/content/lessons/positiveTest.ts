@@ -278,7 +278,7 @@ export const positiveTestLesson: Lesson = {
                 "Luma is rare, so there are many more people who can get a false positive.",
               correct: true,
               feedback:
-                "The 9 true positives are outnumbered by 89 false positives.",
+                "Out of 1,000 people, 990 could get a false positive. A 9% false-positive rate in that group gave us 89 false positives.",
             },
             {
               id: "few",
@@ -337,8 +337,8 @@ export const positiveTestLesson: Lesson = {
     },
   ],
   recap: [
-    "Start with how common the condition is in the group being tested.",
-    "Count everyone who tests positive, including false positives.",
-    "Out of that group, count the people who have the condition.",
+    "Start with everyone who tested positive. Of those 98 people, 9 had Luma.",
+    "When 1 in 5 people had Luma, that share rose to about 71%. The test stayed the same.",
+    "Try the same move with a spam filter. Of all the emails it flagged, how many were actually spam?",
   ],
 };
