@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { createRng, deriveSeed } from "./rng";
+import { createRng, deriveSeed, shuffle } from "./rng";
 
 describe("createRng", () => {
   test("replays the known Mulberry32 sequence for a seed", () => {
@@ -36,4 +36,14 @@ describe("deriveSeed", () => {
     expect(deriveSeed(-1, "")).toBe(deriveSeed(0xffffffff, ""));
     expect(deriveSeed(0, "")).toBe(0x811c9dc5);
   });
+});
+
+test("shuffles repeatably, preserves every item and leaves the input alone", () => {
+  const items = [0, 1, 2, 3, 4, 5];
+  const permuted = shuffle(items, 42);
+  expect(permuted).toEqual([1, 0, 4, 5, 2, 3]);
+  expect(shuffle(items, 42)).toEqual(permuted);
+  expect(shuffle(items, 43)).not.toEqual(permuted);
+  expect(items).toEqual([0, 1, 2, 3, 4, 5]);
+  expect(shuffle([], 42)).toEqual([]);
 });

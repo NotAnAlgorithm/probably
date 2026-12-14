@@ -1,6 +1,6 @@
 # IconArray
 
-Show a crowd as a grid and optionally pull one subset into a group.
+Show a crowd as a grid and optionally pull one subset into a group. The initial positions come from the step seed and stay consistent on reload.
 
 - `n` sets the crowd size. Each list in `attributes` contains zero-based person IDs. An ID can appear once in each list, so a person can have both attributes.
 - `labels` names the two attributes.

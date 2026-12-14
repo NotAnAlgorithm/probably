@@ -19,3 +19,14 @@ export function deriveSeed(base: number, key: string): number {
   }
   return hash >>> 0;
 }
+
+/** Returns a seeded Fisher–Yates permutation without mutating the input. */
+export function shuffle<T>(items: readonly T[], seed: number): T[] {
+  const shuffled = [...items];
+  const random = createRng(seed);
+  for (let last = shuffled.length - 1; last > 0; last -= 1) {
+    const index = Math.floor(random() * (last + 1));
+    [shuffled[last], shuffled[index]] = [shuffled[index], shuffled[last]];
+  }
+  return shuffled;
+}

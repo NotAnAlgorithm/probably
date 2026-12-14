@@ -1,4 +1,5 @@
-import { useRef, type PointerEvent } from "react";
+import { useMemo, useRef, type PointerEvent } from "react";
+import { shuffle } from "../lib/prob/rng";
 import {
   cellsAlongStroke,
   layoutCrowd,
@@ -16,6 +17,7 @@ interface CrowdPainting {
 
 export function CrowdGrid({
   people,
+  seed,
   groupBy,
   grouped = false,
   highlight,
@@ -23,6 +25,7 @@ export function CrowdGrid({
   painting,
 }: {
   people: readonly CrowdPerson[];
+  seed: number;
   groupBy?: CrowdAttribute;
   grouped?: boolean;
   highlight?: CrowdAttribute;
@@ -30,11 +33,21 @@ export function CrowdGrid({
   painting?: CrowdPainting;
 }) {
   const stroke = useRef<{ pointerId: number; slot: number } | null>(null);
-  if (!people.length) return null;
-  const layout = layoutCrowd(people, grouped ? groupBy : undefined);
+  const size = people.length;
+  const order = useMemo(
+    () =>
+      shuffle(
+        Array.from({ length: size }, (_, index) => index),
+        seed,
+      ),
+    [seed, size],
+  );
+  const crowd = order.map((index) => people[index]);
+  if (!size) return null;
+  const layout = layoutCrowd(crowd, grouped ? groupBy : undefined);
   const { columns, slots } = layout;
   const rows =
-    groupBy && !grouped ? layoutCrowd(people, groupBy).rows : layout.rows;
+    groupBy && !grouped ? layoutCrowd(crowd, groupBy).rows : layout.rows;
 
   function slotAt(event: PointerEvent<SVGSVGElement>) {
     const transform = event.currentTarget.getScreenCTM();
@@ -57,7 +70,7 @@ export function CrowdGrid({
       if (event.button !== 0 || stroke.current) return;
       const slot = slotAt(event);
       if (slot === undefined) return;
-      const person = people[slots.indexOf(slot)];
+      const person = crowd[slots.indexOf(slot)];
       if (!person || !painting.eligible.has(person.id)) return;
       event.currentTarget.setPointerCapture(event.pointerId);
       stroke.current = { pointerId: event.pointerId, slot };
@@ -70,7 +83,7 @@ export function CrowdGrid({
       if (slot === undefined || slot === current.slot) return;
       const ids = cellsAlongStroke(current.slot, slot, columns).flatMap(
         (cell) => {
-          const person = people[slots.indexOf(cell)];
+          const person = crowd[slots.indexOf(cell)];
           return person && painting.eligible.has(person.id) ? [person.id] : [];
         },
       );
@@ -90,7 +103,7 @@ export function CrowdGrid({
       data-paintable={painting ? "true" : undefined}
       {...handlers}
     >
-      {people.map((person, index) => {
+      {crowd.map((person, index) => {
         const slot = slots[index];
         const x = ((slot % columns) + 0.5) * pitch;
         const y = (Math.floor(slot / columns) + 0.5) * pitch;

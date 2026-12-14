@@ -26,6 +26,7 @@ export function IconArray({
       <figure className={styles.figure}>
         <CrowdGrid
           people={people}
+          seed={context.seed}
           groupBy={config.groupBy}
           grouped={grouped}
           highlight={config.highlight}

@@ -1,6 +1,6 @@
 # IconArrayBuilder
 
-Mark a crowd in stages and keep the same people for the next step.
+Mark a crowd in stages and keep the same people for the next step. The initial positions come from the step seed and stay consistent on reload.
 
 - `n` and `labels` describe the crowd and its two marks.
 - Each entry in `stages` has a `label`, an `attribute` to mark, and the exact `target` count.

@@ -20,6 +20,7 @@ import {
 
 export function IconArrayBuilder({
   config,
+  context,
   value,
   result,
   locked,
@@ -48,7 +49,7 @@ export function IconArrayBuilder({
   if (locked || result?.complete || !stage) {
     return (
       <figure className={styles.crowd}>
-        <CrowdGrid people={people} />
+        <CrowdGrid people={people} seed={context.seed} />
         <figcaption>
           <CrowdLegend {...config.labels} />
           <p>
@@ -96,6 +97,7 @@ export function IconArrayBuilder({
         <CrowdGrid
           key={stageIndex}
           people={people}
+          seed={context.seed}
           painting={{
             eligible,
             onStroke(ids, start) {
