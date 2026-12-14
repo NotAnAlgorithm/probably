@@ -2,8 +2,8 @@ import type { Lesson } from "../../engine/types";
 
 export const sampleLesson: Lesson = {
   slug: "sample",
-  title: "Sample lesson",
-  hook: "A fair coin has just landed heads five times in a row.",
+  title: "Five heads in a row",
+  hook: "You flip a fair coin five times. It lands heads every time.",
   minutes: 2,
   seed: 42,
   misconceptions: ["gamblers-fallacy"],
@@ -12,7 +12,7 @@ export const sampleLesson: Lesson = {
       id: "guess",
       phase: "commit",
       kind: "widget",
-      prompt: "Make a prediction",
+      prompt: "What about the next flip?",
       widget: {
         type: "predict-slider",
         config: {
@@ -21,6 +21,8 @@ export const sampleLesson: Lesson = {
           max: 100,
           step: 1,
           unit: "%",
+          confidenceHint:
+            "Rate how sure you are about your estimate. On the next step, compare that rating with how close you got.",
         },
       },
     },
@@ -28,7 +30,7 @@ export const sampleLesson: Lesson = {
       id: "compare",
       phase: "reconcile",
       kind: "widget",
-      prompt: "Compare your guess",
+      prompt: "How close were you?",
       widget: {
         type: "reveal-compare",
         config: {
@@ -43,7 +45,7 @@ export const sampleLesson: Lesson = {
               range: [0, 49],
               misconception: "gamblers-fallacy",
               message:
-                "The earlier heads do not make tails more likely on the next flip.",
+                "The coin is still fair. Tails has a 50% chance on the next flip.",
             },
             {
               range: [50, 50],
@@ -52,7 +54,7 @@ export const sampleLesson: Lesson = {
             {
               range: [51, 100],
               message:
-                "A run of heads does not make another head more likely on the next flip.",
+                "The coin is still fair. Heads has a 50% chance on the next flip.",
             },
           ],
         },
@@ -62,17 +64,17 @@ export const sampleLesson: Lesson = {
       id: "explain",
       phase: "explain",
       kind: "widget",
-      prompt: "Explain the result",
+      prompt: "Why 50%?",
       widget: {
         type: "choice",
         config: {
-          label: "Why is the chance of heads still 50%?",
+          label: "Pick the explanation that fits.",
           options: [
             {
               id: "independent",
-              label: "The result of each flip is independent.",
+              label: "Each flip is independent.",
               correct: true,
-              feedback: "Each flip has the same chance of heads.",
+              feedback: "The earlier flips have no effect on this one.",
             },
             {
               id: "due",
@@ -86,8 +88,8 @@ export const sampleLesson: Lesson = {
     },
   ],
   recap: [
-    "Fair coin flips are independent.",
-    "Heads and tails are equally likely on each flip.",
-    "A streak tells you what happened on earlier flips.",
+    "Each fair flip starts with a 50% chance of heads.",
+    "The chance stays the same after a streak.",
+    "Next time you feel sure a streak is about to end, ask what changed the odds.",
   ],
 };

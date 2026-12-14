@@ -26,6 +26,8 @@ test("renders the demo as text and respects reduced motion", () => {
   );
   expect(screen.getByText("30%")).toBeDefined();
   expect(screen.getByText("50%")).toBeDefined();
+  expect(screen.getByText("Your estimate was low")).toBeDefined();
+  expect(screen.getByText("You were 70% sure of your estimate.")).toBeDefined();
   expect(container.querySelector("[data-animate]")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Continue" }));
   expect(onComplete).toHaveBeenCalledWith(

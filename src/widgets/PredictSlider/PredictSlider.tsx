@@ -46,6 +46,7 @@ export function PredictSlider({
         />
       </div>
       <ConfidencePicker
+        hint={config.confidenceHint}
         value={draft.confidence}
         onChange={(confidence) => onChange({ ...draft, confidence })}
       />

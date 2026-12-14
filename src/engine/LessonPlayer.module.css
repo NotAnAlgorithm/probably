@@ -12,8 +12,17 @@
 }
 
 .lesson section,
-.recap h2 {
-  scroll-margin-block-start: var(--space-8);
+.recap h2,
+.lesson > h1 {
+  scroll-margin-block-start: var(--space-3);
+}
+
+.lesson > section:last-of-type {
+  min-block-size: calc(100svh - var(--space-8));
+}
+
+.lesson > section + section {
+  margin-block-start: var(--space-8);
 }
 
 .recap {

@@ -44,21 +44,33 @@ export function RevealCompare({
     : undefined;
   const dataAnimate = animate && !context.reducedMotion ? "true" : undefined;
   const previousConfidence = context.results[config.predictionFrom]?.confidence;
+  const verdict =
+    comparison.mode === "choice"
+      ? comparison.correct
+        ? "Correct"
+        : "Incorrect"
+      : comparison.prediction === comparison.actual
+        ? "Your estimate matched"
+        : comparison.prediction < comparison.actual
+          ? "Your estimate was low"
+          : "Your estimate was high";
 
   return (
     <div className={widgetStyles.stack}>
       {comparison.mode === "numeric" ? (
         <>
-          <p>
-            Your guess:{" "}
-            <strong>{format(comparison.prediction, comparison.unit)}</strong>
-          </p>
-          <p>
-            Actual value:{" "}
-            <strong className={widgetStyles.figure}>
-              {format(comparison.actual, comparison.unit)}
-            </strong>
-          </p>
+          <dl className={styles.values}>
+            <div>
+              <dt>Your estimate</dt>
+              <dd>{format(comparison.prediction, comparison.unit)}</dd>
+            </div>
+            <div>
+              <dt>Answer</dt>
+              <dd className={widgetStyles.figure}>
+                {format(comparison.actual, comparison.unit)}
+              </dd>
+            </div>
+          </dl>
           <div className={styles.scale} aria-hidden="true">
             {(
               [
@@ -95,29 +107,31 @@ export function RevealCompare({
           </p>
         </>
       )}
-      {(feedback || comparison.mode === "choice") && (
-        <FeedbackCallout
-          title={
-            comparison.mode === "choice" && comparison.correct
-              ? "Correct"
-              : misconception?.name
-          }
-          tone={
-            comparison.mode === "choice" && comparison.correct
-              ? "correct"
-              : undefined
-          }
-        >
-          {feedback && (
-            <p>
-              {misconception &&
-                (previousConfidence ?? 0) >= 0.9 &&
-                "This one surprises most people. "}
-              {feedback.message}
-            </p>
-          )}
-        </FeedbackCallout>
-      )}
+      <FeedbackCallout
+        title={verdict}
+        tone={
+          comparison.mode === "choice" && comparison.correct
+            ? "correct"
+            : undefined
+        }
+      >
+        {previousConfidence !== undefined && (
+          <p>
+            You were {Math.round(previousConfidence * 100)}% sure of your{" "}
+            {comparison.mode === "numeric" ? "estimate" : "answer"}.
+          </p>
+        )}
+        {feedback && (
+          <p>
+            {misconception && (
+              <>
+                <strong>{misconception.name}.</strong>{" "}
+              </>
+            )}
+            {feedback.message}
+          </p>
+        )}
+      </FeedbackCallout>
       {!locked && !result?.complete && (
         <Button
           onClick={() =>

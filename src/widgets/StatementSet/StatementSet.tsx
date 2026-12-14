@@ -31,7 +31,9 @@ export function StatementSet({
     <div className={styles.stack}>
       {checked && (
         <strong>
-          {result?.correct ? "All statements correct" : "Review your answers"}
+          {result?.correct
+            ? "All statements correct"
+            : "Some answers were incorrect"}
         </strong>
       )}
       {config.statements.map((statement, index) =>

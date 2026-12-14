@@ -30,11 +30,23 @@ test("renders the demo and withholds marked feedback on a deferred answer", () =
     <ChoiceQuestion {...props} config={config} result={result} locked />,
   );
   expect(screen.getByText("Your answer: Less than 50%")).toBeDefined();
-  expect(screen.queryByText("The gambler’s fallacy")).toBeNull();
+  expect(screen.queryByText("Incorrect")).toBeNull();
 
   rerender(
     <ChoiceQuestion {...props} config={choiceDemo} result={result} locked />,
   );
-  expect(screen.getByText("The gambler’s fallacy")).toBeDefined();
-  expect(screen.getByText(/This one surprises most people/)).toBeDefined();
+  expect(screen.getByText("Incorrect")).toBeDefined();
+  expect(screen.getByText("You were 90% sure of that answer.")).toBeDefined();
+  expect(screen.getByText("The gambler’s fallacy.")).toBeDefined();
+  expect(screen.getByText("Correct answer: 50%")).toBeDefined();
+
+  rerender(
+    <ChoiceQuestion
+      {...props}
+      config={choiceDemo}
+      result={completeChoice(choiceDemo, { option: "half", confidence: 0.9 })}
+      locked
+    />,
+  );
+  expect(screen.getByText("Correct", { exact: true })).toBeDefined();
 });

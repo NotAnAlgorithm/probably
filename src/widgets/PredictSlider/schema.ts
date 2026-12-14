@@ -8,6 +8,7 @@ export const predictSliderSchema = z
     max: z.number(),
     step: z.number().positive(),
     unit: z.string(),
+    confidenceHint: z.string().trim().min(1).optional(),
   })
   .superRefine(({ min, max, step }, context) => {
     const increments = (max - min) / step;

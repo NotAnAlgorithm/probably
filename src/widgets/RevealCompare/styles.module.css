@@ -1,3 +1,16 @@
+.values {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--space-3) var(--space-7);
+  margin: 0;
+}
+
+.values dd {
+  margin-inline-start: 0;
+  font-weight: 700;
+}
+
 .scale {
   display: grid;
   justify-self: stretch;

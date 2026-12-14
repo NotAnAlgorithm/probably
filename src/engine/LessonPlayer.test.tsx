@@ -70,7 +70,10 @@ const key = "pl:v1:engine-test";
 const button = (name: string) =>
   screen.getByRole<HTMLButtonElement>("button", { name });
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => {
+  localStorage.clear();
+  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+});
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
@@ -89,12 +92,19 @@ test("gates the steps, locks the prediction, and resumes the lesson after reload
   expect(screen.getByText("Your answer: Heads")).toBeDefined();
   expect(screen.getByText("Either outcome")).toBeDefined();
   expect(document.activeElement?.textContent).toContain("Compare");
+  expect(window.scrollTo).toHaveBeenCalledWith(
+    expect.objectContaining({ behavior: "smooth" }),
+  );
   expect(screen.queryByText("Every flip is independent.")).toBeNull();
   expect(localStorage.getItem(key)).toContain('"heads"');
   mounted.unmount();
 
   render(<LessonPlayer lesson={lesson} />);
   expect(screen.getByText("Either outcome")).toBeDefined();
+  expect(document.activeElement?.textContent).toContain("Compare");
+  expect(window.scrollTo).toHaveBeenLastCalledWith(
+    expect.objectContaining({ behavior: "instant" }),
+  );
   fireEvent.click(button("Continue"));
   expect(screen.getByText("Every flip is independent.")).toBeDefined();
   fireEvent.click(button("Continue"));

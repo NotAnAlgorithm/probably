@@ -26,27 +26,36 @@ export function ChoiceQuestion({
     const misconception = selected?.misconception
       ? context.misconceptions[selected.misconception]
       : undefined;
+    const confidence = result?.confidence;
+    const confidentMiss =
+      !deferred &&
+      selected?.correct === false &&
+      confidence !== undefined &&
+      confidence >= 0.9;
     return (
       <div className={styles.stack}>
         <p>Your answer: {selected?.label ?? "Unavailable"}</p>
-        {result?.confidence !== undefined && (
-          <p>Confidence: {Math.round(result.confidence * 100)}%</p>
+        {confidence !== undefined && !confidentMiss && (
+          <p>Confidence: {Math.round(confidence * 100)}%</p>
         )}
         {selected && !deferred && (
           <FeedbackCallout
-            title={
-              selected.correct
-                ? "Correct"
-                : (misconception?.name ?? "Take another look")
-            }
+            title={selected.correct ? "Correct" : "Incorrect"}
             tone={selected.correct ? "correct" : undefined}
           >
+            {confidentMiss && (
+              <p>
+                You were {Math.round(confidence * 100)}% sure of that answer.
+              </p>
+            )}
             {!selected.correct && <p>Correct answer: {answer?.label}</p>}
             {(selected.feedback || misconception) && (
               <p>
-                {!selected.correct &&
-                  (result?.confidence ?? 0) >= 0.9 &&
-                  "This one surprises most people. "}
+                {!selected.correct && misconception && (
+                  <>
+                    <strong>{misconception.name}.</strong>{" "}
+                  </>
+                )}
                 {selected.feedback ?? misconception?.correction}
               </p>
             )}

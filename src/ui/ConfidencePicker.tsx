@@ -10,14 +10,17 @@ const options = [
 
 export function ConfidencePicker({
   value,
+  hint,
   onChange,
 }: {
   value?: Confidence;
+  hint?: string;
   onChange: (value: Confidence) => void;
 }) {
   return (
     <SegmentedControl
       label="How sure are you?"
+      description={hint}
       options={options}
       value={value}
       onChange={onChange}
