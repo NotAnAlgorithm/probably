@@ -17,6 +17,7 @@ export const sampleExplorerSchema = z
     groups: z.array(group).min(1).max(2),
     shareLabel: text,
     threshold: proportion,
+    buildYear: z.boolean().optional(),
     slider: z
       .object({
         min: sampleSize,
@@ -28,9 +29,10 @@ export const sampleExplorerSchema = z
       .optional(),
   })
   .refine(
-    ({ groups, slider }) =>
+    ({ groups, slider, buildYear }) =>
       !slider ||
-      (groups.length === 1 &&
+      (!buildYear &&
+        groups.length === 1 &&
         slider.min <= groups[0].n &&
         groups[0].n < slider.max),
     {
@@ -48,6 +50,7 @@ const exploring = z.object({
 });
 
 export const sampleExplorerValueSchema = z.discriminatedUnion("phase", [
+  z.object({ phase: z.literal("simulate"), daysShown: z.int().nonnegative() }),
   z.object({ phase: z.literal("predict"), prediction: prediction.optional() }),
   exploring,
 ]);

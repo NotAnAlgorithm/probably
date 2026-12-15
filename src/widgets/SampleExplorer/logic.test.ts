@@ -1,7 +1,13 @@
 import { expect, test } from "vitest";
 import { deriveSeed } from "../../lib/prob/rng";
 import { simulateDailyShares } from "../../lib/prob/samples";
-import { moveSampleSize, plotDays, plotX, simulateGroup } from "./logic";
+import {
+  groupShares,
+  moveSampleSize,
+  plotDays,
+  plotX,
+  summarizeGroup,
+} from "./logic";
 
 test("keeps every day on the right side of a strict cutoff", () => {
   const { points } = plotDays([0.4, 0.6, 0.601, 0.62, 0.77], 0.61);
@@ -18,9 +24,16 @@ test("keeps every day on the right side of a strict cutoff", () => {
   }
 });
 
+test("labels exact cutoff values in the lower band and accounts for every day", () => {
+  const { buckets } = plotDays([0, 0.5, 0.6, 0.601, 1], 0.6);
+  expect(buckets.reduce((total, bucket) => total + bucket.count, 0)).toBe(5);
+  expect(buckets.find(({ end }) => end === 0.6)?.count).toBe(1);
+  expect(buckets.find(({ start }) => start === 0.6)?.count).toBe(1);
+});
+
 test("replays the per-group year and gives each comparison group a distinct seed", () => {
   const group = { label: "Hospital", n: 10, days: 365, p: 0.5 };
-  const plot = simulateGroup(group, 0.6, 42, 0);
+  const plot = summarizeGroup(groupShares(group, 42, 0), 0.6);
   const shares = simulateDailyShares(
     group.n,
     group.days,
@@ -30,8 +43,8 @@ test("replays the per-group year and gives each comparison group a distinct seed
 
   expect(plot.points).toHaveLength(365);
   expect(plot.above).toBe(shares.filter((share) => share > 0.6).length);
-  expect(plot).toEqual(simulateGroup(group, 0.6, 42, 0));
-  expect(plot).not.toEqual(simulateGroup(group, 0.6, 42, 1));
+  expect(groupShares(group, 42, 0)).toEqual(shares);
+  expect(groupShares(group, 42, 1)).not.toEqual(shares);
 });
 
 test("checks the prediction only once size has increased", () => {

@@ -17,7 +17,7 @@ interface Point {
 }
 
 export const plotWidth = units + 2 * inset;
-export const laneHeight = dotSpacing;
+export const plotHeight = 144;
 export const plotX = (share: number) => inset + share * units;
 
 export function moveSampleSize(
@@ -53,21 +53,31 @@ export function plotDays(shares: readonly number[], threshold: number) {
       above: share > threshold,
     };
   });
-  return { points, rows };
+  const buckets = ends
+    .map((end, index) => ({
+      start: ends[index - 1] ?? 0,
+      end,
+      includesStart: index === 0,
+      count: used[index],
+    }))
+    .filter(({ count }) => count > 0);
+  return { points, rows, buckets };
 }
 
-export function simulateGroup(
+export function groupShares(
   group: SampleExplorerConfig["groups"][number],
-  threshold: number,
   seed: number,
   index: number,
 ) {
-  const shares = simulateDailyShares(
+  return simulateDailyShares(
     group.n,
     group.days,
     group.p,
     deriveSeed(seed, String(index)),
   );
+}
+
+export function summarizeGroup(shares: readonly number[], threshold: number) {
   return {
     ...plotDays(shares, threshold),
     ...summarizeDailyShares(shares, threshold),

@@ -25,7 +25,7 @@ afterEach(() => {
 });
 
 test("keeps the prediction distinct from the observed year and its long-run comparison", () => {
-  render(<LessonPlayer lesson={smallSamplesLesson} />);
+  const mounted = render(<LessonPlayer lesson={smallSamplesLesson} />);
   fireEvent.click(
     screen.getByRole("radio", { name: "About the same at both" }),
   );
@@ -35,7 +35,29 @@ test("keeps the prediction distinct from the observed year and its long-run comp
   fireEvent.click(screen.getByRole("radio", { name: "Fairly sure (90%)" }));
   fireEvent.click(screen.getByRole("button", { name: "Lock in my answer" }));
 
-  const simulation = screen.getByRole("region", { name: "One simulated year" });
+  const currentSimulation = () =>
+    screen.getByRole("region", { name: "One simulated year" });
+  expect(
+    within(currentSimulation()).getByRole<HTMLButtonElement>("button", {
+      name: "Continue",
+    }).disabled,
+  ).toBe(true);
+  fireEvent.click(
+    within(currentSimulation()).getByRole("button", {
+      name: "One day",
+    }),
+  );
+  expect(within(currentSimulation()).getAllByText(/Day 1:/)).toHaveLength(2);
+  fireEvent.click(
+    within(currentSimulation()).getByRole("button", { name: "25 days" }),
+  );
+  mounted.unmount();
+  render(<LessonPlayer lesson={smallSamplesLesson} />);
+  const simulation = currentSimulation();
+  expect(within(simulation).getAllByText(/Day 26:/)).toHaveLength(2);
+  fireEvent.click(
+    within(simulation).getByRole("button", { name: "Full year" }),
+  );
   const yearSeed = deriveSeed(smallSamplesLesson.seed, "simulate");
   const observed = [10, 100].map(
     (n, index) =>

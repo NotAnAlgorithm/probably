@@ -81,6 +81,9 @@ test("locks a prediction before exploring and retains the final observed year", 
   fireEvent.change(slider, { target: { value: "500" } });
   expect(continueButton.disabled).toBe(false);
   expect(screen.getByText(config.slider!.explanation)).toBeDefined();
+  expect(screen.getByText("Starting size")).toBeDefined();
+  expect(screen.getByText("(10 per day)")).toBeDefined();
+  expect(screen.getByText("Your selected size")).toBeDefined();
   expect(screen.getByText("(500 per day)")).toBeDefined();
 
   fireEvent.click(continueButton);

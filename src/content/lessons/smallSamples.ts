@@ -64,7 +64,10 @@ export const smallSamplesLesson: Lesson = {
       id: "simulate",
       phase: "simulate",
       prompt: "One simulated year",
-      widget: { type: "sample-explorer", config: hospitalYear },
+      widget: {
+        type: "sample-explorer",
+        config: { ...hospitalYear, buildYear: true },
+      },
     },
     {
       kind: "widget",
@@ -117,7 +120,7 @@ export const smallSamplesLesson: Lesson = {
             prompt:
               "As the number of births rises, what happens to the spread of the daily percentages?",
             explanation:
-              "As the daily total grows, the percentages generally bunch closer to 50%. Each birth makes up a smaller part of the day's total.",
+              "Both plots come from a 50% chance for each birth. With more births in a day, there’s more room for the results to balance out, so more days land close to 50%.",
           },
         },
       },

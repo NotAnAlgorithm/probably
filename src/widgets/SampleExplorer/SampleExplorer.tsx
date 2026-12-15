@@ -5,7 +5,7 @@ import { SegmentedControl } from "../../ui/SegmentedControl";
 import { Slider } from "../../ui/Slider";
 import widgetStyles from "../widget.module.css";
 import { DotPlot, formatPercent } from "./DotPlot";
-import { moveSampleSize, simulateGroup } from "./logic";
+import { groupShares, moveSampleSize, summarizeGroup } from "./logic";
 import {
   sampleExplorerValueSchema,
   type SampleExplorerConfig,
@@ -31,26 +31,59 @@ export function SampleExplorer({
   const saved = sampleExplorerValueSchema.safeParse(result?.value);
   const state = saved.success ? saved.data : value;
   const exploring = state?.phase === "explore" ? state : undefined;
-  const { slider, groups, threshold } = config;
+  const { slider, groups, threshold, buildYear } = config;
   const start = groups[0].n;
   const size = exploring?.size ?? start;
   const finished = locked || Boolean(result?.complete);
+  const days = Math.max(...groups.map((group) => group.days));
+  const daysShown =
+    buildYear && !finished
+      ? Math.min(days, state?.phase === "simulate" ? state.daysShown : 0)
+      : days;
   const controls = useRef<HTMLDivElement>(null);
   const focusSlider = useRef(false);
 
-  const plots = useMemo(
-    () =>
-      groups.map((group, index) =>
-        simulateGroup(
-          index === 0 && slider ? { ...group, n: size } : group,
-          threshold,
-          context.seed,
-          index,
-        ),
-      ),
-    [groups, slider, size, threshold, context.seed],
+  const baseline = useMemo(
+    () => groups.map((group, index) => groupShares(group, context.seed, index)),
+    [groups, context.seed],
   );
-  const rows = Math.max(...plots.map((plot) => plot.rows));
+  const adjusted = useMemo(
+    () =>
+      size === start
+        ? baseline[0]
+        : groupShares({ ...groups[0], n: size }, context.seed, 0),
+    [baseline, groups, start, size, context.seed],
+  );
+  const panels = useMemo(() => {
+    if (slider)
+      return [
+        {
+          label: "Your selected size",
+          group: { ...groups[0], n: size },
+          shares: adjusted,
+        },
+        { label: "Starting size", group: groups[0], shares: baseline[0] },
+      ];
+    return groups.map((group, index) => ({
+      label: group.label,
+      group,
+      shares: baseline[index].slice(0, daysShown),
+    }));
+  }, [slider, groups, baseline, adjusted, size, daysShown]);
+  const plots = useMemo(
+    () => panels.map(({ shares }) => summarizeGroup(shares, threshold)),
+    [panels, threshold],
+  );
+  const yearRows = useMemo(
+    () =>
+      buildYear
+        ? Math.max(
+            ...baseline.map((shares) => summarizeGroup(shares, threshold).rows),
+          )
+        : 1,
+    [buildYear, baseline, threshold],
+  );
+  const rows = Math.max(yearRows, ...plots.map((plot) => plot.rows));
   const cutoff = formatPercent(threshold);
   const prediction = predictions.find(
     (entry) => entry.value === exploring?.prediction,
@@ -64,7 +97,7 @@ export function SampleExplorer({
   }, [exploring]);
 
   if (slider && !exploring && !finished) {
-    const choice = state?.prediction;
+    const choice = state?.phase === "predict" ? state.prediction : undefined;
     return (
       <div className={widgetStyles.stack}>
         <SegmentedControl
@@ -92,8 +125,36 @@ export function SampleExplorer({
     );
   }
 
+  const showDays = (count: number) =>
+    onChange({ phase: "simulate", daysShown: Math.min(days, count) });
+
   return (
     <div className={widgetStyles.stack}>
+      {buildYear && !finished && (
+        <>
+          <p>
+            Add a day and see where its percentage lands. Add more days to see
+            where the dots pile up.
+          </p>
+          <div className={styles.actions}>
+            <Button
+              disabled={daysShown >= days}
+              onClick={() => showDays(daysShown + 1)}
+            >
+              One day
+            </Button>
+            <Button
+              disabled={daysShown >= days}
+              onClick={() => showDays(daysShown + 25)}
+            >
+              25 days
+            </Button>
+            <Button disabled={daysShown >= days} onClick={() => showDays(days)}>
+              Full year
+            </Button>
+          </div>
+        </>
+      )}
       {slider && exploring && (
         <>
           {!finished && (
@@ -113,39 +174,112 @@ export function SampleExplorer({
           )}
           <p>Your prediction: {prediction?.label.toLowerCase()}.</p>
           {!exploring.checked && !finished && (
-            <p>Increase the group size to check your prediction.</p>
+            <p>
+              Increase the group size and compare it with the starting plot.
+              Look for how far the dots reach on either side of the middle.
+            </p>
           )}
         </>
       )}
-      <p className={styles.legend}>
-        <span className={styles.ring} aria-hidden="true" />
-        One dot per day. A ring marks a day above {cutoff}.
-      </p>
+      {!buildYear && (
+        <p>Each dot is one simulated day. Nearby percentages share a band.</p>
+      )}
       <div className={styles.plots}>
-        {plots.map((plot, index) => {
-          const group = groups[index];
+        {panels.map(({ label, group, shares }, index) => {
+          const plot = plots[index];
+          const latest =
+            buildYear && !finished && shares.length > 0
+              ? shares.at(-1)
+              : undefined;
           return (
             <figure className={styles.figure} key={index}>
               <figcaption>
-                <strong>{group.label}</strong>
-                <span> ({slider ? size : group.n} per day)</span>
+                <strong>{label}</strong>
+                <span> ({group.n} per day)</span>
               </figcaption>
-              <DotPlot plot={plot} rows={rows} threshold={threshold} />
-              <p className={styles.axisTitle}>{config.shareLabel}</p>
-              <p role="status" aria-label={`${group.label} results`}>
-                <strong>
-                  {plot.above} of {group.days} days
-                </strong>{" "}
-                above {cutoff}.
-                {plot.range && (
-                  <>
-                    {" "}
-                    Daily shares ranged from {formatPercent(
-                      plot.range.min,
-                    )} to {formatPercent(plot.range.max)}.
-                  </>
+              <div className={styles.key}>
+                {group.p !== threshold && (
+                  <span>
+                    <i className={styles.centerKey} aria-hidden="true" />
+                    {formatPercent(group.p)} model average
+                  </span>
                 )}
-              </p>
+                <span>
+                  <i className={styles.cutoffKey} aria-hidden="true" />
+                  {cutoff}{" "}
+                  {group.p === threshold
+                    ? "model average and cutoff"
+                    : "cutoff"}
+                </span>
+                <span>
+                  <i className={styles.ring} aria-hidden="true" />
+                  Day above {cutoff}
+                </span>
+              </div>
+              <DotPlot
+                plot={plot}
+                rows={rows}
+                threshold={threshold}
+                center={group.p}
+                highlightLatest={latest !== undefined}
+              />
+              <p className={styles.axisTitle}>{config.shareLabel}</p>
+              <div role="status" aria-label={`${label} results`}>
+                {latest !== undefined && (
+                  <p>
+                    <span className={styles.latestKey} aria-hidden="true" />
+                    Day {shares.length}: {Math.round(latest * group.n)} of{" "}
+                    {group.n} ({formatPercent(latest)}).
+                  </p>
+                )}
+                {shares.length > 0 ? (
+                  <p>
+                    <strong>
+                      {plot.above} of {shares.length} days
+                    </strong>{" "}
+                    above {cutoff}.
+                    {plot.range && (
+                      <>
+                        {" "}
+                        Daily shares ranged from {formatPercent(
+                          plot.range.min,
+                        )}{" "}
+                        to {formatPercent(plot.range.max)}.
+                      </>
+                    )}
+                  </p>
+                ) : (
+                  <p>Simulate a day to add the first dot.</p>
+                )}
+              </div>
+              {plot.buckets.length > 0 && (
+                <details className={styles.buckets}>
+                  <summary>Day counts by percentage band</summary>
+                  <table className={styles.table}>
+                    <thead>
+                      <tr>
+                        <th scope="col">Daily percentage</th>
+                        <th scope="col">Days</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {plot.buckets.map(
+                        ({ start, end, count, includesStart }) => (
+                          <tr key={end}>
+                            <td>
+                              {includesStart
+                                ? "0%"
+                                : `Over ${formatPercent(start)}`}{" "}
+                              through {formatPercent(end)}
+                            </td>
+                            <td>{count}</td>
+                          </tr>
+                        ),
+                      )}
+                    </tbody>
+                  </table>
+                </details>
+              )}
             </figure>
           );
         })}
@@ -153,7 +287,9 @@ export function SampleExplorer({
       {slider && exploring?.checked && <p>{slider.explanation}</p>}
       {!finished && (
         <Button
-          disabled={Boolean(slider && !exploring?.checked)}
+          disabled={Boolean(
+            (slider && !exploring?.checked) || daysShown < days,
+          )}
           onClick={() =>
             onComplete({ complete: true, value: exploring ?? null })
           }
