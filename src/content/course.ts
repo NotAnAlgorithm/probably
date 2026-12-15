@@ -1,5 +1,6 @@
 import { lessonSchema } from "../engine/schema";
 import type { Lesson } from "../engine/types";
+import { outOfWhomLesson } from "./lessons/outOfWhom";
 import { positiveTestLesson } from "./lessons/positiveTest";
 import { sampleLesson } from "./lessons/sample";
 import { smallSamplesLesson } from "./lessons/smallSamples";
@@ -7,6 +8,7 @@ import { smallSamplesLesson } from "./lessons/smallSamples";
 export const lessons: readonly Lesson[] = [
   sampleLesson,
   smallSamplesLesson,
+  outOfWhomLesson,
   positiveTestLesson,
 ];
 

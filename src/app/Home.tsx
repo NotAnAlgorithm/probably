@@ -19,6 +19,11 @@ export function Home() {
           Try Small samples swing more
         </Link>
       </p>
+      <p>
+        <Link className={styles.lessonLink} to="/learn/out-of-whom">
+          Try Out of whom?
+        </Link>
+      </p>
     </>
   );
 }

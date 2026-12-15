@@ -492,8 +492,8 @@ Done when: the lesson runs end to end on desktop and phone and the crowd reveal 
 
 ### M5. Lesson 3: Out of whom?
 
-- [ ] Widget: TwoWayTable; IconArray regroup mode
-- [ ] Full lesson content
+- [x] Widget: TwoWayTable; IconArray regroup mode
+- [x] Full lesson content
 
 ### M6. Lesson 1: Streaks happen
 
