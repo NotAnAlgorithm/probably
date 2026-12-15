@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { Link, Outlet } from "react-router";
+import { ThemeButton } from "./ThemeButton";
 import styles from "./Layout.module.css";
 
 export function Layout() {
@@ -23,6 +24,7 @@ export function Layout() {
           <Link className={styles.homeLink} to="/">
             Probably
           </Link>
+          <ThemeButton className={styles.themeButton} />
         </div>
       </header>
       <main

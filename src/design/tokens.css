@@ -1,17 +1,17 @@
 :root {
   /* Surfaces and text */
-  --paper: #f6f7f5;
-  --stage: #eceff0;
-  --ink: #1b2b4b;
-  --ink-muted: #5a6475;
-  --rule: #d8dde3;
+  --paper: light-dark(#f6f7f5, #12161c);
+  --stage: light-dark(#eceff0, #1a1f27);
+  --ink: light-dark(#1b2b4b, #e6e9ee);
+  --ink-muted: light-dark(#5a6475, #a3acb9);
+  --rule: light-dark(#d8dde3, #2e3541);
 
   /* Data and focus */
-  --dot: #c3cad3;
-  --has: #d55e00;
-  --positive: #0072b2;
-  --correct: #007a5a;
-  --focus: #0072b2;
+  --dot: light-dark(#c3cad3, #4a5361);
+  --has: light-dark(#d55e00, #f0793a);
+  --positive: light-dark(#0072b2, #56b4e9);
+  --correct: light-dark(#007a5a, #3fbf9b);
+  --focus: light-dark(#0072b2, #56b4e9);
 
   /* Typography */
   --font: "Atkinson Hyperlegible Next", "Public Sans", system-ui, sans-serif;
@@ -34,19 +34,4 @@
   --space-7: 48px;
   --space-8: 64px;
   --radius-control: 6px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #12161c;
-    --stage: #1a1f27;
-    --ink: #e6e9ee;
-    --ink-muted: #a3acb9;
-    --rule: #2e3541;
-    --dot: #4a5361;
-    --has: #f0793a;
-    --positive: #56b4e9;
-    --correct: #3fbf9b;
-    --focus: #56b4e9;
-  }
 }
