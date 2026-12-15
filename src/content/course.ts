@@ -5,6 +5,7 @@ import { positiveTestLesson } from "./lessons/positiveTest";
 import { sampleLesson } from "./lessons/sample";
 import { smallSamplesLesson } from "./lessons/smallSamples";
 import { streaksLesson } from "./lessons/streaks";
+import { quickCheckLesson } from "./quickCheck";
 
 export const lessons: readonly Lesson[] = [
   sampleLesson,
@@ -14,7 +15,9 @@ export const lessons: readonly Lesson[] = [
   positiveTestLesson,
 ];
 
-export function validateCourse(course: readonly Lesson[] = lessons) {
+export function validateCourse(
+  course: readonly Lesson[] = [...lessons, quickCheckLesson],
+) {
   for (const lesson of course) {
     const parsed = lessonSchema.safeParse(lesson);
     if (!parsed.success)

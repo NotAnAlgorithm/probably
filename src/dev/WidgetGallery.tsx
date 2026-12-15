@@ -11,6 +11,7 @@ import { iconArrayDemo, iconArrayRegroupDemo } from "../widgets/IconArray/demo";
 import { iconArrayBuilderDemo } from "../widgets/IconArrayBuilder/demo";
 import { predictSliderDemo } from "../widgets/PredictSlider/demo";
 import { prevalenceExplorerDemo } from "../widgets/PrevalenceExplorer/demo";
+import { quickCheckDemo } from "../widgets/QuickCheck/demo";
 import { revealDemo, revealDemoResults } from "../widgets/RevealCompare/demo";
 import { sampleExplorerDemo } from "../widgets/SampleExplorer/demo";
 import { sequenceBuilderDemo } from "../widgets/SequenceBuilder/demo";
@@ -27,6 +28,7 @@ type Demo = WidgetConfig & {
   results?: Record<string, WidgetResult>;
 };
 const demos: readonly Demo[] = [
+  { type: "quick-check", name: "Quick check", config: quickCheckDemo },
   { type: "spot-the-fake", name: "Spot the fake", config: spotTheFakeDemo },
   {
     type: "simulation-histogram",

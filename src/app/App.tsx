@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from "react-router";
 import { Home } from "./Home";
 import { Layout } from "./Layout";
 
+const CheckPage = lazy(() => import("./CheckPage"));
 const LessonPage = lazy(() => import("./LessonPage"));
 const WidgetGallery = import.meta.env.DEV
   ? lazy(() => import("../dev/WidgetGallery"))
@@ -13,6 +14,14 @@ export function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
+        <Route
+          path="check"
+          element={
+            <Suspense fallback={<p>Loading quick check…</p>}>
+              <CheckPage />
+            </Suspense>
+          }
+        />
         <Route
           path="learn/:slug"
           element={

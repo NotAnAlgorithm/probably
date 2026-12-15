@@ -31,6 +31,11 @@ import {
   prevalenceValueSchema,
 } from "../widgets/PrevalenceExplorer";
 import {
+  QuickCheck,
+  quickCheckSchema,
+  quickCheckValueSchema,
+} from "../widgets/QuickCheck";
+import {
   RevealCompare,
   revealCompareSchema,
   revealValueSchema,
@@ -97,6 +102,11 @@ export function defineWidget<Config, Value extends JsonValue>(
 }
 
 export const widgetRegistry = {
+  "quick-check": defineWidget(
+    quickCheckSchema,
+    quickCheckValueSchema,
+    QuickCheck,
+  ),
   "spot-the-fake": defineWidget(
     spotTheFakeSchema,
     spotTheFakeValueSchema,

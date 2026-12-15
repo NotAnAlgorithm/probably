@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef } from "react";
+import { useId, useLayoutEffect, useRef, type ReactNode } from "react";
 import { misconceptions } from "../content/misconceptions";
 import { deriveSeed } from "../lib/prob/rng";
 import { Button } from "../ui/Button";
@@ -22,7 +22,13 @@ function progressPhase(phase: Phase): ProgressPhase | undefined {
   }
 }
 
-export function LessonPlayer({ lesson }: { lesson: Lesson }) {
+export function LessonPlayer({
+  lesson,
+  recapAction,
+}: {
+  lesson: Lesson;
+  recapAction?: ReactNode;
+}) {
   const { progress, active, finished, dispatch } = useLessonState(lesson);
   const reducedMotion = useReducedMotion();
   const id = useId();
@@ -170,6 +176,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
               <li key={index}>{line}</li>
             ))}
           </ul>
+          {recapAction && <p>{recapAction}</p>}
         </section>
       )}
       {Object.keys(progress).length > 0 && (
