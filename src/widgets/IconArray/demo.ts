@@ -12,3 +12,18 @@ export const iconArrayDemo: IconArrayConfig = {
   labels: { has: "With the condition", positive: "Tested positive" },
   groupBy: "positive",
 };
+
+export const iconArrayRegroupDemo: IconArrayConfig = {
+  n: 100,
+  attributes: {
+    has: Array.from({ length: 20 }, (_, index) => index),
+    positive: [
+      ...Array.from({ length: 16 }, (_, index) => index),
+      ...Array.from({ length: 12 }, (_, index) => 20 + index),
+    ],
+  },
+  labels: { has: "With flu", positive: "With fever" },
+  initialGroupBy: "has",
+  groupBy: "positive",
+  regroupLabel: "Group by fever",
+};

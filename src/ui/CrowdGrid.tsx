@@ -59,6 +59,7 @@ export function CrowdGrid({
   people,
   seed,
   groupBy,
+  initialGroupBy,
   grouped = false,
   highlight,
   animate = false,
@@ -67,6 +68,7 @@ export function CrowdGrid({
   people: readonly CrowdPerson[];
   seed: number;
   groupBy?: CrowdAttribute;
+  initialGroupBy?: CrowdAttribute;
   grouped?: boolean;
   highlight?: CrowdAttribute;
   animate?: boolean;
@@ -84,10 +86,13 @@ export function CrowdGrid({
   );
   const crowd = order.map((index) => people[index]);
   if (!size) return null;
-  const layout = layoutCrowd(crowd, grouped ? groupBy : undefined);
+  const layout = layoutCrowd(crowd, grouped ? groupBy : initialGroupBy);
   const { columns, slots } = layout;
-  const rows =
-    groupBy && !grouped ? layoutCrowd(crowd, groupBy).rows : layout.rows;
+  const otherGroup = grouped ? initialGroupBy : groupBy;
+  // Reserve enough space for either grouping so only the marks move.
+  const rows = otherGroup
+    ? Math.max(layout.rows, layoutCrowd(crowd, otherGroup).rows)
+    : layout.rows;
 
   function slotAt(event: PointerEvent<SVGSVGElement>) {
     const transform = event.currentTarget.getScreenCTM();

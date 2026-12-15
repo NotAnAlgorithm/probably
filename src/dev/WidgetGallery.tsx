@@ -7,7 +7,7 @@ import { Button } from "../ui/Button";
 import { StepFrame } from "../ui/StepFrame";
 import { choiceDemo } from "../widgets/ChoiceQuestion/demo";
 import { frequencyTreeDemo } from "../widgets/FrequencyTree/demo";
-import { iconArrayDemo } from "../widgets/IconArray/demo";
+import { iconArrayDemo, iconArrayRegroupDemo } from "../widgets/IconArray/demo";
 import { iconArrayBuilderDemo } from "../widgets/IconArrayBuilder/demo";
 import { predictSliderDemo } from "../widgets/PredictSlider/demo";
 import { prevalenceExplorerDemo } from "../widgets/PrevalenceExplorer/demo";
@@ -41,6 +41,11 @@ const demos: readonly Demo[] = [
   { type: "statement-set", name: "Statement set", config: statementDemo },
   { type: "two-way-table", name: "Two-way table", config: twoWayTableDemo },
   { type: "icon-array", name: "Icon array", config: iconArrayDemo },
+  {
+    type: "icon-array",
+    name: "Icon array with two groupings",
+    config: iconArrayRegroupDemo,
+  },
   {
     type: "icon-array-builder",
     name: "Icon array builder",
