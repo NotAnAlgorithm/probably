@@ -1,15 +1,11 @@
 import type { Lesson, WidgetConfig } from "../../engine/types";
 import { naturalFrequencies } from "../../lib/prob/bayes";
 
-const example = {
-  population: 1000,
-  prevalence: 0.01,
-  sensitivity: 0.9,
-  falsePositiveRate: 0.09,
-};
+import { positiveTestExample as example } from "../positiveTestExample";
+
 const { withCondition, withoutCondition, truePositives, falsePositives } =
   naturalFrequencies(example);
-const conditionName = "Luma";
+const { conditionName } = example;
 const startingPrevalence = "1 in 100 people have Luma (10 out of 1,000).";
 const labels = { has: "With Luma", positive: "Tested positive" };
 

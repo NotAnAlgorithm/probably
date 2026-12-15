@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Navigate, useParams, useSearchParams } from "react-router";
+import { useParams, useSearchParams } from "react-router";
 import { lessons } from "../content/course";
 import { LessonPlayer } from "../engine/LessonPlayer";
 import type { Lesson } from "../engine/types";
+import { NotFound } from "./NotFound";
 import {
   attemptBaseline,
   currentBaseline,
@@ -32,7 +33,7 @@ export default function LessonPage() {
   const { slug } = useParams();
   const [query] = useSearchParams();
   const lesson = lessons.find((entry) => entry.slug === slug);
-  if (!lesson) return <Navigate to="/" replace />;
+  if (!lesson) return <NotFound />;
   const revisitStep = query.get("step") ?? undefined;
   const key = `${lesson.slug}:${revisitStep ?? ""}`;
   return lesson.slug === "checkpoint" ? (

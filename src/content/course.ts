@@ -9,7 +9,7 @@ import { streaksLesson } from "./lessons/streaks";
 import { quickCheckLesson } from "./quickCheck";
 
 export const lessons: readonly Lesson[] = [
-  sampleLesson,
+  ...(import.meta.env.DEV ? [sampleLesson] : []),
   streaksLesson,
   smallSamplesLesson,
   outOfWhomLesson,

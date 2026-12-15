@@ -1,34 +1,51 @@
 import { Link } from "react-router";
+import { courseOutline } from "../content/courseOutline";
+import { PositiveTestPreview } from "./PositiveTestPreview";
 import styles from "./Home.module.css";
 
 export function Home() {
   return (
     <>
       <h1>Thinking in chances</h1>
-      <p>
-        Five interactive lessons on chance, conditional probability and base
-        rates are in development.
-      </p>
-      <p>
-        <Link className={styles.lessonLink} to="/learn/positive-test">
-          Try The positive test
+      <PositiveTestPreview />
+      <section className={styles.course} aria-labelledby="course-title">
+        <h2 id="course-title">The course</h2>
+        <p>
+          Take a short quick check before the lessons if you’d like to compare
+          your answers at the end.
+        </p>
+        <Link className={styles.lessonLink} to="/check">
+          Take the quick check
         </Link>
-      </p>
-      <p>
-        <Link className={styles.lessonLink} to="/learn/streaks">
-          Try Streaks happen
-        </Link>
-      </p>
-      <p>
-        <Link className={styles.lessonLink} to="/learn/small-samples">
-          Try Small samples swing more
-        </Link>
-      </p>
-      <p>
-        <Link className={styles.lessonLink} to="/learn/out-of-whom">
-          Try Out of whom?
-        </Link>
-      </p>
+        <ol>
+          {courseOutline.map(({ slug, title }) => (
+            <li key={slug}>
+              <Link className={styles.lessonLink} to={`/learn/${slug}`}>
+                {title}
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className={styles.course} aria-labelledby="course-about">
+        <h2 id="course-about">About</h2>
+        <p>
+          Thinking in chances is a free course about probability. Make a guess,
+          work through an example, then try the idea in a new situation. The
+          lessons and your progress work in your browser.
+        </p>
+      </section>
+      <footer className={styles.footer}>
+        <a href="https://github.com/NotAnAlgorithm/probably/blob/main/LICENSE">
+          MIT code license
+        </a>
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+          CC BY-SA 4.0 lessons
+        </a>
+        <a href="https://github.com/NotAnAlgorithm/probably/blob/main/ATTRIBUTION.md">
+          Attributions
+        </a>
+      </footer>
     </>
   );
 }

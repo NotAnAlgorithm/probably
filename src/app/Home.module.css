@@ -4,3 +4,61 @@
   min-block-size: 44px;
   min-inline-size: 44px;
 }
+
+.preview h2 {
+  margin-block-end: var(--space-3);
+}
+
+.guess,
+.reveal {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.guess {
+  inline-size: min(100%, var(--measure));
+}
+
+.guess > :first-child,
+.reveal > svg {
+  justify-self: stretch;
+}
+
+.reveal {
+  padding: clamp(var(--space-3), 4vw, var(--space-5));
+  border-radius: 4px;
+  background: var(--stage);
+}
+
+.reveal p {
+  margin: 0;
+}
+
+.figure {
+  font-size: var(--text-figure);
+}
+
+.course {
+  margin-block-start: var(--space-7);
+}
+
+.course ol {
+  padding-inline-start: var(--space-5);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-block-start: var(--space-7);
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--rule);
+  font-size: var(--text-sm);
+}
+
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}

@@ -503,9 +503,9 @@ Done when: the lesson runs end to end on desktop and phone and the crowd reveal 
 
 ### M7. Checkpoint and course shell
 
-- [ ] Widgets: QuickCheck, CalibrationSummary
-- [ ] Quick check (pre) and checkpoint lesson with the parallel post items
-- [ ] Landing page with the live question, lesson list and about paragraph; 404 page
+- [x] Widgets: QuickCheck, CalibrationSummary
+- [x] Quick check (pre) and checkpoint lesson with the parallel post items
+- [x] Landing page with the live question, lesson list and about paragraph; 404 page
 
 Done when: someone new can land, take the quick check, complete all five lessons and see their before-and-after.
 
