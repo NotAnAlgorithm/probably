@@ -2,8 +2,13 @@ import { lessonSchema } from "../engine/schema";
 import type { Lesson } from "../engine/types";
 import { positiveTestLesson } from "./lessons/positiveTest";
 import { sampleLesson } from "./lessons/sample";
+import { smallSamplesLesson } from "./lessons/smallSamples";
 
-export const lessons: readonly Lesson[] = [sampleLesson, positiveTestLesson];
+export const lessons: readonly Lesson[] = [
+  sampleLesson,
+  smallSamplesLesson,
+  positiveTestLesson,
+];
 
 export function validateCourse(course: readonly Lesson[] = lessons) {
   for (const lesson of course) {

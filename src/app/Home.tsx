@@ -14,6 +14,11 @@ export function Home() {
           Try The positive test
         </Link>
       </p>
+      <p>
+        <Link className={styles.lessonLink} to="/learn/small-samples">
+          Try Small samples swing more
+        </Link>
+      </p>
     </>
   );
 }

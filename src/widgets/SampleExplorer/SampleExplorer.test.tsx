@@ -81,9 +81,7 @@ test("locks a prediction before exploring and retains the final observed year", 
   fireEvent.change(slider, { target: { value: "500" } });
   expect(continueButton.disabled).toBe(false);
   expect(screen.getByText(config.slider!.explanation)).toBeDefined();
-  expect(
-    screen.getByRole("status", { name: "Small hospital results" }).textContent,
-  ).toContain("With 500 per day");
+  expect(screen.getByText("(500 per day)")).toBeDefined();
 
   fireEvent.click(continueButton);
   expect(onComplete).toHaveBeenCalledWith({
@@ -96,7 +94,5 @@ test("locks a prediction before exploring and retains the final observed year", 
     },
   });
   expect(screen.queryByRole("slider")).toBeNull();
-  expect(
-    screen.getByRole("status", { name: "Small hospital results" }).textContent,
-  ).toContain("With 500 per day");
+  expect(screen.getByText("(500 per day)")).toBeDefined();
 });

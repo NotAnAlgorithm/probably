@@ -487,8 +487,8 @@ Done when: the lesson runs end to end on desktop and phone and the crowd reveal 
 
 ### M4. Lesson 2: Small samples swing more
 
-- [ ] Widget: SampleExplorer, including the prediction gate on its slider
-- [ ] Full lesson content
+- [x] Widget: SampleExplorer, including the prediction gate on its slider
+- [x] Full lesson content
 
 ### M5. Lesson 3: Out of whom?
 

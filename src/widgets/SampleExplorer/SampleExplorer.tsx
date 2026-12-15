@@ -128,7 +128,7 @@ export function SampleExplorer({
             <figure className={styles.figure} key={index}>
               <figcaption>
                 <strong>{group.label}</strong>
-                {!slider && <span> ({group.n} per day)</span>}
+                <span> ({slider ? size : group.n} per day)</span>
               </figcaption>
               <DotPlot plot={plot} rows={rows} threshold={threshold} />
               <p className={styles.axisTitle}>{config.shareLabel}</p>
@@ -136,7 +136,7 @@ export function SampleExplorer({
                 <strong>
                   {plot.above} of {group.days} days
                 </strong>{" "}
-                above {cutoff}.{slider && ` With ${size} per day.`}
+                above {cutoff}.
                 {plot.range && (
                   <>
                     {" "}
