@@ -29,3 +29,21 @@ export function summarizeDailyShares(
     range: shares.length ? { min: smallest, max: largest } : null,
   };
 }
+
+/** Counts occurrences of each exact daily share. */
+export function countDailyShares(shares: readonly number[]) {
+  const counts = new Map<number, number>();
+  for (const share of shares) counts.set(share, (counts.get(share) ?? 0) + 1);
+  return [...counts.entries()].sort(([left], [right]) => left - right);
+}
+
+/** Counts observations within an inclusive distance from the model average. */
+export function countNearShare(
+  shares: readonly number[],
+  center: number,
+  distance: number,
+) {
+  return shares.filter(
+    (share) => share >= center - distance && share <= center + distance,
+  ).length;
+}

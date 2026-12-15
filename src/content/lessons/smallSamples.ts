@@ -66,7 +66,21 @@ export const smallSamplesLesson: Lesson = {
       prompt: "One simulated year",
       widget: {
         type: "sample-explorer",
-        config: { ...hospitalYear, buildYear: true },
+        config: {
+          ...hospitalYear,
+          buildYear: true,
+          workedExample: {
+            prompt:
+              "Start with a day when exactly half the babies are boys at each hospital. If you change one birth from girl to boy at each, which percentage will move more?",
+            action: "Change one birth at each hospital",
+            counts: [
+              [5, 6],
+              [50, 51],
+            ],
+            explanation:
+              "One birth moves the smaller hospital’s result by ten times as much. To reach 70%, it takes 2 more boys than half at the small hospital and 20 more than half at the large one. Now see how often random days wander away from 50%.",
+          },
+        },
       },
     },
     {
@@ -120,7 +134,7 @@ export const smallSamplesLesson: Lesson = {
             prompt:
               "As the number of births rises, what happens to the spread of the daily percentages?",
             explanation:
-              "Both plots come from a 50% chance for each birth. With more births in a day, there’s more room for the results to balance out, so more days land close to 50%.",
+              "Compare how many days land within 5 percentage points of 50%. Each birth has the same chance in both plots, but one birth moves the daily percentage less when the group is larger.",
           },
         },
       },
@@ -135,29 +149,30 @@ export const smallSamplesLesson: Lesson = {
         type: "choice",
         config: {
           label:
-            "What makes a few births have more effect on the smaller hospital’s daily percentage?",
+            "Two classes have 8 and 40 students. Half of each class raises a hand. One more student in each class raises a hand. How much does each percentage rise?",
           options: [
             {
               id: "share",
               label:
-                "Each baby accounts for a larger share of that day’s births.",
+                "12.5 points in the class of 8 and 2.5 points in the class of 40.",
               correct: true,
               feedback:
-                "One baby is a tenth of 10 births and a hundredth of 100.",
+                "One student is 1 out of 8 in the small class and 1 out of 40 in the large one. So the same change in count moves the smaller class’s percentage five times as far.",
             },
             {
               id: "chance",
-              label: "Each baby has a greater chance of being a boy there.",
+              label:
+                "2.5 points in the class of 8 and 12.5 points in the class of 40.",
               correct: false,
               feedback:
-                "In the model, every birth has the same 50% chance. The number of births changes how widely the daily percentages can swing.",
+                "One student accounts for a bigger part of 8 than of 40. The class of 8 moves from 50% to 62.5%.",
             },
             {
               id: "days",
-              label: "The smaller hospital was tracked for fewer days.",
+              label: "The same number of points in both classes.",
               correct: false,
               feedback:
-                "Both plots show 365 days. What differs is how many births went into each day’s percentage.",
+                "The count goes up by one in each room. Each class starts with a different total, so one student moves the percentages by different amounts.",
             },
           ],
         },
@@ -283,7 +298,7 @@ export const smallSamplesLesson: Lesson = {
     },
   ],
   recap: [
-    "Daily percentages swing more at the hospital with fewer births, even with the same 50% chance for each birth.",
+    "One changed birth moves the daily percentage by 10 points in a group of 10 and 1 point in a group of 100.",
     "Small groups can land at either end of a ranking.",
     "When a rate looks surprisingly high or low, ask how many observations went into it.",
   ],

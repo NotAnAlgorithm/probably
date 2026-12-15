@@ -1,10 +1,12 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
+import { countDailyShares, countNearShare } from "../../lib/prob/samples";
 import type { WidgetProps } from "../../engine/types";
 import { Button } from "../../ui/Button";
 import { SegmentedControl } from "../../ui/SegmentedControl";
 import { Slider } from "../../ui/Slider";
 import widgetStyles from "../widget.module.css";
 import { DotPlot, formatPercent } from "./DotPlot";
+import { SampleContrast } from "./SampleContrast";
 import { groupShares, moveSampleSize, summarizeGroup } from "./logic";
 import {
   sampleExplorerValueSchema,
@@ -31,7 +33,7 @@ export function SampleExplorer({
   const saved = sampleExplorerValueSchema.safeParse(result?.value);
   const state = saved.success ? saved.data : value;
   const exploring = state?.phase === "explore" ? state : undefined;
-  const { slider, groups, threshold, buildYear } = config;
+  const { slider, groups, threshold, buildYear, workedExample } = config;
   const start = groups[0].n;
   const size = exploring?.size ?? start;
   const finished = locked || Boolean(result?.complete);
@@ -40,6 +42,10 @@ export function SampleExplorer({
     buildYear && !finished
       ? Math.min(days, state?.phase === "simulate" ? state.daysShown : 0)
       : days;
+  const compared =
+    finished ||
+    daysShown > 0 ||
+    (state?.phase === "simulate" && state.compared === true);
   const controls = useRef<HTMLDivElement>(null);
   const focusSlider = useRef(false);
 
@@ -128,8 +134,24 @@ export function SampleExplorer({
   const showDays = (count: number) =>
     onChange({ phase: "simulate", daysShown: Math.min(days, count) });
 
+  const comparison = workedExample && (
+    <SampleContrast
+      example={workedExample}
+      groups={groups}
+      compared={compared}
+      onCompare={() =>
+        onChange({ phase: "simulate", daysShown, compared: true })
+      }
+    />
+  );
+
+  if (comparison && !compared) {
+    return <div className={widgetStyles.stack}>{comparison}</div>;
+  }
+
   return (
     <div className={widgetStyles.stack}>
+      {comparison}
       {buildYear && !finished && (
         <>
           <p>
@@ -252,30 +274,35 @@ export function SampleExplorer({
                   <p>Simulate a day to add the first dot.</p>
                 )}
               </div>
-              {plot.buckets.length > 0 && (
+              {slider && (
+                <p>
+                  <strong>
+                    {countNearShare(shares, group.p, 0.05)} of {shares.length}{" "}
+                    days
+                  </strong>{" "}
+                  within 5 percentage points of {formatPercent(group.p)}.
+                </p>
+              )}
+              {shares.length > 0 && (
                 <details className={styles.buckets}>
-                  <summary>Day counts by percentage band</summary>
+                  <summary>Counts by exact daily result</summary>
                   <table className={styles.table}>
                     <thead>
                       <tr>
-                        <th scope="col">Daily percentage</th>
+                        <th scope="col">Daily result</th>
                         <th scope="col">Days</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {plot.buckets.map(
-                        ({ start, end, count, includesStart }) => (
-                          <tr key={end}>
-                            <td>
-                              {includesStart
-                                ? "0%"
-                                : `Over ${formatPercent(start)}`}{" "}
-                              through {formatPercent(end)}
-                            </td>
-                            <td>{count}</td>
-                          </tr>
-                        ),
-                      )}
+                      {countDailyShares(shares).map(([share, count]) => (
+                        <tr key={share}>
+                          <td>
+                            {Math.round(share * group.n)} of {group.n} (
+                            {formatPercent(share)})
+                          </td>
+                          <td>{count}</td>
+                        </tr>
+                      ))}
                     </tbody>
                   </table>
                 </details>

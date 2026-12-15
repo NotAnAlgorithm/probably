@@ -18,6 +18,16 @@ export const sampleExplorerSchema = z
     shareLabel: text,
     threshold: proportion,
     buildYear: z.boolean().optional(),
+    workedExample: z
+      .object({
+        prompt: text,
+        action: text,
+        explanation: text,
+        counts: z.array(
+          z.tuple([z.int().nonnegative(), z.int().nonnegative()]),
+        ),
+      })
+      .optional(),
     slider: z
       .object({
         min: sampleSize,
@@ -40,6 +50,21 @@ export const sampleExplorerSchema = z
         "A slider needs one group whose starting size can increase within the range",
       path: ["slider"],
     },
+  )
+  .refine(
+    ({ workedExample, buildYear, groups }) =>
+      !workedExample ||
+      (buildYear &&
+        workedExample.counts.length === groups.length &&
+        workedExample.counts.every(
+          ([before, after], index) =>
+            after === before + 1 && after <= groups[index].n,
+        )),
+    {
+      message:
+        "The worked example must change one outcome in each simulated group",
+      path: ["workedExample"],
+    },
   );
 
 const exploring = z.object({
@@ -50,7 +75,11 @@ const exploring = z.object({
 });
 
 export const sampleExplorerValueSchema = z.discriminatedUnion("phase", [
-  z.object({ phase: z.literal("simulate"), daysShown: z.int().nonnegative() }),
+  z.object({
+    phase: z.literal("simulate"),
+    daysShown: z.int().nonnegative(),
+    compared: z.boolean().optional(),
+  }),
   z.object({ phase: z.literal("predict"), prediction: prediction.optional() }),
   exploring,
 ]);

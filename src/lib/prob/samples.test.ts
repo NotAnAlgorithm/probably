@@ -1,5 +1,10 @@
 import { expect, test } from "vitest";
-import { simulateDailyShares, summarizeDailyShares } from "./samples";
+import {
+  countDailyShares,
+  countNearShare,
+  simulateDailyShares,
+  summarizeDailyShares,
+} from "./samples";
 
 test("simulates reproducible daily shares from a seed", () => {
   expect(simulateDailyShares(2, 3, 0.5, 42)).toEqual([0.5, 0, 0.5]);
@@ -37,4 +42,17 @@ test("summarizes the observed spread and excludes days at the cutoff", () => {
     range: { min: 0.4, max: 0.7 },
   });
   expect(summarizeDailyShares([], 0.6)).toEqual({ above: 0, range: null });
+});
+
+test("groups equal shares and includes both endpoints when counting near the average", () => {
+  const shares = [0.45, 0.6, 0.5, 0.44, 0.5, 0.55, 0.56];
+  expect(countDailyShares(shares)).toEqual([
+    [0.44, 1],
+    [0.45, 1],
+    [0.5, 2],
+    [0.55, 1],
+    [0.56, 1],
+    [0.6, 1],
+  ]);
+  expect(countNearShare(shares, 0.5, 0.05)).toBe(4);
 });

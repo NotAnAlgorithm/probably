@@ -53,15 +53,7 @@ export function plotDays(shares: readonly number[], threshold: number) {
       above: share > threshold,
     };
   });
-  const buckets = ends
-    .map((end, index) => ({
-      start: ends[index - 1] ?? 0,
-      end,
-      includesStart: index === 0,
-      count: used[index],
-    }))
-    .filter(({ count }) => count > 0);
-  return { points, rows, buckets };
+  return { points, rows };
 }
 
 export function groupShares(

@@ -38,6 +38,30 @@ test("keeps the prediction distinct from the observed year and its long-run comp
   const currentSimulation = () =>
     screen.getByRole("region", { name: "One simulated year" });
   expect(
+    within(currentSimulation()).getByText("5 out of 10 (50%)"),
+  ).toBeDefined();
+  expect(
+    within(currentSimulation()).getByText("50 out of 100 (50%)"),
+  ).toBeDefined();
+  expect(
+    within(currentSimulation()).queryByRole("button", { name: "One day" }),
+  ).toBeNull();
+  fireEvent.click(
+    within(currentSimulation()).getByRole("button", {
+      name: "Change one birth at each hospital",
+    }),
+  );
+  expect(
+    within(currentSimulation()).getByText(
+      /6 out of 10 \(60%\), up 10 percentage points/,
+    ),
+  ).toBeDefined();
+  expect(
+    within(currentSimulation()).getByText(
+      /51 out of 100 \(51%\), up 1 percentage point/,
+    ),
+  ).toBeDefined();
+  expect(
     within(currentSimulation()).getByRole<HTMLButtonElement>("button", {
       name: "Continue",
     }).disabled,
@@ -73,6 +97,11 @@ test("keeps the prediction distinct from the observed year and its long-run comp
   expect(
     within(simulation).getByText(`${observed[1]} of 365 days`),
   ).toBeDefined();
+  expect(
+    within(simulation).getAllByText("Counts by exact daily result"),
+  ).toHaveLength(2);
+  expect(within(simulation).getByText("5 of 10 (50%)")).toBeDefined();
+  expect(within(simulation).queryByText(/through 52.5%/)).toBeNull();
 
   expect(screen.queryByText(/averages about 63 days/)).toBeNull();
   fireEvent.click(within(simulation).getByRole("button", { name: "Continue" }));

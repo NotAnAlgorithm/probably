@@ -8,6 +8,8 @@ Set `buildYear` to reveal one day at a time, add batches, or finish the year. Th
 
 A single-group exercise can add the size slider with bounds, label, prediction prompt and explanation. Locking a prediction focuses the slider. The selected size and starting size use the same plot scales. Increasing the starting size unlocks Continue. The last size, prediction and check state are saved.
 
-The plots label the model average and cutoff separately, and an expandable table gives exact counts for occupied bands. Live text reports the count and observed range for each group. The graphics update without motion.
+An optional `workedExample` compares the effect of changing one outcome in each group before starting the simulation. It uses the same group sizes as the plots.
+
+The plots label the model average and cutoff separately, and an expandable table gives counts for exact daily outcomes. The slider comparisons also count days within five percentage points of the model average. Live text reports the count and observed range for each group. The graphics update without motion.
 
 ![The sample explorer showing two simulated years](gallery.png)
