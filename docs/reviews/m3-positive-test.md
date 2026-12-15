@@ -18,4 +18,12 @@ Reviewed [The positive test](../PRD.md#lesson-4-the-positive-test-flagship) agai
 
 Completed all nine steps and the recap in each viewport and theme combination. Used desktop mouse painting and erasing, a desktop keyboard-only run with numeric count entry, and phone touch input. On the phone, only eligible dots counted and **Fill the rest** appeared after five manual marks. Reloading restored the regrouped reveal and kept transfer feedback in place until **Next question**. Chromium exposed the regrouped counts in a live status region.
 
-To reproduce the screenshots, run `npm run build` and `npm run preview`, open `/probably/#/learn/positive-test`, and set the viewport and theme shown above. Enter a 90% estimate, build the three groups with 10, 9 and 89 marks, and select **Group positive results**. The first-reaction sessions and the real-device and screen-reader checks are tracked separately in M3 and M8.
+To reproduce the reveal, run `npm run build` and `npm run preview`, open `/probably/#/learn/positive-test`, and set the viewport and theme shown above. Enter a 90% estimate, build the three groups with 10, 9 and 89 marks, and select **Group positive results**. The screenshots above capture the design review before the revisions below. The real-device and screen-reader checks are tracked in M8.
+
+## First reactions
+
+The first round of feedback identified the lesson flow as a strength. Learners needed more context before guessing, a clearer view of the starting prevalence, and time to read the answer feedback before continuing. The estimate and crowd result were hard to read when their markers sat off the number line. The copy and repeated panels made parts of the lesson feel generic.
+
+We named the fictional condition Luma and introduced the routine screening before the guess. The lesson now keeps the prevalence visible through the worked example, centers both markers on the scale, and waits for a click after scored feedback. The three numbered practice questions advance one at a time. The recap connects the Luma result to the same counting question in a spam filter. The guess and practice questions sit in the reading column, and the header has an icon for switching themes.
+
+For the remaining lessons, establish the question before the first interaction, put counts beside the visual that produced them, and reserve a separate surface for activities that benefit from one.

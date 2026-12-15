@@ -481,7 +481,7 @@ Done when: the sample lesson can be completed, reloaded mid-way and resumed, by 
 - [x] Widgets: IconArray, IconArrayBuilder, FrequencyTree, PrevalenceExplorer
 - [x] Full lesson content and misconception entries
 - [x] Design review: screenshots on desktop and phone, light and dark, checked against section 5. [Review notes and screenshots](reviews/m3-positive-test.md)
-- [ ] Share with 2 or 3 people for first reactions
+- [x] Share for first reactions (target of 2 or 3 people). [Feedback and revisions](reviews/m3-positive-test.md#first-reactions)
 
 Done when: the lesson runs end to end on desktop and phone and the crowd reveal is the one memorable moment.
 
