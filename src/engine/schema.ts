@@ -26,12 +26,14 @@ const stepBase = z.object({
 const proseStep = stepBase.extend({ kind: z.literal("prose"), body: text });
 const widgetStep = stepBase.extend({
   kind: z.literal("widget"),
+  stage: z.boolean().optional(),
   widget: z.object({ type: text, config: z.unknown() }),
 });
 const lessonShape = z.object({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   title: text,
   hook: text,
+  intro: text.optional(),
   minutes: z.number().positive(),
   seed: z.int(),
   misconceptions: z.array(misconceptionIdSchema),

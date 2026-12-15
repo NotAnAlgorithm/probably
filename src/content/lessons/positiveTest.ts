@@ -36,7 +36,7 @@ const bloodTest = naturalFrequencies({
 
 const workplaceQuestion: Choice = {
   label:
-    "Out of 1,000 workers, 20 use a drug. A test catches 95% of the workers who use it and flags 5% of the other workers. About what share of positive results come from workers who use the drug?",
+    "A workplace tests 1,000 workers, and 20 of them use a certain drug. The test is positive for 95% of workers who use it and 5% of workers who don’t. Of the workers who test positive, about what percentage use the drug?",
   options: [
     {
       id: "two",
@@ -49,7 +49,8 @@ const workplaceQuestion: Choice = {
       id: "twenty-eight",
       label: "28%",
       correct: true,
-      feedback: "There are 19 true positives and 49 false positives.",
+      feedback:
+        "The positive results include 19 workers who use the drug and 49 who don’t.",
     },
     {
       id: "ninety-five",
@@ -57,7 +58,7 @@ const workplaceQuestion: Choice = {
       correct: false,
       misconception: "inverse-conditional",
       feedback:
-        "95% is the share of workers who use the drug that the test catches. Here you start with the positive results.",
+        "The 95% starts with workers who use the drug. To answer this question, start with all the workers who tested positive.",
     },
   ],
   answerCrowd: {
@@ -71,14 +72,14 @@ const workplaceQuestion: Choice = {
 
 const spamQuestion: Choice = {
   label:
-    "Out of 1,000 emails, 100 are spam. A filter catches 90% of spam and flags 5% of the other emails. About what share of flagged emails are spam?",
+    "An inbox has 1,000 emails, and 100 are spam. A filter flags 90% of the spam and 5% of the other emails. About what percentage of the flagged emails are spam?",
   options: [
     {
       id: "ten",
       label: "10%",
       correct: false,
       feedback:
-        "That’s the share of the whole inbox. Start with the flagged emails.",
+        "10% of the whole inbox is spam. Count just the emails the filter flagged to find the percentage you need.",
     },
     {
       id: "sixty-seven",
@@ -92,7 +93,7 @@ const spamQuestion: Choice = {
       correct: false,
       misconception: "inverse-conditional",
       feedback:
-        "90% tells you what the filter catches when you start with spam. Here you start with everything it flagged.",
+        "The filter catches 90% of spam, and it also flags some ordinary emails. Both belong in the flagged group.",
     },
   ],
   answerCrowd: {
@@ -106,21 +107,21 @@ const spamQuestion: Choice = {
 
 const bloodTestQuestion: Choice = {
   label:
-    "Imagine a headline about a blood test for cancer. In this example, 5 out of 1,000 people have the cancer. The test catches 80% of cases and flags 1% of the other people. About what share of positive results come from people with the cancer?",
+    "A news story describes a blood test for a rare cancer. In this example, 5 out of 1,000 people have it. The test is positive for 80% of people with the cancer and 1% of people without it. Of the people who test positive, about what percentage have it?",
   options: [
     {
       id: "one",
       label: "1%",
       correct: false,
       feedback:
-        "That’s the false-positive rate. Start with all the positive results, including the true positives.",
+        "The 1% tells you how often people without the cancer test positive. The question asks you to start with everyone who tested positive.",
     },
     {
       id: "twenty-nine",
       label: "29%",
       correct: true,
       feedback:
-        "About 10 people get a false positive, and 4 people with the cancer test positive.",
+        "About 10 people without the cancer test positive, along with 4 people who have it.",
     },
     {
       id: "eighty",
@@ -128,7 +129,7 @@ const bloodTestQuestion: Choice = {
       correct: false,
       misconception: "base-rate-neglect",
       feedback:
-        "With only five cases in the whole crowd, false positives can make up most of the positive results.",
+        "The test catches 4 of the 5 cases. With 995 people who don’t have the cancer, even a 1% false-positive rate adds about 10 more positive results.",
     },
   ],
   answerCrowd: {
@@ -143,7 +144,9 @@ const bloodTestQuestion: Choice = {
 export const positiveTestLesson: Lesson = {
   slug: "positive-test",
   title: "The positive test",
-  hook: "Your friend tests positive for Luma, a fictional condition. What are the chances they have it?",
+  hook: "Your friend gets a positive result on a routine test for Luma, a made-up condition.",
+  intro:
+    "To find out what that result means, you’ll look at how the test worked for a group of 1,000 people.",
   minutes: 12,
   seed: 487,
   misconceptions: ["base-rate-neglect", "inverse-conditional"],
@@ -153,15 +156,14 @@ export const positiveTestLesson: Lesson = {
       phase: "commit",
       kind: "widget",
       prompt: "Make your guess",
-      reference: startingPrevalence,
+      stage: false,
       widget: {
         type: "predict-slider",
         config: {
-          label: "What is the chance your friend has Luma?",
+          label: "How likely is it that your friend has Luma?",
           description:
-            "The test catches 90% of people with Luma. It also flags 9% of people without Luma.",
-          confidenceHint:
-            "You’ll see your confidence alongside the answer after you build the crowd.",
+            "In this group, 1 in 100 people have Luma. The test comes back positive for 90% of people with Luma and for 9% of people without it.",
+          confidenceHint: "You’ll see how sure you were alongside the result.",
           min: 0,
           max: 100,
           step: 1,
@@ -188,13 +190,14 @@ export const positiveTestLesson: Lesson = {
             },
             {
               attribute: "positive",
-              label: "Mark the 9 positive tests in that group",
+              label: "Mark the 9 positive results among the people with Luma",
               target: truePositives,
               within: { attribute: "has", value: true },
             },
             {
               attribute: "positive",
-              label: "Mark the 89 positive tests among the other 990 people",
+              label:
+                "Mark the 89 positive results among the 990 people without Luma",
               target: falsePositives,
               within: { attribute: "has", value: false },
               fillAfter: 5,
@@ -222,7 +225,7 @@ export const positiveTestLesson: Lesson = {
               range: [85, 95],
               misconception: "base-rate-neglect",
               message:
-                "The test catches 90% of people with Luma. Your friend is one of the people who tested positive. That group includes 89 people without Luma.",
+                "The test caught 9 of the 10 people with Luma. Your friend is among the 98 people who tested positive, and 89 of them don’t have Luma.",
             },
           ],
         },
@@ -260,6 +263,7 @@ export const positiveTestLesson: Lesson = {
       kind: "widget",
       prompt: "Why so few?",
       reference: startingPrevalence,
+      stage: false,
       widget: {
         type: "choice",
         config: {
@@ -268,32 +272,33 @@ export const positiveTestLesson: Lesson = {
             {
               id: "sensitivity",
               label:
-                "The test catches 90% of cases, so the chance after a positive should be 90%.",
+                "The test catches 90% of cases, so someone who tests positive has a 90% chance of having Luma.",
               correct: false,
               misconception: "inverse-conditional",
             },
             {
               id: "rare",
               label:
-                "Luma is rare, so there are many more people who can get a false positive.",
+                "Luma is rare, so far more people can get a false positive.",
               correct: true,
               feedback:
-                "Out of 1,000 people, 990 could get a false positive. A 9% false-positive rate in that group gave us 89 false positives.",
+                "A 9% false-positive rate applied to 990 people without Luma gave us 89 positive results. Only 9 people with Luma tested positive.",
             },
             {
               id: "few",
-              label: "The false-positive rate is small enough to leave out.",
+              label: "A 9% false-positive rate is too small to matter.",
               correct: false,
               misconception: "base-rate-neglect",
               feedback:
-                "Even 9% of a large group can add up to many positive results.",
+                "Even 9% of a group as large as 990 adds up to 89 positive results.",
             },
             {
               id: "everyone",
-              label: "The denominator is all 1,000 people who took the test.",
+              label:
+                "We should divide the 9 cases by all 1,000 people who took the test.",
               correct: false,
               feedback:
-                "The question starts with a positive result. There are 98 people in that group.",
+                "Your friend’s result is positive, so look only at the 98 people with a positive result.",
             },
           ],
         },
@@ -319,6 +324,7 @@ export const positiveTestLesson: Lesson = {
       phase: "transfer",
       kind: "widget",
       prompt: "Question 1 of 3. A workplace drug test",
+      stage: false,
       widget: { type: "choice", config: workplaceQuestion },
     },
     {
@@ -326,6 +332,7 @@ export const positiveTestLesson: Lesson = {
       phase: "transfer",
       kind: "widget",
       prompt: "Question 2 of 3. A spam filter",
+      stage: false,
       widget: { type: "choice", config: spamQuestion },
     },
     {
@@ -333,12 +340,13 @@ export const positiveTestLesson: Lesson = {
       phase: "transfer",
       kind: "widget",
       prompt: "Question 3 of 3. A headline about a blood test",
+      stage: false,
       widget: { type: "choice", config: bloodTestQuestion },
     },
   ],
   recap: [
     "Start with everyone who tested positive. Of those 98 people, 9 had Luma.",
     "When 1 in 5 people had Luma, that share rose to about 71%. The test stayed the same.",
-    "Try the same move with a spam filter. Of all the emails it flagged, how many were actually spam?",
+    "The same question works for a spam filter. Of all the emails it flagged, how many were spam?",
   ],
 };

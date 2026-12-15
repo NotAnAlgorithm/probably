@@ -75,8 +75,8 @@ export function TestCrowdReveal({
     <div className={widgetStyles.stack}>
       {!grouped && (
         <p>
-          Pull the positive results together. Then count how many of those
-          people have {condition}.
+          Group everyone who tested positive so you can see how many of them
+          have {condition}.
         </p>
       )}
       {!grouped && !locked && (
@@ -185,8 +185,8 @@ export function TestCrowdReveal({
               <p>{feedback.message}</p>
             ) : (
               <p>
-                Start with the people who tested positive. They’re the group the
-                question asks about.
+                The positive result tells you which group to look at. Count how
+                many people in that group have {condition}.
               </p>
             )}
           </FeedbackCallout>

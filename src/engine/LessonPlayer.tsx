@@ -86,6 +86,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
         )}
       </div>
       <p>{lesson.hook}</p>
+      {lesson.intro && <p>{lesson.intro}</p>}
       {visible.map((step, index) => {
         const saved = stepProgress(progress, step.id);
         const following = lesson.steps[index + 1];

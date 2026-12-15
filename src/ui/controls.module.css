@@ -147,6 +147,14 @@
   background: var(--stage);
 }
 
+.reading {
+  max-inline-size: var(--measure);
+}
+
+.reading .option {
+  border-color: transparent;
+}
+
 .progress {
   display: flex;
   flex-wrap: wrap;

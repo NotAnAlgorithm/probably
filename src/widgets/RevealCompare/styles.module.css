@@ -99,6 +99,7 @@
 
 .crowdComparison {
   margin: 0;
+  padding-inline: var(--space-3);
 }
 
 .crowdComparison figcaption {
@@ -106,7 +107,13 @@
 }
 
 .crowdComparison .values {
-  column-gap: var(--space-4);
+  gap: var(--space-2) var(--space-5);
+}
+
+.crowdComparison .values > div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
 }
 
 .swatch {
@@ -125,19 +132,19 @@
 }
 
 .sharedTrack {
-  block-size: calc(2 * var(--space-4) + 2px);
-}
-
-.sharedTrack .marker {
-  transform: translateX(-50%);
+  block-size: var(--space-5);
 }
 
 .sharedTrack .marker[data-kind="guess"] {
-  inset-block-start: 0;
+  inline-size: var(--space-5);
+  block-size: var(--space-5);
+  background: transparent;
 }
 
 .sharedTrack .marker[data-kind="actual"] {
-  inset-block-start: calc(50% + 1px);
+  inline-size: var(--space-3);
+  block-size: var(--space-3);
+  border-color: var(--stage);
 }
 
 .crowdComparison .ends span {

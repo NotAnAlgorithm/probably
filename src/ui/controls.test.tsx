@@ -43,7 +43,5 @@ test("phase progress identifies the current phase", () => {
   render(
     <PhaseProgress phases={["commit", "reconcile"]} current="reconcile" />,
   );
-  expect(screen.getByText("Reconcile").getAttribute("aria-current")).toBe(
-    "step",
-  );
+  expect(screen.getByText("Compare").getAttribute("aria-current")).toBe("step");
 });

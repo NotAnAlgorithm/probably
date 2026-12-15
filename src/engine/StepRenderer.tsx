@@ -44,7 +44,7 @@ export function StepRenderer({
     <StepFrame
       prompt={step.prompt}
       id={targetId}
-      stage
+      stage={step.stage ?? true}
       describedBy={describedBy}
       after={after}
     >

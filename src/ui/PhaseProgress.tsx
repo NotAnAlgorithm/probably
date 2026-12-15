@@ -1,11 +1,11 @@
 import styles from "./controls.module.css";
 
 const labels = {
-  commit: "Commit",
+  commit: "Guess",
   build: "Build",
-  reconcile: "Reconcile",
+  reconcile: "Compare",
   explain: "Explain",
-  transfer: "Transfer",
+  transfer: "Practice",
 };
 
 export type ProgressPhase = keyof typeof labels;

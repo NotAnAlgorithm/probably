@@ -65,8 +65,9 @@ export function PrevalenceExplorer({
     return (
       <div className={widgetStyles.stack}>
         <p>
-          If <strong>{oneIn(config.predictAt)}</strong> people have {condition},
-          what share of positive tests would be from people who have it?
+          Suppose <strong>{oneIn(config.predictAt)}</strong> people have{" "}
+          {condition} and the test works the same way. Of the people who test
+          positive, what percentage would have it?
         </p>
         <div className={widgetStyles.stretch}>
           <Slider

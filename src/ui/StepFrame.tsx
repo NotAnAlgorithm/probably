@@ -26,7 +26,7 @@ export function StepFrame({
       aria-describedby={describedBy}
     >
       {prompt && <h2 id={label}>{prompt}</h2>}
-      <div className={stage ? styles.stage : undefined}>{children}</div>
+      <div className={stage ? styles.stage : styles.reading}>{children}</div>
       {after}
     </section>
   );
