@@ -10,6 +10,7 @@ import type {
   QuickCheckConfig,
   QuickCheckValue,
 } from "./schema";
+import { CheckpointComparison } from "./CheckpointComparison";
 import { CheckpointReview } from "./CheckpointReview";
 
 export function QuickCheck({
@@ -26,6 +27,8 @@ export function QuickCheck({
       />
     );
   }
+  if (config.view === "comparison")
+    return <CheckpointComparison {...props} config={config} value={value} />;
   return (
     <CheckpointReview
       {...props}

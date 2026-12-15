@@ -1,8 +1,9 @@
 import { useLayoutEffect, useRef } from "react";
-import type { WidgetProps } from "../../engine/types";
+import type { WidgetProps, WidgetResult } from "../../engine/types";
 import { Button } from "../../ui/Button";
 import { FeedbackCallout } from "../../ui/FeedbackCallout";
 import styles from "../widget.module.css";
+import reviewStyles from "./QuickCheck.module.css";
 import type { ReviewConfig, ReviewValue } from "./schema";
 
 export function CheckpointReview({
@@ -27,32 +28,27 @@ export function CheckpointReview({
   }, [index]);
 
   if (locked || result?.complete)
-    return <p>You’ve reviewed all {config.items.length} answers.</p>;
-
-  const answer = context.results[item.id];
-  const choice = Array.isArray(answer?.value) ? answer.value[0] : answer?.value;
-  const selected = item.options.find(({ id }) => id === String(choice))?.label;
-  const correctAnswer = item.options.find(
-    ({ id }) => id === item.answer,
-  )?.label;
+    return (
+      <details>
+        <summary className={reviewStyles.summary}>
+          Review all {config.items.length} answers
+        </summary>
+        <ol>
+          {config.items.map((entry) => (
+            <li key={entry.id}>
+              <AnswerFeedback item={entry} answer={context.results[entry.id]} />
+            </li>
+          ))}
+        </ol>
+      </details>
+    );
 
   return (
     <div className={styles.stack}>
       <h3 ref={heading} tabIndex={-1}>
         Answer {index + 1} of {config.items.length}
       </h3>
-      <p>{item.prompt}</p>
-      {selected && <p>Your answer: {selected}</p>}
-      {answer?.confidence !== undefined && (
-        <p>Confidence: {Math.round(answer.confidence * 100)}%</p>
-      )}
-      <FeedbackCallout
-        title={answer?.correct === true ? "Correct" : "Incorrect"}
-        tone={answer?.correct === true ? "correct" : undefined}
-      >
-        {answer?.correct !== true && <p>Correct answer: {correctAnswer}</p>}
-        <p>{item.explanation}</p>
-      </FeedbackCallout>
+      <AnswerFeedback item={item} answer={context.results[item.id]} />
       <Button
         onClick={() => {
           if (index + 1 === config.items.length)
@@ -66,5 +62,36 @@ export function CheckpointReview({
         {index + 1 === config.items.length ? "See the summary" : "Next answer"}
       </Button>
     </div>
+  );
+}
+
+function AnswerFeedback({
+  item,
+  answer,
+}: {
+  item: ReviewConfig["items"][number];
+  answer?: WidgetResult;
+}) {
+  const choice = Array.isArray(answer?.value) ? answer.value[0] : answer?.value;
+  const selected = item.options.find(({ id }) => id === String(choice))?.label;
+  const correctAnswer = item.options.find(
+    ({ id }) => id === item.answer,
+  )?.label;
+
+  return (
+    <>
+      <p>{item.prompt}</p>
+      {selected && <p>Your answer: {selected}</p>}
+      {answer?.confidence !== undefined && (
+        <p>Confidence: {Math.round(answer.confidence * 100)}%</p>
+      )}
+      <FeedbackCallout
+        title={answer?.correct === true ? "Correct" : "Incorrect"}
+        tone={answer?.correct === true ? "correct" : undefined}
+      >
+        {answer?.correct !== true && <p>Correct answer: {correctAnswer}</p>}
+        <p>{item.explanation}</p>
+      </FeedbackCallout>
+    </>
   );
 }

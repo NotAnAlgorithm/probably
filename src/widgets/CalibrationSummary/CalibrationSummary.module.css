@@ -1,0 +1,39 @@
+.figure {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  inline-size: min(100%, 20rem);
+}
+
+.figure svg {
+  display: block;
+  inline-size: 100%;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+.axis {
+  fill: none;
+  stroke: var(--ink-muted);
+}
+
+.reference {
+  stroke: var(--ink-muted);
+  stroke-dasharray: 4 4;
+}
+
+.point {
+  fill: var(--ink);
+}
+
+.table {
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.table th,
+.table td {
+  padding: var(--space-1) var(--space-3) var(--space-1) 0;
+  text-align: start;
+  border-block-end: 1px solid var(--rule);
+}

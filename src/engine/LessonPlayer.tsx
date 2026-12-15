@@ -5,7 +5,7 @@ import { Button } from "../ui/Button";
 import { PhaseProgress, type ProgressPhase } from "../ui/PhaseProgress";
 import { StepRenderer } from "./StepRenderer";
 import { stepProgress } from "./storage";
-import type { Lesson, Phase, WidgetResult } from "./types";
+import type { Lesson, Phase, WidgetContext, WidgetResult } from "./types";
 import { useLessonState } from "./useLessonState";
 import { useReducedMotion } from "./useReducedMotion";
 import styles from "./LessonPlayer.module.css";
@@ -25,9 +25,15 @@ function progressPhase(phase: Phase): ProgressPhase | undefined {
 export function LessonPlayer({
   lesson,
   recapAction,
+  baseline,
+  revisitStep,
+  onReset,
 }: {
   lesson: Lesson;
   recapAction?: ReactNode;
+  baseline?: WidgetContext["baseline"];
+  revisitStep?: string;
+  onReset?: () => void;
 }) {
   const { progress, active, finished, dispatch } = useLessonState(lesson);
   const reducedMotion = useReducedMotion();
@@ -37,9 +43,13 @@ export function LessonPlayer({
   const recap = `${id}-recap`;
   const referenceId = `${id}-reference`;
   const reference = lesson.steps[active]?.reference;
+  const requested = revisitStep
+    ? lesson.steps.findIndex(({ id }) => id === revisitStep)
+    : -1;
+  const canRevisit = requested >= 0 && requested <= active;
   const focus = useRef<{ id: string; animate: boolean } | undefined>(
-    active > 0 && !finished
-      ? { id: target(active), animate: false }
+    canRevisit || (active > 0 && !finished)
+      ? { id: target(canRevisit ? requested : active), animate: false }
       : undefined,
   );
   const progressBar = useRef<HTMLDivElement>(null);
@@ -137,6 +147,7 @@ export function LessonPlayer({
             }
             onComplete={complete}
             context={{
+              baseline,
               results,
               seed: deriveSeed(lesson.seed, step.id),
               reducedMotion,
@@ -184,6 +195,7 @@ export function LessonPlayer({
           onClick={() => {
             focus.current = { id: heading, animate: true };
             dispatch({ kind: "reset" });
+            onReset?.();
           }}
         >
           Start over

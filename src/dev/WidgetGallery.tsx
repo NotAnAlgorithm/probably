@@ -5,6 +5,10 @@ import { useReducedMotion } from "../engine/useReducedMotion";
 import { widgetRegistry } from "../engine/widgetRegistry";
 import { Button } from "../ui/Button";
 import { StepFrame } from "../ui/StepFrame";
+import {
+  calibrationSummaryDemo,
+  calibrationSummaryDemoResults,
+} from "../widgets/CalibrationSummary/demo";
 import { choiceDemo } from "../widgets/ChoiceQuestion/demo";
 import { frequencyTreeDemo } from "../widgets/FrequencyTree/demo";
 import { iconArrayDemo, iconArrayRegroupDemo } from "../widgets/IconArray/demo";
@@ -28,6 +32,12 @@ type Demo = WidgetConfig & {
   results?: Record<string, WidgetResult>;
 };
 const demos: readonly Demo[] = [
+  {
+    type: "calibration-summary",
+    name: "Calibration summary",
+    config: calibrationSummaryDemo,
+    results: calibrationSummaryDemoResults,
+  },
   { type: "quick-check", name: "Quick check", config: quickCheckDemo },
   { type: "spot-the-fake", name: "Spot the fake", config: spotTheFakeDemo },
   {

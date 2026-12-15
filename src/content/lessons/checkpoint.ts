@@ -1,6 +1,7 @@
 import type { Lesson, Step } from "../../engine/types";
 import { shuffle } from "../../lib/prob/rng";
 import type { ReviewItem } from "../../widgets/QuickCheck/schema";
+import { quickCheckItems } from "../quickCheck";
 
 const seed = 902;
 const items: ReviewItem[] = [
@@ -221,6 +222,33 @@ export const checkpointLesson: Lesson = {
       widget: {
         type: "quick-check",
         config: { mode: "post", view: "review", items: checkpointItems },
+      },
+    },
+    {
+      id: "calibration",
+      phase: "explain",
+      kind: "widget",
+      prompt: "How well did your confidence match?",
+      stage: false,
+      widget: {
+        type: "calibration-summary",
+        config: { resultsFrom: checkpointItems.map(({ id }) => id) },
+      },
+    },
+    {
+      id: "comparison",
+      phase: "transfer",
+      kind: "widget",
+      prompt: "Before and after",
+      stage: false,
+      widget: {
+        type: "quick-check",
+        config: {
+          mode: "post",
+          view: "comparison",
+          items: checkpointItems,
+          baselineItems: quickCheckItems,
+        },
       },
     },
   ],

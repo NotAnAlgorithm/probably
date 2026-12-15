@@ -44,6 +44,7 @@ export type FeedbackRule = z.infer<
 >;
 
 export interface WidgetContext {
+  baseline?: Readonly<Partial<Record<MisconceptionId, string>>>;
   results: Readonly<Partial<Record<string, Readonly<WidgetResult>>>>;
   seed: number;
   reducedMotion: boolean;

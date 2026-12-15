@@ -51,15 +51,28 @@ export const reviewItemSchema = z
     },
   );
 
-const review = z.object({
+const postCheck = z.object({
   mode: z.literal("post"),
-  view: z.literal("review"),
   items: z.array(reviewItemSchema).min(1),
 });
-export const quickCheckSchema = z.discriminatedUnion("mode", [
-  preCheck,
-  review,
-]);
+const review = postCheck.extend({ view: z.literal("review") });
+const comparison = postCheck
+  .extend({
+    view: z.literal("comparison"),
+    baselineItems: preCheck.shape.items,
+  })
+  .refine(
+    ({ items, baselineItems }) =>
+      baselineItems.every(
+        ({ id }) => items.filter(({ pair }) => pair === id).length === 1,
+      ),
+    {
+      message: "Each baseline item needs one matching checkpoint item",
+      path: ["baselineItems"],
+    },
+  );
+const post = z.discriminatedUnion("view", [review, comparison]);
+export const quickCheckSchema = z.discriminatedUnion("mode", [preCheck, post]);
 
 export const checkAnswersSchema = z.partialRecord(misconceptionIdSchema, text);
 const preValue = z.object({
@@ -78,3 +91,5 @@ export type PreCheckConfig = z.infer<typeof preCheck>;
 export type PreCheckValue = z.infer<typeof preValue>;
 export type ReviewConfig = z.infer<typeof review>;
 export type ReviewValue = z.infer<typeof reviewValue>;
+
+export type ComparisonConfig = z.infer<typeof comparison>;

@@ -1,6 +1,11 @@
 import { createElement, type ComponentType } from "react";
 import type { z } from "zod";
 import {
+  CalibrationSummary,
+  calibrationSummarySchema,
+  calibrationSummaryValueSchema,
+} from "../widgets/CalibrationSummary";
+import {
   ChoiceQuestion,
   choiceSchema,
   choiceValueSchema,
@@ -102,6 +107,12 @@ export function defineWidget<Config, Value extends JsonValue>(
 }
 
 export const widgetRegistry = {
+  "calibration-summary": defineWidget(
+    calibrationSummarySchema,
+    calibrationSummaryValueSchema,
+    CalibrationSummary,
+    ({ resultsFrom }) => resultsFrom.map((stepId) => ({ stepId })),
+  ),
   "quick-check": defineWidget(
     quickCheckSchema,
     quickCheckValueSchema,

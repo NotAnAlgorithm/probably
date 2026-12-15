@@ -1,0 +1,7 @@
+.summary {
+  display: list-item;
+  inline-size: fit-content;
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  cursor: pointer;
+}

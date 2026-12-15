@@ -59,4 +59,16 @@ test("collects all answers with confidence before revealing feedback and restore
   render(<LessonPlayer lesson={checkpointLesson} />);
   expect(screen.getByRole("heading", { name: "Answer 2 of 8" })).toBeDefined();
   expect(screen.getByText(checkpointItems[1].explanation)).toBeDefined();
+  for (let index = 2; index < checkpointItems.length; index++) {
+    fireEvent.click(screen.getByRole("button", { name: "Next answer" }));
+  }
+  fireEvent.click(screen.getByRole("button", { name: "See the summary" }));
+  const summary = screen.getByText("Review all 8 answers");
+  const details = summary.closest("details");
+  expect(details?.open).toBe(false);
+  fireEvent.click(summary);
+  expect(details?.open).toBe(true);
+  for (const item of checkpointItems) {
+    expect(screen.getByText(item.explanation)).toBeDefined();
+  }
 });
