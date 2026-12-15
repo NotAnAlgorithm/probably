@@ -4,16 +4,45 @@ import { Button } from "../../ui/Button";
 import { SegmentedControl } from "../../ui/SegmentedControl";
 import styles from "../widget.module.css";
 import { nextCheckItem } from "./logic";
-import type { QuickCheckConfig, QuickCheckValue } from "./schema";
+import type {
+  PreCheckConfig,
+  PreCheckValue,
+  QuickCheckConfig,
+  QuickCheckValue,
+} from "./schema";
+import { CheckpointReview } from "./CheckpointReview";
 
 export function QuickCheck({
+  config,
+  value,
+  ...props
+}: WidgetProps<QuickCheckConfig, QuickCheckValue>) {
+  if (config.mode === "pre") {
+    return (
+      <PreCheck
+        {...props}
+        config={config}
+        value={value && "answers" in value ? value : undefined}
+      />
+    );
+  }
+  return (
+    <CheckpointReview
+      {...props}
+      config={config}
+      value={value && "index" in value ? value : undefined}
+    />
+  );
+}
+
+function PreCheck({
   config,
   value,
   result,
   locked,
   onChange,
   onComplete,
-}: WidgetProps<QuickCheckConfig, QuickCheckValue>) {
+}: WidgetProps<PreCheckConfig, PreCheckValue>) {
   const answers = value?.answers ?? {};
   const index = nextCheckItem(config.items, answers);
   const item = config.items[index];

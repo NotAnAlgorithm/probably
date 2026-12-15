@@ -106,6 +106,10 @@ export const widgetRegistry = {
     quickCheckSchema,
     quickCheckValueSchema,
     QuickCheck,
+    (config) =>
+      config.mode === "post"
+        ? config.items.map(({ id, type }) => ({ stepId: id, type }))
+        : [],
   ),
   "spot-the-fake": defineWidget(
     spotTheFakeSchema,

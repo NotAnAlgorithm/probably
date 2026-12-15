@@ -1,0 +1,232 @@
+import type { Lesson, Step } from "../../engine/types";
+import { shuffle } from "../../lib/prob/rng";
+import type { ReviewItem } from "../../widgets/QuickCheck/schema";
+
+const seed = 902;
+const items: ReviewItem[] = [
+  {
+    id: "next-spin",
+    type: "choice",
+    pair: "gamblers-fallacy",
+    prompt:
+      "A fair spinner with two equal sections, red and blue, has landed on blue four times in a row. What is the chance the next spin is red?",
+    options: [
+      { id: "higher", label: "More than 50%" },
+      { id: "half", label: "50%" },
+      { id: "lower", label: "Less than 50%" },
+    ],
+    answer: "half",
+    explanation:
+      "On each spin, red covers half the spinner. The earlier spins leave that chance unchanged.",
+    revisit: { slug: "streaks", step: "explain", label: "Streaks happen" },
+  },
+  {
+    id: "six-heads",
+    type: "statement-set",
+    prompt:
+      "Six heads in a row is enough evidence to conclude that a fair coin’s flips were made up.",
+    options: [
+      { id: "true", label: "Valid" },
+      { id: "false", label: "Invalid" },
+    ],
+    answer: "false",
+    explanation:
+      "A real coin can produce several heads in a row. One long streak gives you very little evidence about how a sequence was made.",
+    revisit: { slug: "streaks", step: "reveal", label: "Streaks happen" },
+  },
+  {
+    id: "survey-sizes",
+    type: "choice",
+    pair: "sample-size-ignored",
+    prompt:
+      "Half the people in a town take the bus. Two random surveys ask 20 and 200 people, respectively. Which survey is more likely to report that at least 65% take the bus?",
+    options: [
+      { id: "large", label: "The survey of 200 people" },
+      { id: "equal", label: "They are equally likely" },
+      { id: "small", label: "The survey of 20 people" },
+    ],
+    answer: "small",
+    explanation:
+      "Each person has more influence on the percentage in the smaller survey. That makes results far from the town’s 50% more common.",
+    revisit: {
+      slug: "small-samples",
+      step: "compare",
+      label: "Small samples swing more",
+    },
+  },
+  {
+    id: "small-clubs",
+    type: "choice",
+    prompt:
+      "Several clubs with only a few members show up at both ends of a ranking by the share of members who volunteer. Why might that happen?",
+    options: [
+      {
+        id: "variability",
+        label:
+          "Shares in small clubs can swing more when a few people volunteer.",
+      },
+      {
+        id: "high",
+        label: "Small clubs tend to have more volunteers overall.",
+      },
+      {
+        id: "error",
+        label: "Someone must have calculated the shares incorrectly.",
+      },
+    ],
+    answer: "variability",
+    explanation:
+      "In a small club, one volunteer can move the percentage a lot. That can put small clubs near either end of the ranking.",
+    revisit: {
+      slug: "small-samples",
+      step: "explore",
+      label: "Small samples swing more",
+    },
+  },
+  {
+    id: "fragile-packages",
+    type: "choice",
+    pair: "grand-total-denominator",
+    prompt:
+      "Of 300 packages, 60 are marked fragile. Twelve of those 60 arrive damaged. What share of the fragile packages arrive damaged?",
+    options: [
+      { id: "twenty", label: "20%" },
+      { id: "four", label: "4%" },
+      { id: "twelve", label: "12%" },
+    ],
+    answer: "twenty",
+    explanation:
+      "Start with the 60 fragile packages. Twelve of those 60 arrived damaged, so the share is 20%.",
+    revisit: { slug: "out-of-whom", step: "table", label: "Out of whom?" },
+  },
+  {
+    id: "daily-watering",
+    type: "choice",
+    pair: "inverse-conditional",
+    prompt:
+      "Of 80 gardeners who grow tomatoes, 50 water every day. Another 10 gardeners who don’t grow tomatoes also water every day. About what share of the daily waterers grow tomatoes?",
+    options: [
+      { id: "sixty-three", label: "63%" },
+      { id: "eighty-three", label: "83%" },
+      { id: "half", label: "50%" },
+    ],
+    answer: "eighty-three",
+    explanation:
+      "Start with everyone who waters daily. Fifty grow tomatoes and 10 don’t, so the answer is 50 out of 60.",
+    revisit: { slug: "out-of-whom", step: "reconcile", label: "Out of whom?" },
+  },
+  {
+    id: "water-alert",
+    type: "choice",
+    pair: "base-rate-neglect",
+    prompt:
+      "Of 1,000 water samples, 10 contain a pollutant. A sensor flags 90% of the contaminated samples and 3% of the other samples. About what share of flagged samples contain the pollutant?",
+    options: [
+      { id: "ninety", label: "90%" },
+      { id: "three", label: "3%" },
+      { id: "twenty-three", label: "23%" },
+    ],
+    answer: "twenty-three",
+    explanation:
+      "The sensor flags 9 samples with the pollutant and about 30 without it. So about 9 out of 39 flags are for samples that contain it.",
+    revisit: {
+      slug: "positive-test",
+      step: "reveal",
+      label: "The positive test",
+    },
+  },
+  {
+    id: "two-lakes",
+    type: "choice",
+    prompt:
+      "The same sensor tests water from two lakes. Pollution is more common in Lake A. The sensor catches the same share of polluted samples and gives false alarms at the same rate in both lakes. Where is a flagged sample more likely to be polluted?",
+    options: [
+      { id: "b", label: "Lake B" },
+      { id: "a", label: "Lake A" },
+      { id: "same", label: "Both are equally likely" },
+    ],
+    answer: "a",
+    explanation:
+      "When pollution is more common, more of the flagged samples actually contain the pollutant, even with the same sensor.",
+    revisit: {
+      slug: "positive-test",
+      step: "explore",
+      label: "The positive test",
+    },
+  },
+];
+
+export const checkpointItems = shuffle(items, seed);
+
+const questionSteps = checkpointItems.map<Step>((item, index) => ({
+  id: item.id,
+  phase: "commit",
+  kind: "widget",
+  prompt: `Question ${index + 1} of ${checkpointItems.length}`,
+  stage: false,
+  widget:
+    item.type === "choice"
+      ? {
+          type: "choice",
+          config: {
+            label: item.prompt,
+            options: item.options.map((option) => ({
+              ...option,
+              correct: option.id === item.answer,
+              feedback: item.explanation,
+            })),
+            requireConfidence: true,
+            feedbackMode: "deferred",
+          },
+        }
+      : {
+          type: "statement-set",
+          config: {
+            statements: [
+              {
+                text: item.prompt,
+                valid: item.answer === "true",
+                explanation: item.explanation,
+              },
+            ],
+            requireConfidence: true,
+          },
+        },
+}));
+
+export const checkpointLesson: Lesson = {
+  slug: "checkpoint",
+  title: "Checkpoint",
+  hook: "Try the ideas from the course in eight new situations.",
+  intro:
+    "Answer each question and say how sure you are. You’ll review the answers together after the last question.",
+  minutes: 10,
+  seed,
+  misconceptions: [
+    "streaks-are-rare",
+    "gamblers-fallacy",
+    "sample-size-ignored",
+    "grand-total-denominator",
+    "inverse-conditional",
+    "base-rate-neglect",
+  ],
+  steps: [
+    ...questionSteps,
+    {
+      id: "review",
+      phase: "reconcile",
+      kind: "widget",
+      prompt: "Review your answers",
+      stage: false,
+      widget: {
+        type: "quick-check",
+        config: { mode: "post", view: "review", items: checkpointItems },
+      },
+    },
+  ],
+  recap: [
+    "Start by asking what the chance is out of.",
+    "When a result looks extreme, ask how many observations it came from.",
+    "Compare how sure you felt with what the answer turned out to be.",
+  ],
+};
