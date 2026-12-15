@@ -1,0 +1,74 @@
+.question {
+  margin: 0;
+}
+
+.position {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--text-sm);
+}
+
+.table caption {
+  margin-block-end: var(--space-2);
+  text-align: start;
+  font-weight: 700;
+}
+
+.table th,
+.table td {
+  padding: var(--space-1);
+  border-block-end: 1px solid var(--rule);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.table th[scope="row"] {
+  text-align: start;
+}
+
+.cell {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  max-inline-size: 100%;
+  padding: var(--space-1);
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.cell[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.response p {
+  margin-block: 0 var(--space-1);
+}
+
+.response:empty {
+  display: none;
+}
+
+.answers {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.answers dd {
+  margin-inline: 0;
+  font-weight: 700;
+}
+
+.table [data-in-group] {
+  background: var(--paper);
+  font-weight: 700;
+}

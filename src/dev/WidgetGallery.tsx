@@ -14,6 +14,7 @@ import { prevalenceExplorerDemo } from "../widgets/PrevalenceExplorer/demo";
 import { revealDemo, revealDemoResults } from "../widgets/RevealCompare/demo";
 import { sampleExplorerDemo } from "../widgets/SampleExplorer/demo";
 import { statementDemo } from "../widgets/StatementSet/demo";
+import { twoWayTableDemo } from "../widgets/TwoWayTable/demo";
 
 type Demo = WidgetConfig & {
   name: string;
@@ -38,6 +39,7 @@ const demos: readonly Demo[] = [
     results: revealDemoResults,
   },
   { type: "statement-set", name: "Statement set", config: statementDemo },
+  { type: "two-way-table", name: "Two-way table", config: twoWayTableDemo },
   { type: "icon-array", name: "Icon array", config: iconArrayDemo },
   {
     type: "icon-array-builder",

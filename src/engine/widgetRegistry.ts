@@ -45,6 +45,11 @@ import {
   statementSetSchema,
   statementValueSchema,
 } from "../widgets/StatementSet";
+import {
+  TwoWayTable,
+  twoWayTableSchema,
+  twoWayTableValueSchema,
+} from "../widgets/TwoWayTable";
 import type { JsonValue, WidgetProps } from "./widgetTypes";
 
 export interface WidgetReference {
@@ -116,6 +121,11 @@ export const widgetRegistry = {
     statementSetSchema,
     statementValueSchema,
     StatementSet,
+  ),
+  "two-way-table": defineWidget(
+    twoWayTableSchema,
+    twoWayTableValueSchema,
+    TwoWayTable,
   ),
   choice: defineWidget(choiceSchema, choiceValueSchema, ChoiceQuestion),
   "predict-slider": defineWidget(
