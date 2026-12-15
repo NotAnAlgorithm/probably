@@ -36,6 +36,11 @@ import {
   revealValueSchema,
 } from "../widgets/RevealCompare";
 import {
+  SampleExplorer,
+  sampleExplorerSchema,
+  sampleExplorerValueSchema,
+} from "../widgets/SampleExplorer";
+import {
   StatementSet,
   statementSetSchema,
   statementValueSchema,
@@ -72,6 +77,11 @@ export function defineWidget<Config, Value extends JsonValue>(
 }
 
 export const widgetRegistry = {
+  "sample-explorer": defineWidget(
+    sampleExplorerSchema,
+    sampleExplorerValueSchema,
+    SampleExplorer,
+  ),
   "prevalence-explorer": defineWidget(
     prevalenceExplorerSchema,
     prevalenceValueSchema,

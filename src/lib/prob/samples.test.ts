@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { simulateDailyShares } from "./samples";
+import { simulateDailyShares, summarizeDailyShares } from "./samples";
 
 test("simulates reproducible daily shares from a seed", () => {
   expect(simulateDailyShares(2, 3, 0.5, 42)).toEqual([0.5, 0, 0.5]);
@@ -29,4 +29,12 @@ test("handles zero days and rejects invalid sample sizes", () => {
   expect(simulateDailyShares(10, 0, 0.5, 42)).toEqual([]);
   expect(() => simulateDailyShares(0, 10, 0.5, 42)).toThrow(RangeError);
   expect(() => simulateDailyShares(-1, 10, 0.5, 42)).toThrow(RangeError);
+});
+
+test("summarizes the observed spread and excludes days at the cutoff", () => {
+  expect(summarizeDailyShares([0.4, 0.6, 0.7, 0.5], 0.6)).toEqual({
+    above: 1,
+    range: { min: 0.4, max: 0.7 },
+  });
+  expect(summarizeDailyShares([], 0.6)).toEqual({ above: 0, range: null });
 });

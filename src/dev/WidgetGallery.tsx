@@ -12,6 +12,7 @@ import { iconArrayBuilderDemo } from "../widgets/IconArrayBuilder/demo";
 import { predictSliderDemo } from "../widgets/PredictSlider/demo";
 import { prevalenceExplorerDemo } from "../widgets/PrevalenceExplorer/demo";
 import { revealDemo, revealDemoResults } from "../widgets/RevealCompare/demo";
+import { sampleExplorerDemo } from "../widgets/SampleExplorer/demo";
 import { statementDemo } from "../widgets/StatementSet/demo";
 
 type Demo = WidgetConfig & {
@@ -19,6 +20,11 @@ type Demo = WidgetConfig & {
   results?: Record<string, WidgetResult>;
 };
 const demos: readonly Demo[] = [
+  {
+    type: "sample-explorer",
+    name: "Sample explorer",
+    config: sampleExplorerDemo,
+  },
   { type: "choice", name: "Choice question", config: choiceDemo },
   {
     type: "predict-slider",
