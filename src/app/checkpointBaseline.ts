@@ -54,7 +54,9 @@ function storeTiming(key: string, value: Timing) {
   }
 }
 export function startTiming() {
-  if (Object.keys(readProgress("quick-check")).length) return;
+  if (!Object.keys(readProgress("quick-check")).length) restartTiming();
+}
+export function restartTiming() {
   const late = courseOutline.some(
     ({ slug }) => Object.keys(readProgress(slug)).length,
   );

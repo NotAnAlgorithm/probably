@@ -35,3 +35,15 @@ test("a late quick check does not change the timing stored for a checkpoint", as
   expect(currentTiming()).toBe("late");
   expect(attemptTiming()).toBe("early");
 });
+
+test("resuming keeps timing but resetting after practice marks the new attempt late", async () => {
+  const { startTiming, restartTiming, currentTiming } =
+    await import("./checkpointBaseline");
+  startTiming();
+  writeProgress("quick-check", { baseline: { value: { answers: {} } } });
+  writeProgress("streaks", { sequence: { value: "HT" } });
+  startTiming();
+  expect(currentTiming()).toBe("early");
+  restartTiming();
+  expect(currentTiming()).toBe("late");
+});
