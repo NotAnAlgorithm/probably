@@ -332,11 +332,14 @@ export function SampleExplorer({
       )}
       {buildYear && daysShown === days && (
         <p>
-          In this simulated year, days above {cutoff} totaled{" "}
+          In this simulated year,{" "}
           {panels
-            .map(({ label }, i) => label.toLowerCase() + " " + plots[i].above)
-            .join(", ")}
-          . Another year can give different counts.
+            .map(
+              ({ label }, i) =>
+                `the ${label.toLowerCase()} had ${plots[i].above}`,
+            )
+            .join(" and ")}{" "}
+          days above {cutoff}. Another year can give different counts.
         </p>
       )}
       {!finished && (
