@@ -22,12 +22,12 @@ const prediction: Choice = {
   options: [
     {
       id: "fever-among-flu",
-      label: "Start with flu patients. The share with fever was higher.",
+      label: "The percentage of flu patients who had a fever.",
       correct: true,
     },
     {
       id: "flu-among-fever",
-      label: "Start with patients with fever. The share with flu was higher.",
+      label: "The percentage of patients with a fever who had flu.",
       correct: false,
       misconception: "inverse-conditional",
     },
@@ -43,8 +43,8 @@ const prediction: Choice = {
 export const outOfWhomLesson: Lesson = {
   slug: "out-of-whom",
   title: "Out of whom?",
-  hook: "A clinic records who has flu and who has a fever among 1,000 patients with a cough.",
-  intro: `Of those patients, ${table.rowTotals[0]} had flu, ${table.columnTotals[0]} had a fever, and ${counts[0][0]} had both. You’ve seen how much the size of a group matters. Which group belongs under the fraction bar?`,
+  hook: "A clinic checked 1,000 patients with a cough for flu and fever.",
+  intro: `Of those patients, ${table.rowTotals[0]} had flu, ${table.columnTotals[0]} had a fever, and ${counts[0][0]} had both.`,
   minutes: 10,
   seed: 694,
   misconceptions: ["grand-total-denominator", "inverse-conditional"],
@@ -112,7 +112,7 @@ export const outOfWhomLesson: Lesson = {
             {
               option: "fever-among-flu",
               message:
-                "Of the 200 flu patients, 160 had a fever (80%). Those same 160 are part of a larger group of 280 patients with fever (about 57%).",
+                "Of the 200 patients with flu, 160 had a fever (80%). Of the 280 patients with a fever, those same 160 had flu (about 57%).",
             },
             {
               option: "flu-among-fever",
@@ -134,7 +134,7 @@ export const outOfWhomLesson: Lesson = {
       id: "regroup",
       phase: "reconcile",
       kind: "widget",
-      prompt: "See the groups change",
+      prompt: "Follow the same 160 patients",
       widget: {
         type: "icon-array",
         config: {
@@ -175,7 +175,7 @@ export const outOfWhomLesson: Lesson = {
                 "This statement starts with all 1,000 patients. Of those, 160 had both.",
             },
             {
-              text: "A patient with a fever probably didn’t have flu.",
+              text: "Fewer than half of the patients with a fever had flu.",
               valid: false,
               explanation:
                 "In this group, 160 fever patients had flu and 120 didn’t. More than half had flu.",
@@ -215,7 +215,8 @@ export const outOfWhomLesson: Lesson = {
             },
             {
               id: "short",
-              label: "Short trips close to home must be safer per mile.",
+              label:
+                "Driving near home is safer per mile because the trips are shorter.",
               correct: false,
               feedback:
                 "Trip length alone can’t tell you how often a crash happens per mile.",
@@ -265,7 +266,7 @@ export const outOfWhomLesson: Lesson = {
     },
   ],
   recap: [
-    "Read the question and name the group you’re counting out of.",
+    "Name the group first. Its size gives you the denominator, the bottom number in the fraction.",
     "The same 160 patients were 80% of the flu group and about 57% of the fever group.",
     "When a test result is your clue, start with the people who got that result.",
   ],

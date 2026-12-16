@@ -75,7 +75,7 @@ const workplaceQuestion: Choice = {
       correct: false,
       misconception: "inverse-conditional",
       feedback:
-        "The 95% starts with workers who use the drug. To answer this question, start with all the workers who tested positive.",
+        "Of the 20 workers who use the drug, 19 test positive. The question asks how many of the 68 workers who tested positive use the drug.",
     },
   ],
   answerCrowd: {
@@ -142,7 +142,7 @@ const spamQuestion: Choice = {
 const bloodTestQuestion: Choice = {
   reasoning: {
     prompt:
-      "A headline says a blood test catches 80% of cancer cases. Can you tell how likely a positive result is to be cancer?",
+      "A headline says a blood test detects 80% of cases of a rare cancer. Is that enough to tell how likely someone with a positive result is to have the cancer?",
     answers: [
       {
         label: "Yes, the test catches 80% of cases.",
@@ -163,7 +163,7 @@ const bloodTestQuestion: Choice = {
     ],
   },
   label:
-    "A news story describes a blood test for a rare cancer. In this example, 5 out of 1,000 people have it. The test is positive for 80% of people with the cancer and 1% of people without it. Of the people who test positive, about what percentage have it?",
+    "The full story says 5 out of 1,000 people tested have this cancer. The test is positive for 80% of people with the cancer and 1% of people without it. Of the people who test positive, about what percentage have it?",
   options: [
     {
       id: "one",
@@ -201,8 +201,7 @@ export const positiveTestLesson: Lesson = {
   slug: "positive-test",
   title: "The positive test",
   hook: "Your friend gets a positive result on a routine test for Luma, a made-up condition.",
-  intro:
-    "Your friend belongs to a screening group of 1,000 people. Just as a fever identified a group at the clinic, which group does a positive result identify here?",
+  intro: "She’s one of 1,000 people who took the same test.",
   minutes: 12,
   seed: 487,
   misconceptions: ["base-rate-neglect", "inverse-conditional"],
@@ -235,7 +234,7 @@ export const positiveTestLesson: Lesson = {
               label: "How many of the 1,000 people have Luma?",
               hints: [
                 "Start with everyone screened. Each dot represents one person.",
-                "One person in every group of 100 has Luma.",
+                "At a rate of 1 in 100, how many cases would you expect in 1,000 people?",
                 "Divide 1,000 by 100 to get 10. Mark those 10 people.",
               ],
               target: withCondition,
@@ -256,8 +255,8 @@ export const positiveTestLesson: Lesson = {
               label:
                 "How many people without Luma test positive? Round to the nearest person.",
               hints: [
-                "Subtract everyone with Luma from the full crowd.",
-                "Apply the 9% false alarm rate to the remaining 990 people.",
+                "Start with 1,000 people and subtract the number who have Luma.",
+                "Of the 990 people without Luma, 9% test positive. These results are false alarms.",
                 "9% of 990 is 89.1. Mark 89 people or use Fill the rest after five marks.",
               ],
               target: falsePositives,
@@ -282,7 +281,7 @@ export const positiveTestLesson: Lesson = {
           crowdFrom: "build",
           question: {
             prompt:
-              "Which counts belong together in the group that tested positive?",
+              "Which two counts do you add to get everyone who tested positive?",
             answers: [
               {
                 label: "10 and 990",
@@ -321,7 +320,7 @@ export const positiveTestLesson: Lesson = {
       id: "tree",
       phase: "explain",
       kind: "widget",
-      prompt: "Put the counts in a tree",
+      prompt: "Where did the 98 positive results come from?",
       reference: startingPrevalence,
       widget: {
         type: "frequency-tree",
@@ -336,7 +335,7 @@ export const positiveTestLesson: Lesson = {
           conditionName,
           question: {
             prompt:
-              "Suppose the test now flags only 5% of people without Luma and still catches 90% of cases. Which branch changes?",
+              "Imagine a different test that still catches 90% of cases but gives false alarms for only 5% of people without Luma. Which branch would have fewer positive results?",
             answers: [
               {
                 label: "With Luma",
@@ -371,13 +370,13 @@ export const positiveTestLesson: Lesson = {
       id: "why",
       phase: "explain",
       kind: "widget",
-      prompt: "Why so few?",
+      prompt: "Back to your friend’s result",
       reference: startingPrevalence,
       stage: false,
       widget: {
         type: "choice",
         config: {
-          label: "Why do only about 9% of people who test positive have Luma?",
+          label: "Which explanation fits the original test results?",
           options: [
             {
               id: "sensitivity",
@@ -389,18 +388,17 @@ export const positiveTestLesson: Lesson = {
             {
               id: "rare",
               label:
-                "Even a small fraction of the 990 people without Luma can outnumber the 9 cases the test catches.",
+                "The group without Luma was so large that false alarms outnumbered the cases the test caught.",
               correct: true,
               feedback:
-                "A 9% false-positive rate applied to 990 people without Luma gave us 89 positive results. Only 9 people with Luma tested positive.",
+                "Of the 990 people without Luma, about 89 tested positive. Just 9 of the 98 positive results came from people with Luma.",
             },
             {
               id: "few",
               label: "A 9% false-positive rate is too small to matter.",
               correct: false,
               misconception: "base-rate-neglect",
-              feedback:
-                "Even 9% of a group as large as 990 adds up to 89 positive results.",
+              feedback: "Even 9% of 990 people gives about 89 false alarms.",
             },
             {
               id: "everyone",
@@ -418,7 +416,7 @@ export const positiveTestLesson: Lesson = {
       id: "explore",
       phase: "explore",
       kind: "widget",
-      prompt: "What if Luma were more common?",
+      prompt: "Same test, different population",
       widget: {
         type: "prevalence-explorer",
         config: {
