@@ -2,7 +2,7 @@ export const courseOutline = [
   {
     slug: "streaks",
     minutes: 10,
-    last: "longer-sequence",
+    last: "sales",
     title: "Does this look random?",
   },
   {
