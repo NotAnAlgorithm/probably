@@ -46,6 +46,11 @@ import {
   sequenceBuilderValueSchema,
 } from "../widgets/SequenceBuilder";
 import {
+  SimulationHistogram,
+  simulationHistogramSchema,
+  simulationHistogramValueSchema,
+} from "../widgets/SimulationHistogram";
+import {
   StatementSet,
   statementSetSchema,
   statementValueSchema,
@@ -87,6 +92,13 @@ export function defineWidget<Config, Value extends JsonValue>(
 }
 
 export const widgetRegistry = {
+  "simulation-histogram": defineWidget(
+    simulationHistogramSchema,
+    simulationHistogramValueSchema,
+    SimulationHistogram,
+    ({ markFrom }) =>
+      markFrom ? [{ stepId: markFrom, type: "sequence-builder" }] : [],
+  ),
   "sequence-builder": defineWidget(
     sequenceBuilderSchema,
     sequenceBuilderValueSchema,

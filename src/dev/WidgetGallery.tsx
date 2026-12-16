@@ -14,6 +14,10 @@ import { prevalenceExplorerDemo } from "../widgets/PrevalenceExplorer/demo";
 import { revealDemo, revealDemoResults } from "../widgets/RevealCompare/demo";
 import { sampleExplorerDemo } from "../widgets/SampleExplorer/demo";
 import { sequenceBuilderDemo } from "../widgets/SequenceBuilder/demo";
+import {
+  simulationHistogramDemo,
+  simulationHistogramDemoResults,
+} from "../widgets/SimulationHistogram/demo";
 import { statementDemo } from "../widgets/StatementSet/demo";
 import { twoWayTableDemo } from "../widgets/TwoWayTable/demo";
 
@@ -22,6 +26,12 @@ type Demo = WidgetConfig & {
   results?: Record<string, WidgetResult>;
 };
 const demos: readonly Demo[] = [
+  {
+    type: "simulation-histogram",
+    name: "Simulation histogram",
+    config: simulationHistogramDemo,
+    results: simulationHistogramDemoResults,
+  },
   {
     type: "sequence-builder",
     name: "Sequence builder",
