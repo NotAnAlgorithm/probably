@@ -52,3 +52,25 @@ test("checks the prediction only once size has increased", () => {
   expect(larger).toMatchObject({ size: 100, checked: true });
   expect(moveSampleSize(larger, 5, 10).checked).toBe(true);
 });
+
+test("suggested sample sizes always unlock exploration", async () => {
+  const { sampleExplorerSchema } = await import("./schema");
+  const { sampleExplorerDemo } = await import("./demo");
+  const valid = (sizes: number[]) =>
+    sampleExplorerSchema.safeParse({
+      ...sampleExplorerDemo,
+      groups: sampleExplorerDemo.groups.slice(0, 1),
+      slider: {
+        min: 5,
+        max: 100,
+        sizes,
+        label: "Group size",
+        prompt: "Predict the spread",
+        explanation: "Compare the plots.",
+      },
+    }).success;
+  expect(valid([10, 50, 100])).toBe(true);
+  expect(valid([5, 10])).toBe(false);
+  expect(valid([10, 200])).toBe(false);
+  expect(valid([10, 10, 50])).toBe(false);
+});

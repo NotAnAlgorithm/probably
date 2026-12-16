@@ -53,6 +53,23 @@ export const sampleExplorerSchema = z
     },
   )
   .refine(
+    ({ groups, slider }) => {
+      if (!slider?.sizes) return true;
+      const { sizes, min, max } = slider;
+      return (
+        new Set(sizes).size === sizes.length &&
+        sizes.includes(groups[0].n) &&
+        sizes.some((n) => n > groups[0].n) &&
+        sizes.every((n) => n >= min && n <= max)
+      );
+    },
+    {
+      path: ["slider", "sizes"],
+      message:
+        "Choose distinct sizes in range including the starting group and a larger group.",
+    },
+  )
+  .refine(
     ({ workedExample, buildYear, groups }) =>
       !workedExample ||
       (buildYear &&
