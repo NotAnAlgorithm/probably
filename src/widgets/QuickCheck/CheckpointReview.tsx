@@ -81,6 +81,9 @@ function AnswerFeedback({
   return (
     <>
       <p>{item.prompt}</p>
+      {answer?.counts && (
+        <p>Your counts in order: {answer.counts.join(", ")}.</p>
+      )}
       {selected && <p>Your answer: {selected}</p>}
       {answer?.confidence !== undefined && (
         <p>Confidence: {Math.round(answer.confidence * 100)}%</p>
@@ -91,6 +94,12 @@ function AnswerFeedback({
       >
         {answer?.correct !== true && <p>Correct answer: {correctAnswer}</p>}
         <p>{item.explanation}</p>
+        {!answer?.correct && (answer?.confidence ?? 0) >= 0.9 && (
+          <p>
+            Which part surprised you? Try explaining what your answer counted
+            before moving on.
+          </p>
+        )}
       </FeedbackCallout>
     </>
   );

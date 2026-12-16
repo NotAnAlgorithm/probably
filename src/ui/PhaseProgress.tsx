@@ -12,8 +12,10 @@ export type ProgressPhase = keyof typeof labels;
 
 export function PhaseProgress({
   phases,
+  custom,
   current,
 }: {
+  custom?: Partial<Record<ProgressPhase, string>>;
   phases: readonly ProgressPhase[];
   current?: ProgressPhase;
 }) {
@@ -22,7 +24,7 @@ export function PhaseProgress({
       <ol className={styles.progress}>
         {phases.map((phase) => (
           <li key={phase} aria-current={phase === current ? "step" : undefined}>
-            {labels[phase]}
+            {custom?.[phase] ?? labels[phase]}
           </li>
         ))}
       </ol>

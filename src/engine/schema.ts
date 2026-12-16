@@ -33,6 +33,7 @@ const lessonShape = z.object({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   title: text,
   hook: text,
+  progressLabels: z.partialRecord(z.enum(phases), text).optional(),
   intro: text.optional(),
   minutes: z.number().positive(),
   seed: z.int(),

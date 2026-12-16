@@ -39,6 +39,15 @@ test("collects all answers with confidence before revealing feedback and restore
     const current = within(
       screen.getByRole("region", { name: `Question ${index + 1} of 8` }),
     );
+    if (item.id === "water-alert") {
+      expect(current.queryByRole("radio")).toBeNull();
+      current
+        .getAllByRole("textbox")
+        .forEach((field, i) =>
+          fireEvent.change(field, { target: { value: ["9", "30", "39"][i] } }),
+        );
+      fireEvent.click(current.getByText("Use these counts"));
+    }
     const submit = current.getByRole<HTMLButtonElement>("button", {
       name: "Lock in my answer",
     });

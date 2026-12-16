@@ -1,8 +1,15 @@
+import { naturalFrequencies } from "../../lib/prob/bayes";
 import type { Lesson, Step } from "../../engine/types";
 import { shuffle } from "../../lib/prob/rng";
 import type { ReviewItem } from "../../widgets/QuickCheck/schema";
 import { quickCheckItems } from "../quickCheck";
 
+const water = naturalFrequencies({
+  population: 1000,
+  prevalence: 0.01,
+  sensitivity: 0.9,
+  falsePositiveRate: 0.03,
+});
 const seed = 902;
 const items: ReviewItem[] = [
   {
@@ -29,14 +36,14 @@ const items: ReviewItem[] = [
     id: "six-heads",
     type: "statement-set",
     prompt:
-      "Six heads in a row is enough evidence to conclude that a fair coin’s flips were made up.",
+      "You find six heads in a row somewhere in 100 flips. That alone proves the sequence was made up.",
     options: [
       { id: "true", label: "Valid" },
       { id: "false", label: "Invalid" },
     ],
     answer: "false",
     explanation:
-      "A real coin can produce several heads in a row. One long streak gives you very little evidence about how a sequence was made.",
+      "There are many places in 100 flips for a run of six to start. A fair coin can produce this pattern.",
     revisit: {
       slug: "streaks",
       step: "reveal",
@@ -80,7 +87,8 @@ const items: ReviewItem[] = [
       },
       {
         id: "error",
-        label: "Someone must have calculated the shares incorrectly.",
+        label:
+          "A small club’s percentage is likely to stay close to the average because it has fewer volunteers.",
       },
     ],
     answer: "variability",
@@ -97,7 +105,7 @@ const items: ReviewItem[] = [
     type: "choice",
     pair: "grand-total-denominator",
     prompt:
-      "Of 300 packages, 60 are marked fragile. Twelve of those 60 arrive damaged. What share of the fragile packages arrive damaged?",
+      "Twelve damaged packages carried a fragile label. The warehouse shipped 300 packages, including 60 marked fragile. What share of the fragile packages arrive damaged?",
     options: [
       { id: "twenty", label: "20%" },
       { id: "four", label: "4%" },
@@ -129,7 +137,7 @@ const items: ReviewItem[] = [
     type: "choice",
     pair: "base-rate-neglect",
     prompt:
-      "Of 1,000 water samples, 10 contain a pollutant. A sensor flags 90% of the contaminated samples and 3% of the other samples. About what share of flagged samples contain the pollutant?",
+      "A sensor flags 3% of clean water samples and 90% of polluted ones. Of 1,000 samples, 10 are polluted. Round counts to whole samples. About what share of flagged samples contain the pollutant?",
     options: [
       { id: "ninety", label: "90%" },
       { id: "three", label: "3%" },
@@ -179,6 +187,21 @@ const questionSteps = checkpointItems.map<Step>((item, index) => ({
           type: "choice",
           config: {
             label: item.prompt,
+            ...(item.id === "water-alert"
+              ? {
+                  counts: [
+                    {
+                      label: "Polluted samples flagged",
+                      expected: water.truePositives,
+                    },
+                    {
+                      label: "Clean samples flagged",
+                      expected: water.falsePositives,
+                    },
+                    { label: "Total flagged", expected: water.positiveTotal },
+                  ],
+                }
+              : {}),
             options: item.options.map((option) => ({
               ...option,
               correct: option.id === item.answer,
@@ -206,9 +229,15 @@ const questionSteps = checkpointItems.map<Step>((item, index) => ({
 export const checkpointLesson: Lesson = {
   slug: "checkpoint",
   title: "Checkpoint",
+  progressLabels: {
+    commit: "Questions",
+    reconcile: "Review",
+    explain: "Confidence",
+    transfer: "Results",
+  },
   hook: "Try the ideas from the course in eight new situations.",
   intro:
-    "Answer each question and say how sure you are. You’ll review the answers together after the last question.",
+    "Decide what to count in each situation. Rate the chance your answer is correct, including any counts you enter. You’ll review the answers together after the last question.",
   minutes: 10,
   seed,
   misconceptions: [

@@ -99,6 +99,7 @@ export function LessonPlayer({
       </h1>
       <div className={styles.progress} ref={progressBar}>
         <PhaseProgress
+          custom={lesson.progressLabels}
           phases={phases}
           current={finished ? undefined : current}
         />
