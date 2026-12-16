@@ -25,3 +25,9 @@
 .revisit p {
   margin-block: 0 var(--space-1);
 }
+
+.revisit a {
+  display: inline-flex;
+  min-block-size: 44px;
+  align-items: center;
+}
