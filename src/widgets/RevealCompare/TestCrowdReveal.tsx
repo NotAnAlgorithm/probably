@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef } from "react";
+import { ReasoningQuestion } from "../../ui/ReasoningQuestion";
+import { useState, useLayoutEffect, useRef } from "react";
 import type { WidgetProps } from "../../engine/types";
 import { summarizeTestCounts } from "../../lib/prob/bayes";
 import { Button } from "../../ui/Button";
@@ -25,6 +26,7 @@ export function TestCrowdReveal({
   result,
   locked,
 }: WidgetProps<TestCrowdConfig, true>) {
+  const [selected, select] = useState<number>();
   const grouped = value === true || Boolean(result?.complete);
   const summary = useRef<HTMLDivElement>(null);
   const focusSummary = useRef(false);
@@ -80,8 +82,20 @@ export function TestCrowdReveal({
           have {condition}.
         </p>
       )}
+      {!grouped && config.question && (
+        <ReasoningQuestion
+          question={config.question}
+          selected={selected}
+          onSelect={select}
+        />
+      )}
       {!grouped && !locked && (
         <Button
+          disabled={
+            !!config.question &&
+            (selected === undefined ||
+              !config.question.answers[selected]?.correct)
+          }
           onClick={() => {
             focusSummary.current = true;
             onChange(true);

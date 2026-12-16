@@ -1,3 +1,4 @@
+import { reasoningSchema } from "../../ui/ReasoningQuestion";
 import { z } from "zod";
 import { crowdLabelsSchema } from "../../ui/crowdSchema";
 import {
@@ -50,6 +51,7 @@ const testCrowd = base.extend({
   mode: z.literal("test-crowd"),
   crowdFrom: text,
   labels: crowdLabelsSchema,
+  question: reasoningSchema.optional(),
   conditionName: text.optional(),
   feedback: z.array(rangeFeedbackSchema),
 });

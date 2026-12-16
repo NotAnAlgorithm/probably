@@ -1,3 +1,4 @@
+import { reasoningSchema } from "../../ui/ReasoningQuestion";
 import { z } from "zod";
 import { summarizeTestCounts } from "../../lib/prob/bayes";
 
@@ -25,6 +26,7 @@ export const frequencyTreeSchema = z.object({
     positive: label,
     negative: label,
   }),
+  question: reasoningSchema.optional(),
   conditionName: label.optional(),
   expected: expected.refine((counts) => {
     try {

@@ -1,4 +1,5 @@
-import { useId, useLayoutEffect, useRef } from "react";
+import { ReasoningQuestion } from "../../ui/ReasoningQuestion";
+import { useState, useId, useLayoutEffect, useRef } from "react";
 import type { WidgetProps } from "../../engine/types";
 import { summarizeTestCounts } from "../../lib/prob/bayes";
 import { Button } from "../../ui/Button";
@@ -39,6 +40,7 @@ export function FrequencyTree({
   onChange,
   onComplete,
 }: WidgetProps<FrequencyTreeConfig, FrequencyValue>) {
+  const [selected, select] = useState<number>();
   const { expected, labels } = config;
   const totals = summarizeTestCounts(expected);
   const answers = value?.answers ?? {};
@@ -147,9 +149,25 @@ export function FrequencyTree({
         <Button type="submit">Check counts</Button>
       )}
       {ready && !locked && !result?.complete && (
-        <Button onClick={() => onComplete({ complete: true, value: expected })}>
-          Continue
-        </Button>
+        <>
+          {config.question && (
+            <ReasoningQuestion
+              question={config.question}
+              selected={selected}
+              onSelect={select}
+            />
+          )}
+          <Button
+            disabled={
+              !!config.question &&
+              (selected === undefined ||
+                !config.question.answers[selected]?.correct)
+            }
+            onClick={() => onComplete({ complete: true, value: expected })}
+          >
+            Continue
+          </Button>
+        </>
       )}
     </form>
   );

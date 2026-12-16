@@ -54,6 +54,12 @@ test("reuses the learner’s exact crowd before regrouping and reveals the count
         "1 in 100 have Luma. Positive results occur in 90% with Luma and 9% without.",
     }),
   ).toBe(reveal);
+  expect(
+    within(reveal).getByRole<HTMLButtonElement>("button", {
+      name: "Group positive results",
+    }).disabled,
+  ).toBe(true);
+  fireEvent.click(within(reveal).getByText("9 and 89"));
   const digit = '[data-person-id="0"]';
   const builtDot = build.querySelector(digit);
   const revealDot = reveal.querySelector(digit);

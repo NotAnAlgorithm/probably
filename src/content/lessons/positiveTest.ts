@@ -222,6 +222,30 @@ export const positiveTestLesson: Lesson = {
           mode: "test-crowd",
           predictionFrom: "estimate",
           crowdFrom: "build",
+          question: {
+            prompt:
+              "Which counts belong together in the group that tested positive?",
+            answers: [
+              {
+                label: "10 and 990",
+                correct: false,
+                feedback:
+                  "Those groups include people with negative tests. Look for the positive results in each.",
+              },
+              {
+                label: "9 and 89",
+                correct: true,
+                feedback:
+                  "Both groups tested positive. Now look for the people with Luma among them.",
+              },
+              {
+                label: "9 and 1",
+                correct: false,
+                feedback:
+                  "Those are all the people with Luma. Who else could test positive?",
+              },
+            ],
+          },
           labels,
           conditionName,
           feedback: [
@@ -252,6 +276,30 @@ export const positiveTestLesson: Lesson = {
             negative: "Tested negative",
           },
           conditionName,
+          question: {
+            prompt:
+              "Suppose the test now flags only 5% of people without Luma and still catches 90% of cases. Which branch changes?",
+            answers: [
+              {
+                label: "With Luma",
+                correct: false,
+                feedback:
+                  "The test still catches 9 of the 10 cases. Which group gets fewer false alarms?",
+              },
+              {
+                label: "Without Luma",
+                correct: true,
+                feedback:
+                  "Only the results for people without Luma change. Fewer false alarms make the positive group smaller.",
+              },
+              {
+                label: "Both branches",
+                correct: false,
+                feedback:
+                  "The number of cases and the share detected stay the same. Find the rate that changed.",
+              },
+            ],
+          },
           expected: {
             withCondition,
             withoutCondition,
@@ -283,7 +331,7 @@ export const positiveTestLesson: Lesson = {
             {
               id: "rare",
               label:
-                "Luma is rare, so far more people can get a false positive.",
+                "Even a small fraction of the 990 people without Luma can outnumber the 9 cases the test catches.",
               correct: true,
               feedback:
                 "A 9% false-positive rate applied to 990 people without Luma gave us 89 positive results. Only 9 people with Luma tested positive.",
