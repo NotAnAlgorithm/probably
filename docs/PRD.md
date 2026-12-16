@@ -497,9 +497,9 @@ Done when: the lesson runs end to end on desktop and phone and the crowd reveal 
 
 ### M6. Lesson 1: Streaks happen
 
-- [ ] Widgets: SequenceBuilder, SimulationHistogram, SpotTheFake
-- [ ] Authored fake sequences that alternate too often and lack long streaks
-- [ ] Full lesson content
+- [x] Widgets: SequenceBuilder, SimulationHistogram, SpotTheFake
+- [x] Authored fake sequences that alternate too often and lack long streaks
+- [x] Full lesson content
 
 ### M7. Checkpoint and course shell
 

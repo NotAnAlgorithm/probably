@@ -15,6 +15,11 @@ export function Home() {
         </Link>
       </p>
       <p>
+        <Link className={styles.lessonLink} to="/learn/streaks">
+          Try Streaks happen
+        </Link>
+      </p>
+      <p>
         <Link className={styles.lessonLink} to="/learn/small-samples">
           Try Small samples swing more
         </Link>

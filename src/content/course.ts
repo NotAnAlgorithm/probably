@@ -4,9 +4,11 @@ import { outOfWhomLesson } from "./lessons/outOfWhom";
 import { positiveTestLesson } from "./lessons/positiveTest";
 import { sampleLesson } from "./lessons/sample";
 import { smallSamplesLesson } from "./lessons/smallSamples";
+import { streaksLesson } from "./lessons/streaks";
 
 export const lessons: readonly Lesson[] = [
   sampleLesson,
+  streaksLesson,
   smallSamplesLesson,
   outOfWhomLesson,
   positiveTestLesson,
