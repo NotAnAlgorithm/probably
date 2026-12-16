@@ -19,6 +19,7 @@ export type JsonValue = z.infer<typeof jsonSchema>;
 
 export const widgetResultSchema = z.object({
   complete: z.boolean(),
+  counts: z.array(z.int().nonnegative()).optional(),
   correct: z.boolean().optional(),
   value: jsonSchema,
   confidence: confidenceSchema.optional(),

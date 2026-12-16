@@ -1,3 +1,4 @@
+import { reasoningSchema } from "../../ui/ReasoningQuestion";
 import { z } from "zod";
 import {
   confidenceSchema,
@@ -25,6 +26,17 @@ const option = z
 export const choiceSchema = z
   .object({
     label: text,
+    reasoning: reasoningSchema.optional(),
+    counts: z
+      .array(
+        z.object({
+          label: text,
+          expected: z.int().nonnegative(),
+          hint: text.optional(),
+        }),
+      )
+      .min(1)
+      .optional(),
     options: z.array(option).min(2),
     requireConfidence: z.boolean().optional(),
     feedbackMode: z.enum(["immediate", "deferred"]).optional(),
@@ -60,6 +72,9 @@ export const choiceSchema = z
   });
 
 export const choiceValueSchema = z.object({
+  entries: z.array(z.string()).optional(),
+  checked: z.boolean().optional(),
+  reasoning: z.int().nonnegative().optional(),
   option: text.optional(),
   confidence: confidenceSchema.optional(),
 });

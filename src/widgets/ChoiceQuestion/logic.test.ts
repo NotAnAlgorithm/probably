@@ -30,3 +30,21 @@ test("rejects an incorrect option with neither a misconception nor feedback", ()
     }).success,
   ).toBe(false);
 });
+
+test("practice requires the counts and deferred assessment scores them independently", () => {
+  const config = { ...choiceDemo, counts: [{ label: "Total", expected: 45 }] };
+  const draft = {
+    option: config.options.find((o) => o.correct)!.id,
+    confidence: 0.7 as const,
+    entries: ["44"],
+    checked: true,
+  };
+  expect(completeChoice(config, draft)).toBeUndefined();
+  expect(completeChoice(config, draft, true)).toMatchObject({
+    correct: false,
+    counts: [44],
+  });
+  expect(completeChoice(config, { ...draft, entries: ["45"] })).toMatchObject({
+    correct: true,
+  });
+});

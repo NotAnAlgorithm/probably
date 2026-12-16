@@ -33,8 +33,20 @@ const bloodTest = naturalFrequencies({
 });
 
 const workplaceQuestion: Choice = {
+  counts: [
+    {
+      label: "Positive results among 980 nonusers",
+      expected: workplace.falsePositives,
+      hint: "Take 5% of the 980 workers who don’t use the drug.",
+    },
+    {
+      label: "All positive results",
+      expected: workplace.positiveTotal,
+      hint: "Add the false alarms to the 19 positive results among users.",
+    },
+  ],
   label:
-    "A workplace tests 1,000 workers, and 20 of them use a certain drug. The test is positive for 95% of workers who use it and 5% of workers who don’t. Of the workers who test positive, about what percentage use the drug?",
+    "A workplace tests 1,000 workers, and 20 of them use a certain drug. The test is positive for 95% of workers who use it and 5% of workers who don’t. That gives 19 positives among users. Of the workers who test positive, about what percentage use the drug?",
   options: [
     {
       id: "two",
@@ -69,6 +81,11 @@ const workplaceQuestion: Choice = {
 };
 
 const spamQuestion: Choice = {
+  counts: [
+    { label: "Flagged spam", expected: spam.truePositives },
+    { label: "Flagged ordinary emails", expected: spam.falsePositives },
+    { label: "All flagged emails", expected: spam.positiveTotal },
+  ],
   label:
     "An inbox has 1,000 emails, and 100 are spam. A filter flags 90% of the spam and 5% of the other emails. About what percentage of the flagged emails are spam?",
   options: [
@@ -104,6 +121,28 @@ const spamQuestion: Choice = {
 };
 
 const bloodTestQuestion: Choice = {
+  reasoning: {
+    prompt:
+      "A headline says a blood test catches 80% of cancer cases. Can you tell how likely a positive result is to be cancer?",
+    answers: [
+      {
+        label: "Yes, the test catches 80% of cases.",
+        correct: false,
+        feedback:
+          "That starts with known cases. A positive result could also be a false alarm.",
+      },
+      {
+        label: "I only need the false alarm rate.",
+        correct: false,
+        feedback: "How many people does that rate apply to?",
+      },
+      {
+        label: "I need the false alarm rate and how common the cancer is.",
+        correct: true,
+        feedback: "Now use the two missing facts from the full report.",
+      },
+    ],
+  },
   label:
     "A news story describes a blood test for a rare cancer. In this example, 5 out of 1,000 people have it. The test is positive for 80% of people with the cancer and 1% of people without it. Of the people who test positive, about what percentage have it?",
   options: [
@@ -397,8 +436,8 @@ export const positiveTestLesson: Lesson = {
     },
   ],
   recap: [
-    "Start with everyone who tested positive. Of those 98 people, 9 had Luma.",
-    "When 1 in 5 people had Luma, that share rose to about 71%. The test stayed the same.",
-    "The same question works for a spam filter. Of all the emails it flagged, how many were spam?",
+    "Split the population into people with and without the condition.",
+    "Count the positive results in each group. Add them to get everyone who tested positive.",
+    "Of everyone who tested positive, what share had the condition?",
   ],
 };
