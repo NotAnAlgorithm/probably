@@ -44,8 +44,7 @@ export const outOfWhomLesson: Lesson = {
   slug: "out-of-whom",
   title: "Out of whom?",
   hook: "A clinic records who has flu and who has a fever among 1,000 patients with a cough.",
-  intro:
-    "How often does fever go along with flu? That depends on whether you start with patients who have flu or patients who have a fever.",
+  intro: `Of those patients, ${table.rowTotals[0]} had flu, ${table.columnTotals[0]} had a fever, and ${counts[0][0]} had both. Use these counts to make a prediction, then check it by building the two fractions.`,
   minutes: 10,
   seed: 694,
   misconceptions: ["grand-total-denominator", "inverse-conditional"],
@@ -62,7 +61,7 @@ export const outOfWhomLesson: Lesson = {
       id: "table",
       phase: "build",
       kind: "widget",
-      prompt: "Build the fractions",
+      prompt: "Build the fractions to check your guess",
       widget: {
         type: "two-way-table",
         config: {
