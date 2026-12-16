@@ -19,7 +19,10 @@ function key(slug: string) {
   return `pl:v1:${slug}`;
 }
 
+const unsaved = new Map<string, LessonProgress>();
 export function readProgress(slug: string): LessonProgress {
+  const fallback = unsaved.get(slug);
+  if (fallback) return fallback;
   try {
     const data = window.localStorage.getItem(key(slug));
     if (!data) return {};
@@ -35,7 +38,8 @@ export function writeProgress(slug: string, progress: LessonProgress) {
     if (Object.keys(progress).length === 0)
       window.localStorage.removeItem(key(slug));
     else window.localStorage.setItem(key(slug), JSON.stringify(progress));
+    unsaved.delete(slug);
   } catch {
-    // The lesson still works when storage is blocked or full.
+    unsaved.set(slug, progress);
   }
 }

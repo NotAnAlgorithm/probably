@@ -1,81 +1,42 @@
-import { useLayoutEffect, useRef, useState } from "react";
-import { Link } from "react-router";
-import { positiveTestPreview, previewTotals } from "../content/landing";
-import { Button } from "../ui/Button";
-import { CrowdGrid, CrowdLegend } from "../ui/CrowdGrid";
-import { crowdFromAttributes } from "../ui/crowdLayout";
-import { Slider } from "../ui/Slider";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router";
+import {
+  openingPrediction,
+  previewTitle,
+  previewSetup,
+} from "../content/landing";
+import { readProgress, writeProgress } from "../engine/storage";
+import { PredictSlider } from "../widgets/PredictSlider/PredictSlider";
+import type { PredictValue } from "../widgets/PredictSlider/schema";
 import styles from "./Home.module.css";
 
-const countFrom = (count: number, start = 0) =>
-  Array.from({ length: count }, (_, index) => start + index);
-const people = crowdFromAttributes(previewTotals.population, {
-  has: countFrom(previewTotals.withCondition),
-  positive: [
-    ...countFrom(previewTotals.truePositives),
-    ...countFrom(previewTotals.falsePositives, previewTotals.withCondition),
-  ],
-});
-const percent = new Intl.NumberFormat("en", {
-  style: "percent",
-  maximumFractionDigits: 1,
-});
-
 export function PositiveTestPreview() {
-  const [guess, setGuess] = useState(0);
-  const [locked, setLocked] = useState(false);
-  const summary = useRef<HTMLDivElement>(null);
-  const result = previewTotals.chanceGivenPositive;
-
-  useLayoutEffect(() => {
-    if (locked) summary.current?.focus();
-  }, [locked]);
-
+  const [draft, setDraft] = useState<PredictValue>();
+  const navigate = useNavigate();
+  const slug = "positive-test";
+  const path = "/learn/" + slug;
+  const started = () => Object.keys(readProgress(slug)).length > 0;
   return (
     <section aria-labelledby="preview-question" className={styles.preview}>
-      <h2 id="preview-question">{positiveTestPreview.title}</h2>
-      <p>{positiveTestPreview.setup}</p>
-      <p>{positiveTestPreview.rates}</p>
-      {locked ? (
-        <div className={styles.reveal}>
-          <div ref={summary} tabIndex={-1} role="status">
-            <p>Your guess was {guess}%.</p>
-            {result.proportion === null ? (
-              <p>Nobody tested positive.</p>
-            ) : (
-              <>
-                <strong className={styles.figure}>
-                  {result.numerator} out of {result.denominator}
-                </strong>
-                <p>
-                  {percent.format(result.proportion)} of the people who tested
-                  positive had {positiveTestPreview.conditionName}.
-                </p>
-              </>
-            )}
-          </div>
-          <CrowdLegend
-            has={positiveTestPreview.conditionLabel}
-            positive="Tested positive"
-          />
-          <CrowdGrid people={people} seed={487} groupBy="positive" grouped />
-          <Link className={styles.lessonLink} to="/learn/positive-test">
-            See how the positive test works
-          </Link>
-        </div>
+      <h2 id="preview-question">{previewTitle}</h2>
+      {started() ? (
+        <Link className={styles.lessonLink} to={path}>
+          Return to the positive test
+        </Link>
       ) : (
-        <div className={styles.guess}>
-          <Slider
-            label={positiveTestPreview.question}
-            min={0}
-            max={100}
-            step={1}
-            unit="%"
-            value={guess}
-            onChange={setGuess}
+        <>
+          <p>{previewSetup}</p>
+          <PredictSlider
+            config={openingPrediction}
+            value={draft}
+            locked={false}
+            onChange={setDraft}
+            onComplete={(result) => {
+              if (!started()) writeProgress(slug, { estimate: { result } });
+              void navigate(path);
+            }}
           />
-          <Button onClick={() => setLocked(true)}>Lock in my guess</Button>
-        </div>
+        </>
       )}
     </section>
   );

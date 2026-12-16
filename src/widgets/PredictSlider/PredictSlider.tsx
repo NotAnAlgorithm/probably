@@ -13,7 +13,7 @@ export function PredictSlider({
   onComplete,
   result,
   locked,
-}: WidgetProps<PredictSliderConfig, PredictValue>) {
+}: Omit<WidgetProps<PredictSliderConfig, PredictValue>, "context">) {
   const draft = value ?? {};
   const submission = completePrediction(config, draft);
 
