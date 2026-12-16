@@ -513,11 +513,12 @@ Done when: someone new can land, take the quick check, complete all five lessons
 
 For M8, [decision 0006](decisions/0006-pilot-learning.md) supersedes the original homepage reveal, lesson titles, prescribed counts and confidence requirements. Preserve the five lessons and their objectives. Verify continuity, independent transfer and baseline timing before interpreting results.
 
-- [ ] Accessibility pass: automated audit, full keyboard run, screen-reader spot check
+- [x] Automated axe checks and full keyboard journeys at desktop and phone widths
+- [ ] Screen-reader spot check with assistive technology
 - [ ] Phone pass on a real device; performance check against section 7
-- [ ] Copy edit of all lessons against the content guide
-- [ ] Playwright smoke test per lesson
-- [ ] 5 to 10 pilot sessions; notes in `docs/pilot-findings.md`
+- [x] Copy edit of all lessons against the [content guide](CONTENT_GUIDE.md)
+- [x] Playwright smoke test per lesson
+- [ ] 5 to 10 [pilot sessions](pilot-protocol.md) with [findings](pilot-findings.md)
 
 Done when: findings are written up and the MVP scope can be revised from them.
 
