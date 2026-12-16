@@ -14,8 +14,8 @@ export const authoredStreakRounds: SpotConfig["rounds"] = [
       "The made-up sequence got to three heads early, then switched sides often. It had 20 switches in all.",
   },
   {
-    fake: "HTTTHTHTHHTHTHTTHTHHTHTHTHHTHT",
+    fake: "HTTTTTTHHHTHTHTTHTHHTHTHTHHTHT",
     explanation:
-      "The made-up sequence has exactly 15 heads, which a fair coin can give you. The clue here is how often the sides alternated, with 23 switches in 29 gaps.",
+      "This time the author deliberately included six tails. A long streak is a clue, but either process can produce one.",
   },
 ];
