@@ -27,6 +27,11 @@
   background: var(--ink);
 }
 
+.flip[data-highlighted="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
 .spoken {
   position: absolute;
   inline-size: 1px;

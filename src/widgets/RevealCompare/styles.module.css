@@ -2,8 +2,14 @@
   display: flex;
   flex-wrap: wrap;
   align-items: start;
-  gap: var(--space-3) var(--space-7);
+  gap: var(--space-2) var(--space-5);
   margin: 0;
+}
+
+.values > div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
 }
 
 .values dd {
@@ -15,12 +21,17 @@
   display: grid;
   justify-self: stretch;
   gap: var(--space-2);
-  padding-inline: var(--space-2);
+  margin: 0;
+  padding-inline: var(--space-3);
+}
+
+.scale figcaption {
+  font-weight: 700;
 }
 
 .track {
   position: relative;
-  block-size: var(--space-4);
+  block-size: var(--space-5);
 }
 
 .track::before {
@@ -36,15 +47,18 @@
   position: absolute;
   inset-inline-start: var(--position);
   inset-block-start: 50%;
-  inline-size: var(--space-4);
-  block-size: var(--space-4);
+  inline-size: var(--space-5);
+  block-size: var(--space-5);
   border: 2px solid var(--ink);
   border-radius: 50%;
-  background: var(--stage);
+  background: transparent;
   transform: translate(-50%, -50%);
 }
 
 .marker[data-kind="actual"] {
+  inline-size: var(--space-3);
+  block-size: var(--space-3);
+  border-color: var(--stage);
   border-radius: 2px;
   background: var(--ink);
 }
@@ -76,11 +90,16 @@
   }
 }
 
-.ends {
-  display: flex;
-  justify-content: space-between;
+.ticks {
+  position: relative;
+  min-block-size: 1.5em;
   color: var(--ink-muted);
   font-size: var(--text-sm);
+}
+
+.ticks span {
+  position: absolute;
+  transform: translateX(-50%);
 }
 
 .crowd {
@@ -97,25 +116,6 @@
   margin: 0;
 }
 
-.crowdComparison {
-  margin: 0;
-  padding-inline: var(--space-3);
-}
-
-.crowdComparison figcaption {
-  font-weight: 700;
-}
-
-.crowdComparison .values {
-  gap: var(--space-2) var(--space-5);
-}
-
-.crowdComparison .values > div {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-}
-
 .swatch {
   display: inline-block;
   inline-size: var(--space-3);
@@ -129,32 +129,4 @@
 .swatch[data-kind="actual"] {
   border-radius: 2px;
   background: var(--ink);
-}
-
-.sharedTrack {
-  block-size: var(--space-5);
-}
-
-.sharedTrack .marker[data-kind="guess"] {
-  inline-size: var(--space-5);
-  block-size: var(--space-5);
-  background: transparent;
-}
-
-.sharedTrack .marker[data-kind="actual"] {
-  inline-size: var(--space-3);
-  block-size: var(--space-3);
-  border-color: var(--stage);
-}
-
-.crowdComparison .ends span {
-  flex: 1;
-}
-
-.crowdComparison .ends span:nth-child(2) {
-  text-align: center;
-}
-
-.crowdComparison .ends span:last-child {
-  text-align: end;
 }

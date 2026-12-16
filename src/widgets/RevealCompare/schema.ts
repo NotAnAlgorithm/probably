@@ -13,6 +13,7 @@ const numeric = base
     min: z.number(),
     max: z.number(),
     actual: z.number(),
+    label: text.optional(),
     unit: z.string(),
     feedback: z.array(rangeFeedbackSchema),
   })

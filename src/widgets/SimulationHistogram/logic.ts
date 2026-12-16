@@ -1,20 +1,22 @@
 import type { WidgetResult } from "../../engine/types";
-import { simulateLongestRuns } from "../../lib/prob/coin";
+import { simulateStreaks } from "../../lib/prob/coin";
 import { deriveSeed } from "../../lib/prob/rng";
-import type { SimulationHistogramConfig } from "./schema";
+import { exampleLimit, type SimulationHistogramConfig } from "./schema";
 
 export function histogramFor(
   config: SimulationHistogramConfig,
   seed: number,
   run: number,
 ) {
-  const histogram = simulateLongestRuns(
+  const { histogram, examples } = simulateStreaks(
     config.params.length,
     config.runs,
     deriveSeed(seed, String(run)),
+    exampleLimit,
   );
   return {
     histogram,
+    examples,
     hits: histogram
       .slice(config.threshold)
       .reduce((sum, count) => sum + count, 0),

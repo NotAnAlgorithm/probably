@@ -4,6 +4,7 @@ import {
   longestRun,
   probabilityOfRunAtLeast,
   simulateLongestRuns,
+  simulateStreaks,
 } from "./coin";
 
 describe("flips", () => {
@@ -29,6 +30,19 @@ describe("longestRun", () => {
 });
 
 describe("simulateLongestRuns", () => {
+  test("keeps the actual first trials and locates their longest streaks", () => {
+    const { examples, histogram } = simulateStreaks(6, 8, 42, 8);
+    expect(examples[0].sequence).toEqual(flips(6, 42));
+    const counts = Array(7).fill(0);
+    for (const { sequence, streak } of examples) {
+      expect(
+        new Set(sequence.slice(streak.start, streak.start + streak.length))
+          .size,
+      ).toBe(1);
+      counts[streak.length] += 1;
+    }
+    expect(counts).toEqual(histogram);
+  });
   test("aggregates a reproducible set of trials by longest run length", () => {
     expect(simulateLongestRuns(6, 8, 42)).toEqual([0, 0, 5, 3, 0, 0, 0]);
     const histogram = simulateLongestRuns(30, 1000, 42);

@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+export const exampleLimit = 3;
+
 export const simulationHistogramSchema = z
   .object({
     simulation: z.literal("longest-run"),
@@ -13,7 +15,13 @@ export const simulationHistogramSchema = z
     path: ["threshold"],
   });
 
-export const simulationHistogramValueSchema = z.int().nonnegative();
+export const simulationHistogramValueSchema = z.union([
+  z.int().nonnegative(),
+  z.object({ examplesShown: z.int().min(1).max(exampleLimit) }),
+]);
+export type SimulationHistogramValue = z.infer<
+  typeof simulationHistogramValueSchema
+>;
 export type SimulationHistogramConfig = z.infer<
   typeof simulationHistogramSchema
 >;

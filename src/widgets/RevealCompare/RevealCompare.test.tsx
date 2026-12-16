@@ -25,7 +25,12 @@ test("renders the demo as text and respects reduced motion", () => {
     />,
   );
   expect(screen.getByText("30%")).toBeDefined();
-  expect(screen.getByText("50%")).toBeDefined();
+  expect(screen.getAllByText("50%")).toHaveLength(2);
+  expect(screen.getByText("25%")).toBeDefined();
+  expect(screen.getByText("75%")).toBeDefined();
+  const markers = container.querySelectorAll("[style*='--position']");
+  expect(markers).toHaveLength(2);
+  expect(markers[0].parentElement).toBe(markers[1].parentElement);
   expect(screen.getByText("Your estimate was low")).toBeDefined();
   expect(screen.getByText("You were 70% sure of your estimate.")).toBeDefined();
   expect(container.querySelector("[data-animate]")).toBeNull();

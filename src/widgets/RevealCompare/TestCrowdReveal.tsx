@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type CSSProperties } from "react";
+import { useLayoutEffect, useRef } from "react";
 import type { WidgetProps } from "../../engine/types";
 import { summarizeTestCounts } from "../../lib/prob/bayes";
 import { Button } from "../../ui/Button";
@@ -8,6 +8,7 @@ import { builtCrowdSchema } from "../../ui/crowdSchema";
 import { FeedbackCallout } from "../../ui/FeedbackCallout";
 import widgetStyles from "../widget.module.css";
 import styles from "./styles.module.css";
+import { ComparisonScale } from "./ComparisonScale";
 import type { TestCrowdConfig } from "./schema";
 
 const percent = new Intl.NumberFormat("en", {
@@ -121,59 +122,16 @@ export function TestCrowdReveal({
       </div>
       {grouped && ratio.proportion !== null && (
         <>
-          <figure className={`${styles.scale} ${styles.crowdComparison}`}>
-            <figcaption>
-              Chance of having {condition} after a positive test
-            </figcaption>
-            <dl className={styles.values}>
-              <div>
-                <dt>
-                  <span
-                    className={styles.swatch}
-                    data-kind="guess"
-                    aria-hidden="true"
-                  />
-                  Your estimate
-                </dt>
-                <dd>{estimate}%</dd>
-              </div>
-              <div>
-                <dt>
-                  <span
-                    className={styles.swatch}
-                    data-kind="actual"
-                    aria-hidden="true"
-                  />
-                  Crowd result
-                </dt>
-                <dd>{percent.format(ratio.proportion)}</dd>
-              </div>
-            </dl>
-            <div
-              className={`${styles.track} ${styles.sharedTrack}`}
-              aria-hidden="true"
-            >
-              <span
-                className={styles.marker}
-                data-kind="guess"
-                style={{ "--position": `${estimate}%` } as CSSProperties}
-              />
-              <span
-                className={styles.marker}
-                data-kind="actual"
-                style={
-                  {
-                    "--position": `${ratio.proportion * 100}%`,
-                  } as CSSProperties
-                }
-              />
-            </div>
-            <div className={styles.ends} aria-hidden="true">
-              <span>0%</span>
-              <span>50%</span>
-              <span>100%</span>
-            </div>
-          </figure>
+          <ComparisonScale
+            label={`Chance of having ${condition} after a positive test`}
+            prediction={estimate}
+            actual={ratio.proportion * 100}
+            actualLabel="Crowd result"
+            min={0}
+            max={100}
+            unit="%"
+            maximumFractionDigits={1}
+          />
           <FeedbackCallout title={misconception?.name}>
             {estimateStep?.confidence !== undefined && (
               <p>

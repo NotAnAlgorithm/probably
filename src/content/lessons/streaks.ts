@@ -11,6 +11,9 @@ const chanceOfFive = Math.round(
   100 * probabilityOfRunAtLeast(flipCount, streakGoal + 1),
 );
 const longerStreak = `A streak of five or more shows up in about ${chanceOfFive}% of 30-flip sequences.`;
+const predictionQuestion =
+  "In 30 fair flips, what’s the chance of getting the same side four or more times in a row?";
+const predictionLabel = "Chance of a streak of at least four in 30 fair flips";
 
 export const streaksLesson: Lesson = {
   slug: "streaks",
@@ -33,14 +36,14 @@ export const streaksLesson: Lesson = {
       kind: "widget",
       id: "prediction",
       phase: "commit",
-      prompt: "What would a real coin do?",
+      prompt: predictionQuestion,
       stage: false,
       widget: {
         type: "predict-slider",
         config: {
-          label: "Chance of four or more of the same side in a row",
+          label: predictionLabel,
           description:
-            "Imagine flipping a fair coin 30 times. Count a streak of either heads or tails, anywhere in those flips.",
+            "A run like H H H H or T T T T counts anywhere in the 30 flips. A longer run counts too.",
           confidenceHint:
             "You’ll see how sure you were beside the calculated odds.",
           min: 0,
@@ -54,7 +57,7 @@ export const streaksLesson: Lesson = {
       kind: "widget",
       id: "simulate",
       phase: "simulate",
-      prompt: "Look across 1,000 simulated sequences",
+      prompt: "Simulate 30 flips at a time",
       widget: {
         type: "simulation-histogram",
         config: {
@@ -70,12 +73,13 @@ export const streaksLesson: Lesson = {
       kind: "widget",
       id: "reveal",
       phase: "reconcile",
-      prompt: "Compare your guess with the long-run odds",
+      prompt: "How close was your estimate?",
       stage: false,
       widget: {
         type: "reveal-compare",
         config: {
           mode: "numeric",
+          label: predictionLabel,
           predictionFrom: "prediction",
           min: 0,
           max: 100,
@@ -85,7 +89,7 @@ export const streaksLesson: Lesson = {
             {
               range: [0, 74],
               misconception: "streaks-are-rare",
-              message: `In 30 flips, a streak has many places to start. ${longerStreak}`,
+              message: `But there are many places to start a run of four in 30 flips. ${longerStreak}`,
             },
             {
               range: [75, 100],
@@ -148,7 +152,7 @@ export const streaksLesson: Lesson = {
       kind: "widget",
       id: "roulette",
       phase: "transfer",
-      prompt: "Question 1 of 2. Five reds in a row",
+      prompt: "Question 1 of 4. Five reds in a row",
       stage: false,
       widget: {
         type: "choice",
@@ -187,7 +191,7 @@ export const streaksLesson: Lesson = {
       kind: "widget",
       id: "sales",
       phase: "transfer",
-      prompt: "Question 2 of 2. Five days of rising sales",
+      prompt: "Question 2 of 4. Five days of rising sales",
       stage: false,
       widget: {
         type: "choice",
@@ -216,6 +220,80 @@ export const streaksLesson: Lesson = {
               correct: true,
               feedback:
                 "A promotion or a change in demand could affect several days. That context would tell you more than the streak alone.",
+            },
+          ],
+        },
+      },
+    },
+    {
+      kind: "widget",
+      id: "longest-streak-bar",
+      phase: "transfer",
+      prompt: "Question 3 of 4. Where does this trial count?",
+      stage: false,
+      widget: {
+        type: "choice",
+        config: {
+          label:
+            "Your longest streak in 30 flips was six. Does this trial count in the bar labeled 4, in the total for four or more, or in both?",
+          options: [
+            {
+              id: "bar",
+              label: "In the bar labeled 4 only.",
+              correct: false,
+              feedback:
+                "This trial goes in the bar labeled 6. That bar is included in the total for four or more.",
+            },
+            {
+              id: "total",
+              label: "In the total for four or more only.",
+              correct: true,
+              feedback:
+                "The longest streak was exactly six, so the trial goes in the bar labeled 6. Six clears the threshold of four.",
+            },
+            {
+              id: "both",
+              label: "In both.",
+              correct: false,
+              feedback:
+                "The bar labeled 4 is for trials whose longest streak was exactly four. The total for four or more includes the bar labeled 6.",
+            },
+          ],
+        },
+      },
+    },
+    {
+      kind: "widget",
+      id: "longer-sequence",
+      phase: "transfer",
+      prompt: "Question 4 of 4. Ten flips or thirty?",
+      stage: false,
+      widget: {
+        type: "choice",
+        config: {
+          label:
+            "You want at least four heads in a row somewhere in a sequence of fair flips. Are you more likely to see that in 10 flips or 30 flips?",
+          options: [
+            {
+              id: "ten",
+              label: "In 10 flips.",
+              correct: false,
+              feedback:
+                "If you miss the streak in the first 10 flips, the next 20 give you more chances to find it.",
+            },
+            {
+              id: "same",
+              label: "Equally likely in either sequence.",
+              correct: false,
+              feedback:
+                "The chance of heads on any one flip is the same. Having more flips gives you more places for four heads in a row.",
+            },
+            {
+              id: "thirty",
+              label: "In 30 flips.",
+              correct: true,
+              feedback:
+                "Any streak from the first 10 flips still counts, and the extra 20 flips can produce a streak of their own.",
             },
           ],
         },

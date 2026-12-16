@@ -14,10 +14,34 @@
 }
 
 .plot {
+  --plot-height: clamp(8rem, 32vw, 14rem);
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
+  grid-template-columns: max-content;
   align-items: start;
+}
+
+.countAxis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: end;
+  block-size: calc(var(--plot-height) + 1em);
+  margin-block: -0.5em;
+  margin-inline-end: var(--space-2);
+  line-height: 1;
+}
+
+.countAxis,
+.axisLabel,
+.streakAxisLabel {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+.streakAxisLabel {
+  justify-self: center;
 }
 
 .column {
@@ -29,7 +53,7 @@
 .barSpace {
   position: relative;
   inline-size: 100%;
-  block-size: clamp(8rem, 32vw, 14rem);
+  block-size: var(--plot-height);
   border-block-end: 1px solid var(--ink-muted);
 }
 

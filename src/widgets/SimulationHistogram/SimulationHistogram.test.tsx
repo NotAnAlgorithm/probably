@@ -12,7 +12,7 @@ import { SimulationHistogram } from "./SimulationHistogram";
 
 afterEach(cleanup);
 
-test("summarizes the seeded result, records reruns and replays the completed run", () => {
+test("shows saved individual trials before tallying the seeded results", () => {
   const props = {
     config: simulationHistogramDemo,
     context: {
@@ -27,7 +27,28 @@ test("summarizes the seeded result, records reruns and replays the completed run
     locked: false,
   };
   const { rerender } = render(<SimulationHistogram {...props} />);
+  expect(screen.queryByText("Number of trials")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Simulate 30 flips" }));
+  expect(props.onChange).toHaveBeenCalledWith({ examplesShown: 1 });
+  rerender(<SimulationHistogram {...props} value={{ examplesShown: 1 }} />);
+  const { examples } = histogramFor(props.config, 42, 0);
+  expect(
+    screen.getByRole("list", { name: "Flips in trial 1" }).children,
+  ).toHaveLength(30);
+  expect(screen.getByRole("status").textContent).toContain(
+    `That adds one trial to the bar for ${examples[0].streak.length}.`,
+  );
+  rerender(<SimulationHistogram {...props} value={{ examplesShown: 3 }} />);
+  fireEvent.click(
+    screen.getByRole("button", { name: "Simulate the remaining 997 trials" }),
+  );
+  expect(props.onChange).toHaveBeenCalledWith(0);
+  rerender(<SimulationHistogram {...props} value={0} />);
   const status = screen.getByRole("status");
+  expect(document.activeElement).toBe(status);
+  expect(
+    screen.getByText("Longest streak of exactly 1: 0 trials"),
+  ).toBeDefined();
   expect(status.textContent).toContain("Your longest streak was 3.");
   expect(status.textContent).toContain(
     String(histogramFor(props.config, 42, 0).hits),

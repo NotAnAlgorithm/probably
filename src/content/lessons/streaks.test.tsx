@@ -34,22 +34,30 @@ test("keeps the learner's sequence and confidence through the simulation and com
   fireEvent.click(screen.getByRole("button", { name: "Lock in my guess" }));
 
   const simulation = screen.getByRole("region", {
-    name: "Look across 1,000 simulated sequences",
+    name: "Simulate 30 flips at a time",
   });
+  for (const name of [
+    "Simulate 30 flips",
+    "Simulate another trial",
+    "Simulate another trial",
+    "Simulate the remaining 997 trials",
+  ]) {
+    fireEvent.click(within(simulation).getByRole("button", { name }));
+  }
   expect(within(simulation).getByRole("status").textContent).toContain(
     "Your longest streak was 2.",
   );
   expect(
     screen.queryByRole("heading", {
-      name: "Compare your guess with the long-run odds",
+      name: "How close was your estimate?",
     }),
   ).toBeNull();
   fireEvent.click(within(simulation).getByRole("button", { name: "Continue" }));
 
   const reveal = screen.getByRole("region", {
-    name: "Compare your guess with the long-run odds",
+    name: "How close was your estimate?",
   });
-  expect(within(reveal).getByText("25%")).toBeDefined();
+  expect(within(reveal).getAllByText("25%")).toBeDefined();
   expect(
     within(reveal).getByText("You were 90% sure of your estimate."),
   ).toBeDefined();
