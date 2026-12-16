@@ -61,8 +61,10 @@ export function IconArrayBuilder({
   const eligible = eligiblePeople(people, stage.within);
   const count = draft.selected.length;
   const remaining = stage.target - count;
+  const hints = draft.hintsShown ?? 0;
   const last = stageIndex + 1 === config.stages.length;
   const canFill =
+    (!stage.hints || hints >= stage.hints.length) &&
     stage.fillAfter !== undefined &&
     draft.painted.length >= stage.fillAfter &&
     remaining > 0;
@@ -81,15 +83,44 @@ export function IconArrayBuilder({
         </p>
       </div>
       <p role="status">
-        <strong>
-          {count} of {stage.target} marked.
-        </strong>{" "}
-        {remaining < 0
-          ? `Remove ${-remaining} to continue.`
-          : remaining === 0
-            ? "Ready to continue."
-            : `${remaining} to go.`}
+        {stage.hints ? (
+          <>
+            {count} marked.{" "}
+            {remaining === 0
+              ? "Ready to continue."
+              : count > 0
+                ? "Check the group and the rate, then adjust your count."
+                : ""}
+          </>
+        ) : (
+          <>
+            <strong>
+              {count} of {stage.target} marked.
+            </strong>{" "}
+            {remaining < 0
+              ? `Remove ${-remaining} to continue.`
+              : remaining === 0
+                ? "Ready to continue."
+                : `${remaining} to go.`}
+          </>
+        )}
       </p>
+      {stage.hints && remaining !== 0 && (
+        <div>
+          <div aria-live="polite">
+            {stage.hints.slice(0, hints).map((hint) => (
+              <p key={hint}>{hint}</p>
+            ))}
+          </div>
+          {hints < stage.hints.length && (
+            <Button
+              onClick={() => onChange({ ...draft, hintsShown: hints + 1 })}
+            >
+              {hints ? "Next hint" : "Show a hint"}
+            </Button>
+          )}
+        </div>
+      )}
       <figure className={styles.crowd}>
         <CrowdGrid
           key={stageIndex}
@@ -152,7 +183,7 @@ export function IconArrayBuilder({
           </Button>
         )}
         <Button
-          disabled={remaining !== 0}
+          disabled={remaining !== 0 || typed !== count}
           onClick={() => {
             if (last)
               onComplete({

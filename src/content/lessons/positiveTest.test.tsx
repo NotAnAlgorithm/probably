@@ -28,6 +28,10 @@ test("reuses the learner’s exact crowd before regrouping and reveals the count
   const build = screen.getByRole("region", {
     name: "Try it with 1,000 people",
   });
+  expect(build.textContent).not.toContain("of 10 marked");
+  fireEvent.click(within(build).getByText("Show a hint"));
+  expect(within(build).getByText(/Start with everyone screened/)).toBeDefined();
+  expect(within(build).queryByText(/Divide 1,000/)).toBeNull();
   for (const [count, action] of [
     ["10", "Next group"],
     ["9", "Next group"],

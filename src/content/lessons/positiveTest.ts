@@ -174,19 +174,34 @@ export const positiveTestLesson: Lesson = {
           stages: [
             {
               attribute: "has",
-              label: "Mark the 10 people who have Luma",
+              label: "How many of the 1,000 people have Luma?",
+              hints: [
+                "Start with everyone screened. Each dot represents one person.",
+                "One person in every group of 100 has Luma.",
+                "Divide 1,000 by 100 to get 10. Mark those 10 people.",
+              ],
               target: withCondition,
             },
             {
               attribute: "positive",
-              label: "Mark the 9 positive results among the people with Luma",
+              label: "Of those with Luma, how many test positive?",
+              hints: [
+                "Work with the group you just marked.",
+                "The test catches 90% of that group.",
+                "90% of 10 is 9. Mark 9 positive results.",
+              ],
               target: truePositives,
               within: { attribute: "has", value: true },
             },
             {
               attribute: "positive",
               label:
-                "Mark the 89 positive results among the 990 people without Luma",
+                "How many people without Luma test positive? Round to the nearest person.",
+              hints: [
+                "Subtract everyone with Luma from the full crowd.",
+                "Apply the 9% false alarm rate to the remaining 990 people.",
+                "9% of 990 is 89.1. Mark 89 people or use Fill the rest after five marks.",
+              ],
               target: falsePositives,
               within: { attribute: "has", value: false },
               fillAfter: 5,

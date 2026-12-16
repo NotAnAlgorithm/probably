@@ -6,6 +6,7 @@ const ids = z.array(z.int().nonnegative());
 const stageSchema = z.object({
   attribute,
   label: text,
+  hints: z.array(text).min(1).optional(),
   target: z.int().nonnegative(),
   within: z.object({ attribute, value: z.boolean() }).optional(),
   fillAfter: z.int().positive().optional(),
@@ -72,6 +73,7 @@ export const builderValueSchema = z.object({
   completed: z.array(ids),
   selected: ids,
   painted: ids,
+  hintsShown: z.int().nonnegative().optional(),
   typedCount: z.string().optional(),
 });
 
