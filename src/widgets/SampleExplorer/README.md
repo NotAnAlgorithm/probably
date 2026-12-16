@@ -12,4 +12,6 @@ An optional `workedExample` compares the effect of changing one outcome in each 
 
 The plots label the model average and cutoff separately, and an expandable table gives counts for exact daily outcomes. The slider comparisons also count days within five percentage points of the model average. Live text reports the count and observed range for each group. The graphics update without motion.
 
+An optional list of slider `sizes` offers widely spaced comparisons first. Include the initial size and a larger size within the slider range. Choosing the larger size unlocks fine adjustments.
+
 ![The sample explorer showing two simulated years](gallery.png)

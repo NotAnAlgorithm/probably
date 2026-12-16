@@ -9,4 +9,6 @@ Capture a numeric prediction and confidence before showing a result.
 
 The native range input supports arrow keys. Hold Shift to move ten steps. The displayed value is also available to screen readers, and the learner selects confidence through a labeled radio group.
 
+The initial thumb position is uncommitted. Moving it or choosing the explicit minimum records a prediction. Confidence is verbal for estimates and excluded from scored calibration.
+
 ![A prediction slider with confidence options](gallery.png)
