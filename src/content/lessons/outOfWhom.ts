@@ -22,12 +22,12 @@ const prediction: Choice = {
   options: [
     {
       id: "fever-among-flu",
-      label: "The share of flu patients who had a fever was higher.",
+      label: "Start with flu patients. The share with fever was higher.",
       correct: true,
     },
     {
       id: "flu-among-fever",
-      label: "The share of fever patients who had flu was higher.",
+      label: "Start with patients with fever. The share with flu was higher.",
       correct: false,
       misconception: "inverse-conditional",
     },
@@ -86,6 +86,11 @@ export const outOfWhomLesson: Lesson = {
               group: "all",
               cell: [0, 0],
             },
+            {
+              prompt: "Of the patients without flu, what share had a fever?",
+              group: "row-1",
+              cell: [1, 0],
+            },
           ],
         },
       },
@@ -119,7 +124,7 @@ export const outOfWhomLesson: Lesson = {
               option: "same",
               misconception: "grand-total-denominator",
               message:
-                "Using all 1,000 patients for both would give the same share of the whole group. Here the two starting groups are the 200 flu patients and the 280 patients with fever.",
+                "The same 160 people belong to both groups. Their shares would match if the groups were equally large, but here the totals are 200 and 280.",
             },
           ],
         },

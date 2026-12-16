@@ -234,11 +234,20 @@ export function TwoWayTable({
                     : "Try again"
                 }
               >
-                <p>
-                  {feedback.part === "group"
-                    ? `Use the total for “${groups[question.group]}” as your starting point.`
-                    : "Keep your group and look for the cell that answers the question."}
-                </p>
+                <div>
+                  {feedback.part === "group" ? (
+                    <>
+                      Who belongs in the group named at the start of the
+                      question?
+                      <details>
+                        <summary>Show the starting group</summary>Use the total
+                        for “{groups[question.group]}” as your starting point.
+                      </details>
+                    </>
+                  ) : (
+                    "Keep your group and look for the cell that answers the question."
+                  )}
+                </div>
               </FeedbackCallout>
             )}
           </div>
