@@ -37,6 +37,7 @@ export function ChoiceQuestion({
       confidence >= 0.9;
     return (
       <div className={styles.stack}>
+        <p>{config.label}</p>
         <p>Your answer: {selected?.label ?? "Unavailable"}</p>
         {confidence !== undefined && !confidentMiss && (
           <p>Confidence: {Math.round(confidence * 100)}%</p>

@@ -20,6 +20,8 @@ export function PredictSlider({
   if (locked || result?.complete) {
     return (
       <div className={styles.stack}>
+        {config.description && <p>{config.description}</p>}
+        <p>{config.label}</p>
         <p>
           Your guess:{" "}
           {typeof result?.value === "number" && (
