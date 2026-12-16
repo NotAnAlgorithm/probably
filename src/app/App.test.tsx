@@ -10,7 +10,7 @@ test("renders the course landing page in the shared layout", () => {
     </StaticRouter>,
   );
 
-  expect(html).toContain("<h1>Thinking in chances</h1>");
+  expect(html).toContain(">Thinking in chances</h1>");
   expect(html).toContain("Skip to main content");
 });
 

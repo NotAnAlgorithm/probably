@@ -1,9 +1,16 @@
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router";
+import { readProgress, stepProgress } from "../engine/storage";
 import { courseOutline } from "../content/courseOutline";
 import { PositiveTestPreview } from "./PositiveTestPreview";
 import styles from "./Home.module.css";
 
+function lessonStatus(slug: string, last: string) {
+  const progress = readProgress(slug);
+  const final = stepProgress(progress, last);
+  if (final?.result?.complete && !final.awaitingNext) return "Completed";
+  return Object.keys(progress).length ? "Continue" : "";
+}
 export function Home() {
   const heading = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => {
@@ -26,11 +33,12 @@ export function Home() {
           Take the quick check
         </Link>
         <ol>
-          {courseOutline.map(({ slug, title }) => (
+          {courseOutline.map(({ slug, title, minutes, last }) => (
             <li key={slug}>
               <Link className={styles.lessonLink} to={`/learn/${slug}`}>
-                {title}
-              </Link>
+                {title} {lessonStatus(slug, last)}
+              </Link>{" "}
+              <span>{minutes} min</span>
             </li>
           ))}
         </ol>
