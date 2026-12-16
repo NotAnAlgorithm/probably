@@ -1,3 +1,4 @@
+import { estimateConfidence } from "../../ui/estimateConfidence";
 import { ReasoningQuestion } from "../../ui/ReasoningQuestion";
 import { useState, useLayoutEffect, useRef } from "react";
 import type { WidgetProps } from "../../engine/types";
@@ -149,8 +150,8 @@ export function TestCrowdReveal({
           <FeedbackCallout title={misconception?.name}>
             {estimateStep?.confidence !== undefined && (
               <p>
-                You were {percent.format(estimateStep.confidence)} sure of your
-                estimate.
+                Confidence in your estimate:{" "}
+                {estimateConfidence(estimateStep.confidence)}
               </p>
             )}
             {feedback ? (

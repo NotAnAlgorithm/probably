@@ -1,3 +1,4 @@
+import { estimateConfidence } from "../../ui/estimateConfidence";
 import type { WidgetProps } from "../../engine/types";
 import { Button } from "../../ui/Button";
 import { ConfidencePicker } from "../../ui/ConfidencePicker";
@@ -32,7 +33,7 @@ export function PredictSlider({
           )}
         </p>
         {result?.confidence !== undefined && (
-          <p>Confidence: {Math.round(result.confidence * 100)}%</p>
+          <p>Confidence: {estimateConfidence(result.confidence)}</p>
         )}
       </div>
     );
@@ -55,6 +56,7 @@ export function PredictSlider({
         </Button>
       )}
       <ConfidencePicker
+        estimate
         hint={config.confidenceHint}
         value={draft.confidence}
         onChange={(confidence) => onChange({ ...draft, confidence })}

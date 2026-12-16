@@ -30,7 +30,7 @@ test("keeps the learner's sequence and confidence through the simulation and com
   }
   fireEvent.click(screen.getByRole("button", { name: "Lock in my sequence" }));
   fireEvent.change(screen.getByRole("slider"), { target: { value: "25" } });
-  fireEvent.click(screen.getByRole("radio", { name: "Fairly sure (90%)" }));
+  fireEvent.click(screen.getByRole("radio", { name: "Fairly sure" }));
   fireEvent.click(screen.getByRole("button", { name: "Lock in my guess" }));
 
   const simulation = screen.getByRole("region", {
@@ -59,7 +59,7 @@ test("keeps the learner's sequence and confidence through the simulation and com
   });
   expect(within(reveal).getAllByText("25%")).toBeDefined();
   expect(
-    within(reveal).getByText("You were 90% sure of your estimate."),
+    within(reveal).getByText("Confidence in your estimate: Fairly sure"),
   ).toBeDefined();
   expect(
     within(reveal).getByText(/about 63% of 30-flip sequences/),

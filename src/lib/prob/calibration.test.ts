@@ -12,6 +12,7 @@ test("counts scored answers and reports accuracy at each confidence level", () =
   ]);
 
   expect(buckets).toEqual([
+    { confidence: 0.33, total: 0, correct: 0, accuracy: null },
     { confidence: 0.5, total: 1, correct: 0, accuracy: 0 },
     { confidence: 0.7, total: 3, correct: 2, accuracy: 2 / 3 },
     { confidence: 0.9, total: 1, correct: 0, accuracy: 0 },
@@ -21,6 +22,7 @@ test("counts scored answers and reports accuracy at each confidence level", () =
 
 test("keeps empty levels and skips results missing confidence or correctness", () => {
   const emptyBuckets = [
+    { confidence: 0.33, total: 0, correct: 0, accuracy: null },
     { confidence: 0.5, total: 0, correct: 0, accuracy: null },
     { confidence: 0.7, total: 0, correct: 0, accuracy: null },
     { confidence: 0.9, total: 0, correct: 0, accuracy: null },

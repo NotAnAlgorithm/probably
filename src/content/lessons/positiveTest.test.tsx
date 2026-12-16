@@ -23,7 +23,7 @@ afterEach(() => {
 test("reuses the learner’s exact crowd before regrouping and reveals the count only after grouping", () => {
   render(<LessonPlayer lesson={positiveTestLesson} />);
   fireEvent.change(screen.getByRole("slider"), { target: { value: "90" } });
-  fireEvent.click(screen.getByRole("radio", { name: "Fairly sure (90%)" }));
+  fireEvent.click(screen.getByRole("radio", { name: "Fairly sure" }));
   fireEvent.click(screen.getByRole("button", { name: "Lock in my guess" }));
   const build = screen.getByRole("region", {
     name: "Try it with 1,000 people",

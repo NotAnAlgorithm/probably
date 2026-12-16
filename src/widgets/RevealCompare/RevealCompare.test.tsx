@@ -32,7 +32,9 @@ test("renders the demo as text and respects reduced motion", () => {
   expect(markers).toHaveLength(2);
   expect(markers[0].parentElement).toBe(markers[1].parentElement);
   expect(screen.getByText("Your estimate was low")).toBeDefined();
-  expect(screen.getByText("You were 70% sure of your estimate.")).toBeDefined();
+  expect(
+    screen.getByText("Confidence in your estimate: Leaning"),
+  ).toBeDefined();
   expect(container.querySelector("[data-animate]")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Continue" }));
   expect(onComplete).toHaveBeenCalledWith(

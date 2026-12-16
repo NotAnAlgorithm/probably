@@ -1,4 +1,4 @@
-export const confidenceLevels = [0.5, 0.7, 0.9, 0.99] as const;
+export const confidenceLevels = [0.33, 0.5, 0.7, 0.9, 0.99] as const;
 
 export type Confidence = (typeof confidenceLevels)[number];
 

@@ -32,7 +32,7 @@ test("confidence is selected through labeled radio inputs", () => {
   const onChange = vi.fn();
   render(<ConfidencePicker value={0.5} onChange={onChange} />);
   expect(
-    screen.getByRole<HTMLInputElement>("radio", { name: "Guessing (50%)" })
+    screen.getByRole<HTMLInputElement>("radio", { name: "Even chance (50%)" })
       .checked,
   ).toBe(true);
   fireEvent.click(screen.getByRole("radio", { name: "Fairly sure (90%)" }));

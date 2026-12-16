@@ -1,3 +1,4 @@
+import { estimateConfidence } from "../../ui/estimateConfidence";
 import { useEffect, useState } from "react";
 import type { WidgetProps } from "../../engine/types";
 import { Button } from "../../ui/Button";
@@ -86,8 +87,9 @@ function PredictionReveal({
       >
         {previousConfidence !== undefined && (
           <p>
-            You were {Math.round(previousConfidence * 100)}% sure of your{" "}
-            {comparison.mode === "numeric" ? "estimate" : "answer"}.
+            {comparison.mode === "numeric"
+              ? `Confidence in your estimate: ${estimateConfidence(previousConfidence)}`
+              : `You were ${Math.round(previousConfidence * 100)}% sure of your answer.`}
           </p>
         )}
         {feedback && (
