@@ -38,7 +38,7 @@ export const smallSamplesLesson: Lesson = {
   title: "A year at two hospitals",
   hook: "Two hospitals keep a daily tally of how many babies are boys.",
   intro:
-    "One hospital has 10 births a day and the other has 100. In our model, each birth has an independent 50% chance of being a boy. Let’s see what changing the daily total does to the results.",
+    "One hospital has 10 births a day and the other has 100. In our model, each birth has an independent 50% chance of being a boy. More flips gave a streak more places to start. What do more births do to a daily percentage?",
   minutes: 10,
   seed: 4812,
   misconceptions: ["sample-size-ignored"],
@@ -47,7 +47,7 @@ export const smallSamplesLesson: Lesson = {
       kind: "widget",
       id: "estimate",
       phase: "commit",
-      prompt: "Make your guess",
+      prompt: "A day above 60%",
       stage: false,
       widget: {
         type: "choice",
@@ -78,7 +78,7 @@ export const smallSamplesLesson: Lesson = {
               [50, 51],
             ],
             explanation:
-              "One birth moves the smaller group by ten times as much. Six out of ten is exactly 60%, so the first day above the cutoff needs 7 boys here or 61 at the larger hospital.",
+              "One birth moves the smaller group by ten times as much. Six out of ten is exactly 60%, so a day above the cutoff needs at least 7 boys here or 61 at the larger hospital.",
           },
         },
       },

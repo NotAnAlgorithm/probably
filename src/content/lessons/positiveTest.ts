@@ -82,9 +82,21 @@ const workplaceQuestion: Choice = {
 
 const spamQuestion: Choice = {
   counts: [
-    { label: "Flagged spam", expected: spam.truePositives },
-    { label: "Flagged ordinary emails", expected: spam.falsePositives },
-    { label: "All flagged emails", expected: spam.positiveTotal },
+    {
+      label: "Flagged spam",
+      expected: spam.truePositives,
+      hint: "Apply the 90% rate to the 100 spam messages.",
+    },
+    {
+      label: "Flagged ordinary emails",
+      expected: spam.falsePositives,
+      hint: "Apply the false alarm rate to the 900 ordinary messages.",
+    },
+    {
+      label: "All flagged emails",
+      expected: spam.positiveTotal,
+      hint: "Include both kinds of flagged email.",
+    },
   ],
   label:
     "An inbox has 1,000 emails, and 100 are spam. A filter flags 90% of the spam and 5% of the other emails. About what percentage of the flagged emails are spam?",
@@ -192,7 +204,7 @@ export const positiveTestLesson: Lesson = {
       id: "estimate",
       phase: "commit",
       kind: "widget",
-      prompt: "Make your guess",
+      prompt: "A positive result",
       stage: false,
       widget: {
         type: "predict-slider",

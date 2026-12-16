@@ -290,7 +290,7 @@ export const checkpointLesson: Lesson = {
     },
   ],
   recap: [
-    "Start by asking what the chance is out of.",
+    "Name the group first. Then count the outcomes you care about within it.",
     "When a result looks extreme, ask how many observations it came from.",
     "Compare how sure you felt with what the answer turned out to be.",
   ],

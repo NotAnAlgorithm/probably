@@ -103,6 +103,7 @@ export function ChoiceQuestion({
       {config.counts && (
         <>
           <p>{config.label}</p>
+          <p>Enter whole numbers for each count.</p>
           {config.counts.map((field, index) => (
             <label key={field.label} className={choiceStyles.count}>
               {field.label}
@@ -113,7 +114,11 @@ export function ChoiceQuestion({
                 onChange={(event) => {
                   const entries = [...counts.entries];
                   entries[index] = event.currentTarget.value;
-                  onChange({ entries, checked: false });
+                  onChange({
+                    entries,
+                    checked: false,
+                    reasoning: value?.reasoning,
+                  });
                 }}
               />
             </label>

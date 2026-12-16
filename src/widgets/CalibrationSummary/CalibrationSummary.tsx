@@ -90,8 +90,9 @@ export function CalibrationSummary({
             </tbody>
           </table>
           <p>
-            A dot on the diagonal means your accuracy matched how sure you felt.
-            With only a few answers, one question can move a dot a lot.
+            Each dot groups answers with the same confidence. A dot on the
+            diagonal means your accuracy matched how sure you felt. With only a
+            few answers, one question can move a dot a lot.
           </p>
         </>
       ) : (

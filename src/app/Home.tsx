@@ -26,8 +26,8 @@ export function Home() {
       <section className={styles.course} aria-labelledby="course-title">
         <h2 id="course-title">The course</h2>
         <p>
-          Take a short quick check before the lessons if you’d like to compare
-          your answers at the end.
+          For a before-and-after comparison, try five questions before starting
+          the lessons.
         </p>
         <Link className={styles.lessonLink} to="/check">
           Take the quick check
@@ -36,7 +36,10 @@ export function Home() {
           {courseOutline.map(({ slug, title, minutes, last }) => (
             <li key={slug}>
               <Link className={styles.lessonLink} to={`/learn/${slug}`}>
-                {title} {lessonStatus(slug, last)}
+                {title}{" "}
+                <span className={styles.status}>
+                  {lessonStatus(slug, last)}
+                </span>
               </Link>{" "}
               <span>{minutes} min</span>
             </li>

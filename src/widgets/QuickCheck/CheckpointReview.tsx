@@ -92,7 +92,12 @@ function AnswerFeedback({
         title={answer?.correct === true ? "Correct" : "Incorrect"}
         tone={answer?.correct === true ? "correct" : undefined}
       >
-        {answer?.correct !== true && <p>Correct answer: {correctAnswer}</p>}
+        {answer?.correct !== true &&
+          (selected === correctAnswer && answer?.counts ? (
+            <p>The percentage matches. Check the counts that led to it.</p>
+          ) : (
+            <p>Correct answer: {correctAnswer}</p>
+          ))}
         <p>{item.explanation}</p>
         {!answer?.correct && (answer?.confidence ?? 0) >= 0.9 && (
           <p>

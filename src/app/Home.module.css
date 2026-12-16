@@ -32,3 +32,9 @@
   align-items: center;
   min-block-size: 44px;
 }
+
+.status:not(:empty) {
+  margin-inline-start: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
