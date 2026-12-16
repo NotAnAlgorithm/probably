@@ -23,3 +23,15 @@ test("a quick check taken later cannot become the baseline of an attempt already
   writeProgress("checkpoint", {});
   expect(attemptBaseline()).toEqual({ "gamblers-fallacy": "half" });
 });
+
+test("a late quick check does not change the timing stored for a checkpoint", async () => {
+  const { startTiming, currentTiming, attemptTiming, saveAttemptTiming } =
+    await import("./checkpointBaseline");
+  startTiming();
+  expect(currentTiming()).toBe("early");
+  saveAttemptTiming(currentTiming());
+  writeProgress("checkpoint", { first: { value: "test" } });
+  startTiming();
+  expect(currentTiming()).toBe("late");
+  expect(attemptTiming()).toBe("early");
+});

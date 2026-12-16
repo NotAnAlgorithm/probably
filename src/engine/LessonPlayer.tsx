@@ -26,11 +26,13 @@ export function LessonPlayer({
   lesson,
   recapAction,
   baseline,
+  baselineTiming,
   revisitStep,
   onReset,
 }: {
   lesson: Lesson;
   recapAction?: ReactNode;
+  baselineTiming?: WidgetContext["baselineTiming"];
   baseline?: WidgetContext["baseline"];
   revisitStep?: string;
   onReset?: () => void;
@@ -158,6 +160,7 @@ export function LessonPlayer({
             onComplete={complete}
             context={{
               baseline,
+              baselineTiming,
               results,
               seed: deriveSeed(lesson.seed, step.id),
               reducedMotion,

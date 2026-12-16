@@ -1,3 +1,4 @@
+import { courseOutline } from "../content/courseOutline";
 import { readProgress, stepProgress } from "../engine/storage";
 import {
   checkAnswersSchema,
@@ -31,4 +32,42 @@ export function saveAttemptBaseline(baseline: CheckAnswers | null) {
   } catch {
     // The assessment remains usable when storage is blocked.
   }
+}
+
+export type Timing = "early" | "late" | "unknown";
+const timingKey = "pl:v1:quick-check-timing";
+const snapshotKey = key + "-timing";
+function timingAt(key: string): Timing {
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved === "late" || saved === "early") return saved;
+  } catch {
+    return "unknown";
+  }
+  return "unknown";
+}
+function storeTiming(key: string, value: Timing) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* An unverified baseline stays unknown. */
+  }
+}
+export function startTiming() {
+  if (Object.keys(readProgress("quick-check")).length) return;
+  const late = courseOutline.some(
+    ({ slug }) => Object.keys(readProgress(slug)).length,
+  );
+  storeTiming(timingKey, late ? "late" : "early");
+}
+export function currentTiming() {
+  return timingAt(timingKey);
+}
+export function attemptTiming() {
+  return Object.keys(readProgress("checkpoint")).length
+    ? timingAt(snapshotKey)
+    : currentTiming();
+}
+export function saveAttemptTiming(value: Timing) {
+  storeTiming(snapshotKey, value);
 }

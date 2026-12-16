@@ -44,6 +44,7 @@ export type FeedbackRule = z.infer<
 >;
 
 export interface WidgetContext {
+  baselineTiming?: "early" | "late" | "unknown";
   baseline?: Readonly<Partial<Record<MisconceptionId, string>>>;
   results: Readonly<Partial<Record<string, Readonly<WidgetResult>>>>;
   seed: number;

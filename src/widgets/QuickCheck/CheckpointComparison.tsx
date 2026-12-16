@@ -33,11 +33,24 @@ export function CheckpointComparison({
     <div className={widgetStyles.stack}>
       {matched.length === pairs.length ? (
         <>
+          {context.baselineTiming !== "early" && (
+            <p>
+              {context.baselineTiming === "late"
+                ? "You started the quick check after beginning the course."
+                : "We couldn’t verify when you started the quick check."}{" "}
+              These scores compare two attempts and may include earlier
+              practice.
+            </p>
+          )}
           <p>
             You got {matched.filter(({ before }) => before).length} out of{" "}
-            {matched.length} right before the lessons, and{" "}
+            {matched.length} right on the quick check, and{" "}
             {matched.filter(({ after }) => after).length} right on the matching
             checkpoint questions.
+          </p>
+          <p>
+            Each row covers one question per attempt. Use it to choose what to
+            revisit.
           </p>
           <table className={styles.table}>
             <caption>Matching questions</caption>

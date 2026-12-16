@@ -8,6 +8,9 @@ import type { Lesson } from "../engine/types";
 import { NotFound } from "./NotFound";
 import {
   attemptBaseline,
+  attemptTiming,
+  currentTiming,
+  saveAttemptTiming,
   currentBaseline,
   saveAttemptBaseline,
 } from "./checkpointBaseline";
@@ -39,6 +42,8 @@ function CheckpointPlayer({
   revisitStep?: string;
 }) {
   const [baseline, setBaseline] = useState(attemptBaseline);
+  const [timing, setTiming] = useState(attemptTiming);
+  useEffect(() => saveAttemptTiming(timing), [timing]);
   useEffect(() => saveAttemptBaseline(baseline), [baseline]);
   return (
     <LessonPlayer
@@ -46,7 +51,11 @@ function CheckpointPlayer({
       lesson={lesson}
       revisitStep={revisitStep}
       baseline={baseline ?? undefined}
-      onReset={() => setBaseline(currentBaseline())}
+      baselineTiming={timing}
+      onReset={() => {
+        setBaseline(currentBaseline());
+        setTiming(currentTiming());
+      }}
     />
   );
 }

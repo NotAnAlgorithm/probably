@@ -72,7 +72,7 @@ export const quickCheckLesson: Lesson = {
       kind: "widget",
       phase: "commit",
       stage: false,
-      prompt: "Before the lessons",
+      prompt: "Five starting questions",
       widget: {
         type: "quick-check",
         config: { mode: "pre", items: quickCheckItems },
