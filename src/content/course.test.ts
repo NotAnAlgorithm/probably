@@ -25,3 +25,16 @@ test("the public outline follows the lessons and tracks their final steps", () =
       })),
   ).toEqual(courseOutline);
 });
+
+test("transfer questions vary correct positions across longer practice sets", () => {
+  for (const lesson of lessons) {
+    const keys = lesson.steps.flatMap((step) =>
+      step.phase === "transfer" &&
+      step.kind === "widget" &&
+      step.widget.type === "choice"
+        ? [step.widget.config.options.findIndex((o) => o.correct)]
+        : [],
+    );
+    if (keys.length >= 3) expect(new Set(keys).size).toBeGreaterThan(1);
+  }
+});

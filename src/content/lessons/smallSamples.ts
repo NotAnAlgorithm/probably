@@ -153,20 +153,20 @@ export const smallSamplesLesson: Lesson = {
             "Two classes have 8 and 40 students. Half of each class raises a hand. One more student in each class raises a hand. How much does each percentage rise?",
           options: [
             {
-              id: "share",
-              label:
-                "12.5 points in the class of 8 and 2.5 points in the class of 40.",
-              correct: true,
-              feedback:
-                "One student is 1 out of 8 in the small class and 1 out of 40 in the large one. So the same change in count moves the smaller class’s percentage five times as far.",
-            },
-            {
               id: "chance",
               label:
                 "2.5 points in the class of 8 and 12.5 points in the class of 40.",
               correct: false,
               feedback:
                 "One student accounts for a bigger part of 8 than of 40. The class of 8 moves from 50% to 62.5%.",
+            },
+            {
+              id: "share",
+              label:
+                "12.5 points in the class of 8 and 2.5 points in the class of 40.",
+              correct: true,
+              feedback:
+                "One student is 1 out of 8 in the small class and 1 out of 40 in the large one. So the same change in count moves the smaller class’s percentage five times as far.",
             },
             {
               id: "days",
@@ -192,14 +192,6 @@ export const smallSamplesLesson: Lesson = {
             "A report lists the counties with the highest and lowest cancer rates this year. Many counties at both ends have small populations. How could that happen even if the counties had similar underlying risks?",
           options: [
             {
-              id: "swing",
-              label:
-                "A few cases can swing the rate much more in a small county.",
-              correct: true,
-              feedback:
-                "Small populations can end up unusually high or unusually low in any given year.",
-            },
-            {
               id: "only-high",
               label: "Small populations tend to push rates up.",
               correct: false,
@@ -214,6 +206,14 @@ export const smallSamplesLesson: Lesson = {
               misconception: "sample-size-ignored",
               feedback:
                 "One extra case changes the rate by a smaller amount in a large population.",
+            },
+            {
+              id: "swing",
+              label:
+                "A few cases can swing the rate much more in a small county.",
+              correct: true,
+              feedback:
+                "Small populations can end up unusually high or unusually low in any given year.",
             },
           ],
         },
@@ -271,6 +271,15 @@ export const smallSamplesLesson: Lesson = {
             "Several schools at the top of this year’s rankings had only a handful of pupils take the test. What’s worth checking before drawing conclusions about those schools?",
           options: [
             {
+              id: "one-year",
+              label:
+                "Whether this year’s highest score was far ahead of second place.",
+              correct: false,
+              misconception: "sample-size-ignored",
+              feedback:
+                "An extreme score in a small group is a good reason to check how it compares with other years.",
+            },
+            {
               id: "other-years",
               label: "Whether their results also hold up across other years.",
               correct: true,
@@ -278,17 +287,8 @@ export const smallSamplesLesson: Lesson = {
                 "With few pupils, an unusually strong or weak year can move the average a lot. More years give you more evidence.",
             },
             {
-              id: "one-year",
-              label: "Nothing else. This year’s results settle it.",
-              correct: false,
-              misconception: "sample-size-ignored",
-              feedback:
-                "An extreme score in a small group is a good reason to check how it compares with other years.",
-            },
-            {
               id: "teaching",
-              label:
-                "Whether they are all small, since small schools must teach better.",
+              label: "Whether small classes alone explain their lead.",
               correct: false,
               feedback:
                 "A small school can land near the top by chance even when teaching quality is similar. The rankings alone cannot settle that.",

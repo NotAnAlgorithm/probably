@@ -49,18 +49,18 @@ const workplaceQuestion: Choice = {
     "A workplace tests 1,000 workers, and 20 of them use a certain drug. The test is positive for 95% of workers who use it and 5% of workers who don’t. That gives 19 positives among users. Of the workers who test positive, about what percentage use the drug?",
   options: [
     {
-      id: "two",
-      label: "2%",
-      correct: false,
-      feedback:
-        "That’s the share of all workers who use the drug. Start with the workers who tested positive.",
-    },
-    {
       id: "twenty-eight",
       label: "28%",
       correct: true,
       feedback:
         "The positive results include 19 workers who use the drug and 49 who don’t.",
+    },
+    {
+      id: "two",
+      label: "2%",
+      correct: false,
+      feedback:
+        "That’s the share of all workers who use the drug. Start with the workers who tested positive.",
     },
     {
       id: "ninety-five",
@@ -90,6 +90,14 @@ const spamQuestion: Choice = {
     "An inbox has 1,000 emails, and 100 are spam. A filter flags 90% of the spam and 5% of the other emails. About what percentage of the flagged emails are spam?",
   options: [
     {
+      id: "ninety",
+      label: "90%",
+      correct: false,
+      misconception: "inverse-conditional",
+      feedback:
+        "The filter catches 90% of spam, and it also flags some ordinary emails. Both belong in the flagged group.",
+    },
+    {
       id: "ten",
       label: "10%",
       correct: false,
@@ -101,14 +109,6 @@ const spamQuestion: Choice = {
       label: "67%",
       correct: true,
       feedback: "The filter flags 90 spam emails and 45 other emails.",
-    },
-    {
-      id: "ninety",
-      label: "90%",
-      correct: false,
-      misconception: "inverse-conditional",
-      feedback:
-        "The filter catches 90% of spam, and it also flags some ordinary emails. Both belong in the flagged group.",
     },
   ],
   answerCrowd: {

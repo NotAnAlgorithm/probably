@@ -275,14 +275,15 @@ export const streaksLesson: Lesson = {
           options: [
             {
               id: "rise",
-              label: "Sales are bound to rise again.",
+              label:
+                "The five increases make another rise more likely even without knowing what drove them.",
               correct: false,
               feedback:
                 "A promotion, a weekend or plain chance could produce a run. To make a forecast, look for what drove the sales.",
             },
             {
               id: "fall",
-              label: "Sales are due for a drop.",
+              label: "A drop becomes more likely as the run grows longer.",
               correct: false,
               misconception: "gamblers-fallacy",
               feedback:

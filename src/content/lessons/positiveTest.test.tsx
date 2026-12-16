@@ -73,7 +73,9 @@ test("reuses the learner’s exact crowd before regrouping and reveals the count
   );
   expect(reveal.querySelector(digit)).toBe(revealDot);
   expect(within(reveal).getByText("9 out of 98")).toBeDefined();
-  expect(within(reveal).getByText("Ignoring the base rate")).toBeDefined();
+  expect(
+    within(reveal).getByText("How common is the condition?"),
+  ).toBeDefined();
   expect(within(reveal).getByText("9.2%")).toBeDefined();
   expect(document.activeElement).toBe(within(reveal).getByRole("status"));
 });
