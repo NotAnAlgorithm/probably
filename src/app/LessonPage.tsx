@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { useParams, useSearchParams } from "react-router";
+import { courseOutline } from "../content/courseOutline";
+import styles from "./Home.module.css";
+import { Link, useParams, useSearchParams } from "react-router";
 import { lessons } from "../content/course";
 import { LessonPlayer } from "../engine/LessonPlayer";
 import type { Lesson } from "../engine/types";
@@ -10,6 +12,25 @@ import {
   saveAttemptBaseline,
 } from "./checkpointBaseline";
 
+function RecapLinks({ slug }: { slug: string }) {
+  const index = courseOutline.findIndex((entry) => entry.slug === slug);
+  const next = index < 0 ? undefined : courseOutline[index + 1];
+  return (
+    <>
+      {next && (
+        <>
+          <Link className={styles.lessonLink} to={"/learn/" + next.slug}>
+            Continue to {next.title}
+          </Link>
+          <br />
+        </>
+      )}
+      <Link className={styles.lessonLink} to="/">
+        Back to the course
+      </Link>
+    </>
+  );
+}
 function CheckpointPlayer({
   lesson,
   revisitStep,
@@ -21,6 +42,7 @@ function CheckpointPlayer({
   useEffect(() => saveAttemptBaseline(baseline), [baseline]);
   return (
     <LessonPlayer
+      recapAction={<RecapLinks slug={lesson.slug} />}
       lesson={lesson}
       revisitStep={revisitStep}
       baseline={baseline ?? undefined}
@@ -39,6 +61,11 @@ export default function LessonPage() {
   return lesson.slug === "checkpoint" ? (
     <CheckpointPlayer key={key} lesson={lesson} revisitStep={revisitStep} />
   ) : (
-    <LessonPlayer key={key} lesson={lesson} revisitStep={revisitStep} />
+    <LessonPlayer
+      recapAction={<RecapLinks slug={lesson.slug} />}
+      key={key}
+      lesson={lesson}
+      revisitStep={revisitStep}
+    />
   );
 }
