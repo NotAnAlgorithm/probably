@@ -96,7 +96,10 @@ function PredictionReveal({
           <p>
             {misconception && (
               <>
-                <strong>{misconception.name}.</strong>{" "}
+                <strong>
+                  {misconception.name}
+                  {misconception.name.endsWith("?") ? "" : "."}
+                </strong>{" "}
               </>
             )}
             {feedback.message}

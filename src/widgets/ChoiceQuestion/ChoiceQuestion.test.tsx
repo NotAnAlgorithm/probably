@@ -44,6 +44,26 @@ test("renders the demo and withholds marked feedback on a deferred answer", () =
     <ChoiceQuestion
       {...props}
       config={choiceDemo}
+      result={result}
+      locked
+      context={{
+        ...props.context,
+        misconceptions: {
+          ...misconceptions,
+          "gamblers-fallacy": {
+            name: "What changed?",
+            correction: "The chance is unchanged.",
+          },
+        },
+      }}
+    />,
+  );
+  expect(screen.getByText("What changed?")).toBeDefined();
+
+  rerender(
+    <ChoiceQuestion
+      {...props}
+      config={choiceDemo}
       result={completeChoice(choiceDemo, { option: "half", confidence: 0.9 })}
       locked
     />,

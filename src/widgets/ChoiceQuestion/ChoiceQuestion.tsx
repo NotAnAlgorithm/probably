@@ -64,7 +64,10 @@ export function ChoiceQuestion({
               <p>
                 {!selected.correct && misconception && (
                   <>
-                    <strong>{misconception.name}.</strong>{" "}
+                    <strong>
+                      {misconception.name}
+                      {misconception.name.endsWith("?") ? "" : "."}
+                    </strong>{" "}
                   </>
                 )}
                 {selected.feedback ?? misconception?.correction}
