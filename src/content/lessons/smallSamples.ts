@@ -36,9 +36,9 @@ const longRun =
 export const smallSamplesLesson: Lesson = {
   slug: "small-samples",
   title: "A year at two hospitals",
-  hook: "Two hospitals keep a daily tally of how many babies are boys.",
+  hook: "Each day, two hospitals record what percentage of babies born there are boys.",
   intro:
-    "One hospital has 10 births a day and the other has 100. In our model, each birth has an independent 50% chance of being a boy. More flips gave a streak more places to start. What do more births do to a daily percentage?",
+    "One hospital has 10 births a day and the other has 100. In this model, each baby has a 50% chance of being a boy, independent of the other births.",
   minutes: 10,
   seed: 4812,
   misconceptions: ["sample-size-ignored"],
@@ -47,13 +47,13 @@ export const smallSamplesLesson: Lesson = {
       kind: "widget",
       id: "estimate",
       phase: "commit",
-      prompt: "A day above 60%",
+      prompt: "A year of daily counts",
       stage: false,
       widget: {
         type: "choice",
         config: {
           label:
-            "Over a year, which hospital would usually have more days when more than 60% of babies born are boys?",
+            "Mark each day when boys make up more than 60% of births. Which hospital would you expect to have more marked days by the end of the year?",
           options: hospitalChoices,
           requireConfidence: true,
         },
@@ -71,14 +71,14 @@ export const smallSamplesLesson: Lesson = {
           buildYear: true,
           workedExample: {
             prompt:
-              "Start with a day when exactly half the babies are boys at each hospital. If you change one birth from girl to boy at each, which percentage will move more?",
+              "Suppose half the babies born today at each hospital are boys. If one birth at each hospital changes from a girl to a boy, which percentage moves more?",
             action: "Change one birth at each hospital",
             counts: [
               [5, 6],
               [50, 51],
             ],
             explanation:
-              "One birth moves the smaller group by ten times as much. Six out of ten is exactly 60%, so a day above the cutoff needs at least 7 boys here or 61 at the larger hospital.",
+              "Six boys out of 10 is exactly 60%, so that day doesn’t count. To get above 60%, the smaller hospital needs at least 7 boys and the larger one needs at least 61.",
           },
         },
       },
@@ -99,7 +99,7 @@ export const smallSamplesLesson: Lesson = {
           feedback: [
             {
               option: "smaller",
-              message: `Seven boys out of ten births already clears 60%. ${longRun}`,
+              message: `One birth changes the daily share by 10 percentage points at the smaller hospital and just 1 point at the larger one. ${longRun}`,
             },
             {
               option: "larger",
@@ -109,7 +109,7 @@ export const smallSamplesLesson: Lesson = {
             {
               option: "same",
               misconception: "sample-size-ignored",
-              message: `Both hospitals tend to hover around 50%, and the smaller one strays further from it. ${longRun}`,
+              message: `Both hospitals average about 50% boys, but the smaller hospital’s daily percentages vary more. ${longRun}`,
             },
           ],
         },
@@ -135,7 +135,7 @@ export const smallSamplesLesson: Lesson = {
             prompt:
               "As the number of births rises, what happens to the spread of the daily percentages?",
             explanation:
-              "Daily shares cluster closer to half in much larger groups. Nearby sizes can jump around because the number of boys must be whole and each simulated year varies.",
+              "Compare 10 births a day with 100. Small changes in group size can give uneven results because only certain percentages are possible with whole numbers of births.",
           },
         },
       },
@@ -150,7 +150,7 @@ export const smallSamplesLesson: Lesson = {
         type: "choice",
         config: {
           label:
-            "Two classes have 8 and 40 students. Half of each class raises a hand. One more student in each class raises a hand. How much does each percentage rise?",
+            "In a class of 8 and a class of 40, half the students have their hands up. One more student in each class raises a hand. How many percentage points does each share rise?",
           options: [
             {
               id: "chance",
@@ -158,7 +158,7 @@ export const smallSamplesLesson: Lesson = {
                 "2.5 points in the class of 8 and 12.5 points in the class of 40.",
               correct: false,
               feedback:
-                "One student accounts for a bigger part of 8 than of 40. The class of 8 moves from 50% to 62.5%.",
+                "In the smaller class, the count rises from 4 to 5 out of 8. That takes the share from 50% to 62.5%.",
             },
             {
               id: "share",
@@ -229,14 +229,14 @@ export const smallSamplesLesson: Lesson = {
         type: "choice",
         config: {
           label:
-            "One restaurant averages 5.0 stars from 3 reviews. Another averages 4.7 from 400. Which average could change more with a few new reviews?",
+            "One restaurant averages 5.0 stars from 3 reviews. Another averages 4.7 from 400. If each restaurant gets one new 1-star review, which average drops more?",
           options: [
             {
               id: "three",
               label: "The average from 3 reviews.",
               correct: true,
               feedback:
-                "A few new reviews make up a much bigger share of the smaller set.",
+                "The new review makes up a quarter of the first restaurant’s ratings and just 1 out of 401 at the second.",
             },
             {
               id: "four-hundred",
@@ -244,11 +244,11 @@ export const smallSamplesLesson: Lesson = {
               correct: false,
               misconception: "sample-size-ignored",
               feedback:
-                "A few new reviews only make up a small fraction of 400.",
+                "The new rating is just 1 of 401 reviews. It has much less influence than 1 out of 4.",
             },
             {
               id: "same",
-              label: "Both averages could change by about the same amount.",
+              label: "Both averages drop by about the same amount.",
               correct: false,
               misconception: "sample-size-ignored",
               feedback:
@@ -268,27 +268,26 @@ export const smallSamplesLesson: Lesson = {
         type: "choice",
         config: {
           label:
-            "Several schools at the top of this year’s rankings had only a handful of pupils take the test. What’s worth checking before drawing conclusions about those schools?",
+            "At several top-ranked schools, only a few students took this year’s test. Which comparison best tells you whether these schools consistently score well?",
           options: [
             {
               id: "one-year",
-              label:
-                "Whether this year’s highest score was far ahead of second place.",
+              label: "Compare the two highest scores this year.",
               correct: false,
               misconception: "sample-size-ignored",
               feedback:
-                "An extreme score in a small group is a good reason to check how it compares with other years.",
+                "Even a wide gap between first and second place tells you about only one year.",
             },
             {
               id: "other-years",
-              label: "Whether their results also hold up across other years.",
+              label: "Compare each school’s results across several years.",
               correct: true,
               feedback:
                 "With few pupils, an unusually strong or weak year can move the average a lot. More years give you more evidence.",
             },
             {
               id: "teaching",
-              label: "Whether small classes alone explain their lead.",
+              label: "Compare the class sizes of this year’s top schools.",
               correct: false,
               feedback:
                 "A small school can land near the top by chance even when teaching quality is similar. The rankings alone cannot settle that.",
@@ -299,8 +298,8 @@ export const smallSamplesLesson: Lesson = {
     },
   ],
   recap: [
-    "One changed birth moves the daily percentage by 10 points in a group of 10 and 1 point in a group of 100.",
-    "Small groups can land at either end of a ranking.",
+    "Changing one outcome moves a percentage more in a small group.",
+    "That extra variation can put small groups at either end of a ranking.",
     "When a rate looks surprisingly high or low, ask how many observations went into it.",
   ],
 };
