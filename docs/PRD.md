@@ -511,6 +511,8 @@ Done when: someone new can land, take the quick check, complete all five lessons
 
 ### M8. Polish and pilot test
 
+For M8, [decision 0006](decisions/0006-pilot-learning.md) supersedes the original homepage reveal, lesson titles, prescribed counts and confidence requirements. Preserve the five lessons and their objectives. Verify continuity, independent transfer and baseline timing before interpreting results.
+
 - [ ] Accessibility pass: automated audit, full keyboard run, screen-reader spot check
 - [ ] Phone pass on a real device; performance check against section 7
 - [ ] Copy edit of all lessons against the content guide
