@@ -41,6 +41,11 @@ import {
   sampleExplorerValueSchema,
 } from "../widgets/SampleExplorer";
 import {
+  SequenceBuilder,
+  sequenceBuilderSchema,
+  sequenceBuilderValueSchema,
+} from "../widgets/SequenceBuilder";
+import {
   StatementSet,
   statementSetSchema,
   statementValueSchema,
@@ -82,6 +87,11 @@ export function defineWidget<Config, Value extends JsonValue>(
 }
 
 export const widgetRegistry = {
+  "sequence-builder": defineWidget(
+    sequenceBuilderSchema,
+    sequenceBuilderValueSchema,
+    SequenceBuilder,
+  ),
   "sample-explorer": defineWidget(
     sampleExplorerSchema,
     sampleExplorerValueSchema,
