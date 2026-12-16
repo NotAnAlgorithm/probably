@@ -27,7 +27,7 @@ export const predictSliderSchema = z
   });
 
 export const predictValueSchema = z.object({
-  prediction: z.number(),
+  prediction: z.number().optional(),
   confidence: confidenceSchema.optional(),
 });
 export type PredictSliderConfig = z.infer<typeof predictSliderSchema>;

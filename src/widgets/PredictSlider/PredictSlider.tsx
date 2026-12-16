@@ -14,7 +14,7 @@ export function PredictSlider({
   result,
   locked,
 }: WidgetProps<PredictSliderConfig, PredictValue>) {
-  const draft = value ?? { prediction: config.min };
+  const draft = value ?? {};
   const submission = completePrediction(config, draft);
 
   if (locked || result?.complete) {
@@ -44,10 +44,16 @@ export function PredictSlider({
       <div className={styles.stretch}>
         <Slider
           {...config}
-          value={draft.prediction}
+          value={draft.prediction ?? config.min}
           onChange={(prediction) => onChange({ ...draft, prediction })}
         />
       </div>
+      {draft.prediction === undefined && (
+        <Button onClick={() => onChange({ ...draft, prediction: config.min })}>
+          Use {config.min}
+          {config.unit} as my estimate
+        </Button>
+      )}
       <ConfidencePicker
         hint={config.confidenceHint}
         value={draft.confidence}

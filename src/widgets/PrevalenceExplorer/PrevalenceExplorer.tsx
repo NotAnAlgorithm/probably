@@ -80,7 +80,13 @@ export function PrevalenceExplorer({
             onChange={(next) => onChange({ phase: "predict", estimate: next })}
           />
         </div>
+        {!state && (
+          <Button onClick={() => onChange({ phase: "predict", estimate: 0 })}>
+            Use 0% as my estimate
+          </Button>
+        )}
         <Button
+          disabled={!state}
           onClick={() => {
             focusSlider.current = true;
             onChange(startExploring(estimate, config.predictAt));

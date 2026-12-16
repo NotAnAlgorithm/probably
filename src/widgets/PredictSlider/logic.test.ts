@@ -16,3 +16,11 @@ test("only completes a valid prediction with a confidence rating", () => {
     completePrediction(predictSliderDemo, { prediction: 110, confidence: 0.7 }),
   ).toBeUndefined();
 });
+
+test("confidence alone cannot submit the initial zero", () => {
+  const config = { ...predictSliderDemo, min: 0 };
+  expect(completePrediction(config, { confidence: 0.7 })).toBeUndefined();
+  expect(
+    completePrediction(config, { prediction: 0, confidence: 0.7 })?.value,
+  ).toBe(0);
+});

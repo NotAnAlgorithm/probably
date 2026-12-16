@@ -6,6 +6,7 @@ export function completePrediction(
   value: PredictValue,
 ): WidgetResult | undefined {
   if (
+    value.prediction === undefined ||
     value.confidence === undefined ||
     value.prediction < config.min ||
     value.prediction > config.max
