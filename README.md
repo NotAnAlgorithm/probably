@@ -2,7 +2,7 @@
 
 **Thinking in chances** is a free pilot of five interactive lessons on chance, conditional probability, and base rates. Each lesson asks you to make a prediction, test it by building a representation or running a simulation, and apply what you learned in a new context.
 
-The [GitHub Pages site](https://notanalgorithm.github.io/probably/#/) currently shows the placeholder landing page. See the [PRD](docs/PRD.md) for the build plan and [research notes](docs/RESEARCH.md) for the learning design.
+The [GitHub Pages site](https://notanalgorithm.github.io/probably/#/) follows the deployed main branch. See the [PRD](docs/PRD.md) for the build plan and [research notes](docs/RESEARCH.md) for the learning design.
 
 ## Run locally
 
@@ -34,12 +34,18 @@ Vite writes the static site to `dist/`. Use the URL printed by `npm run preview`
 2. Push to `main`. The [deployment workflow](.github/workflows/deploy.yml) installs dependencies, runs lint, type-checking, tests and formatting checks, then builds and publishes `dist/`.
 3. Open the Pages URL from the successful deployment in the **Actions** tab.
 
+## Browser checks
+
+Install Chromium once with `npx playwright install chromium`, or set `CHROMIUM_PATH` to an installed executable. Run `npm run test:browser` to build and serve the production site locally. The suite uses Playwright and axe-core to exercise desktop and narrow layouts, reduced motion, keyboard navigation, saved progress, the opening prediction and a full course attempt.
+
+Follow the [pilot protocol](docs/pilot-protocol.md) for learner testing. Browser emulation cannot establish physical phone performance or screen-reader usability.
+
 ## Add a lesson
 
 Follow the PRD’s [content model](docs/PRD.md#3-lesson-engine-and-content-model) and [engineering conventions](docs/PRD.md#7-engineering-conventions).
 
 1. Define a typed lesson in `src/content/lessons/<slug>.ts` with a title, hook, estimated minutes, seed, misconception IDs, steps, and a three-line recap.
-2. Add the lesson to `src/content/course.ts` and use misconception IDs from `src/content/misconceptions.ts`. Cross-step references must point to earlier steps in the lesson.
+2. Add the lesson to `src/content/course.ts` and its public metadata to `src/content/courseOutline.ts` and use misconception IDs from `src/content/misconceptions.ts`. Cross-step references must point to earlier steps in the lesson.
 3. Run `npm test` to validate the lesson. Open `#/learn/<slug>` and review the flow with keyboard navigation and reduced motion enabled.
 
 ## Licenses

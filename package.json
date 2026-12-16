@@ -14,8 +14,9 @@
     "lint": "eslint . --max-warnings 0",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
-    "format": "prettier --write src index.html package.json tsconfig.json '*.config.*'",
-    "format:check": "prettier --check src index.html package.json tsconfig.json '*.config.*'"
+    "format": "prettier --write src browser index.html package.json tsconfig.json '*.config.*'",
+    "format:check": "prettier --check src browser index.html package.json tsconfig.json '*.config.*'",
+    "test:browser": "playwright test"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible-next": "^5.3.0",
@@ -26,11 +27,14 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.61.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.19.5",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
+    "axe-core": "^4.11.0",
     "eslint": "^10.5.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "jsdom": "^28.1.0",
