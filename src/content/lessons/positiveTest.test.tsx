@@ -46,7 +46,8 @@ test("reuses the learner’s exact crowd before regrouping and reveals the count
   expect(
     screen.getByRole("region", {
       name: "Start with the positive results",
-      description: "1 in 100 people have Luma (10 out of 1,000).",
+      description:
+        "1 in 100 have Luma. Positive results occur in 90% with Luma and 9% without.",
     }),
   ).toBe(reveal);
   const digit = '[data-person-id="0"]';

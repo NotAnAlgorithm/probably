@@ -7,7 +7,8 @@ import { positiveTestExample as example } from "../positiveTestExample";
 const { withCondition, withoutCondition, truePositives, falsePositives } =
   naturalFrequencies(example);
 const { conditionName } = example;
-const startingPrevalence = "1 in 100 people have Luma (10 out of 1,000).";
+const startingPrevalence =
+  "1 in 100 have Luma. Positive results occur in 90% with Luma and 9% without.";
 const labels = { has: "With Luma", positive: "Tested positive" };
 
 type Choice = Extract<WidgetConfig, { type: "choice" }>["config"];
@@ -143,7 +144,7 @@ export const positiveTestLesson: Lesson = {
   title: "The positive test",
   hook: "Your friend gets a positive result on a routine test for Luma, a made-up condition.",
   intro:
-    "To find out what that result means, you’ll look at how the test worked for a group of 1,000 people.",
+    "Your friend belongs to a screening group of 1,000 people. Just as a fever identified a group at the clinic, which group does a positive result identify here?",
   minutes: 12,
   seed: 487,
   misconceptions: ["base-rate-neglect", "inverse-conditional"],
