@@ -18,6 +18,7 @@ import {
   simulationHistogramDemo,
   simulationHistogramDemoResults,
 } from "../widgets/SimulationHistogram/demo";
+import { spotTheFakeDemo } from "../widgets/SpotTheFake/demo";
 import { statementDemo } from "../widgets/StatementSet/demo";
 import { twoWayTableDemo } from "../widgets/TwoWayTable/demo";
 
@@ -26,6 +27,7 @@ type Demo = WidgetConfig & {
   results?: Record<string, WidgetResult>;
 };
 const demos: readonly Demo[] = [
+  { type: "spot-the-fake", name: "Spot the fake", config: spotTheFakeDemo },
   {
     type: "simulation-histogram",
     name: "Simulation histogram",

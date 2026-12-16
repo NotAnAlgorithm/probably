@@ -51,6 +51,11 @@ import {
   simulationHistogramValueSchema,
 } from "../widgets/SimulationHistogram";
 import {
+  SpotTheFake,
+  spotTheFakeSchema,
+  spotTheFakeValueSchema,
+} from "../widgets/SpotTheFake";
+import {
   StatementSet,
   statementSetSchema,
   statementValueSchema,
@@ -92,6 +97,11 @@ export function defineWidget<Config, Value extends JsonValue>(
 }
 
 export const widgetRegistry = {
+  "spot-the-fake": defineWidget(
+    spotTheFakeSchema,
+    spotTheFakeValueSchema,
+    SpotTheFake,
+  ),
   "simulation-histogram": defineWidget(
     simulationHistogramSchema,
     simulationHistogramValueSchema,
