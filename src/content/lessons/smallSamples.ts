@@ -35,7 +35,7 @@ const longRun =
 
 export const smallSamplesLesson: Lesson = {
   slug: "small-samples",
-  title: "Small samples swing more",
+  title: "A year at two hospitals",
   hook: "Two hospitals keep a daily tally of how many babies are boys.",
   intro:
     "One hospital has 10 births a day and the other has 100. In our model, each birth has an independent 50% chance of being a boy. Let’s see what changing the daily total does to the results.",

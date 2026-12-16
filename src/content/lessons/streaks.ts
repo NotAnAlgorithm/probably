@@ -17,7 +17,7 @@ const predictionLabel = "Chance of a streak of at least four in 30 fair flips";
 
 export const streaksLesson: Lesson = {
   slug: "streaks",
-  title: "Streaks happen",
+  title: "Does this look random?",
   hook: "You flip a coin five times and get heads every time.",
   intro:
     "Could that happen with a fair coin? Write a sequence of flips, then compare it with simulated ones.",
@@ -103,7 +103,7 @@ export const streaksLesson: Lesson = {
       kind: "widget",
       id: "fake",
       phase: "explore",
-      prompt: "Spot the fake",
+      prompt: "Find the simulated sequence",
       widget: {
         type: "spot-the-fake",
         config: { rounds: authoredStreakRounds },

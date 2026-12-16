@@ -19,7 +19,11 @@ const items: ReviewItem[] = [
     answer: "half",
     explanation:
       "On each spin, red covers half the spinner. The earlier spins leave that chance unchanged.",
-    revisit: { slug: "streaks", step: "explain", label: "Streaks happen" },
+    revisit: {
+      slug: "streaks",
+      step: "explain",
+      label: "Does this look random?",
+    },
   },
   {
     id: "six-heads",
@@ -33,7 +37,11 @@ const items: ReviewItem[] = [
     answer: "false",
     explanation:
       "A real coin can produce several heads in a row. One long streak gives you very little evidence about how a sequence was made.",
-    revisit: { slug: "streaks", step: "reveal", label: "Streaks happen" },
+    revisit: {
+      slug: "streaks",
+      step: "reveal",
+      label: "Does this look random?",
+    },
   },
   {
     id: "survey-sizes",
@@ -52,7 +60,7 @@ const items: ReviewItem[] = [
     revisit: {
       slug: "small-samples",
       step: "compare",
-      label: "Small samples swing more",
+      label: "A year at two hospitals",
     },
   },
   {
@@ -81,7 +89,7 @@ const items: ReviewItem[] = [
     revisit: {
       slug: "small-samples",
       step: "explore",
-      label: "Small samples swing more",
+      label: "A year at two hospitals",
     },
   },
   {
