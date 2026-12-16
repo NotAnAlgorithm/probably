@@ -18,9 +18,9 @@ const predictionLabel = "Chance of a streak of at least four in 30 fair flips";
 export const streaksLesson: Lesson = {
   slug: "streaks",
   title: "Does this look random?",
-  hook: "You flip a coin five times and get heads every time.",
+  hook: "You flip a fair coin five times and get five heads.",
   intro:
-    "How surprising is that if you chose those five flips in advance? Now imagine looking for a run anywhere in 30 flips.",
+    "Would five heads in a row surprise you as much if you spotted them somewhere in 30 flips?",
   minutes: 10,
   seed: 308,
   misconceptions: ["streaks-are-rare", "gamblers-fallacy"],
@@ -29,7 +29,7 @@ export const streaksLesson: Lesson = {
       kind: "widget",
       id: "sequence",
       phase: "commit",
-      prompt: "Write 30 flips that look fair to you",
+      prompt: "Make up 30 flips that look random to you",
       widget: { type: "sequence-builder", config: { length: flipCount } },
     },
     {
@@ -43,9 +43,9 @@ export const streaksLesson: Lesson = {
         config: {
           label: predictionLabel,
           description:
-            "A run like H H H H or T T T T counts anywhere in the 30 flips. A longer run counts too.",
+            "Count a streak of heads or tails anywhere in the sequence, even if it lasts longer than four flips.",
           confidenceHint:
-            "You’ll see how sure you were beside the calculated odds.",
+            "You’ll compare your estimate with the result after the simulation.",
           min: 0,
           max: 100,
           step: 1,
@@ -89,11 +89,11 @@ export const streaksLesson: Lesson = {
             {
               range: [0, 74],
               misconception: "streaks-are-rare",
-              message: `But there are many places to start a run of four in 30 flips. ${longerStreak}`,
+              message: `It’s unusual for the first four flips to match, but in 30 flips a streak of four can start in many places. ${longerStreak}`,
             },
             {
               range: [75, 100],
-              message: `${longerStreak} The simulated count can vary from run to run.`,
+              message: `${longerStreak} The number you see in a simulation can vary each time you repeat it.`,
             },
           ],
         },
@@ -109,7 +109,7 @@ export const streaksLesson: Lesson = {
         type: "choice",
         config: {
           label:
-            "Your longest streak in 30 flips was six. Does this trial count in the bar labeled 4, in the total for four or more, or in both?",
+            "Suppose the longest streak in one trial was six. Does that trial count in the bar labeled 4, in the total for four or more, or in both?",
           options: [
             {
               id: "bar",
@@ -123,7 +123,7 @@ export const streaksLesson: Lesson = {
               label: "In the total for four or more only.",
               correct: true,
               feedback:
-                "The longest streak was exactly six, so the trial goes in the bar labeled 6. Six clears the threshold of four.",
+                "The bar labeled 6 counts this trial. It also contributes to the total for four or more.",
             },
             {
               id: "both",
@@ -162,7 +162,7 @@ export const streaksLesson: Lesson = {
               label: "There are many places for a streak to start.",
               correct: true,
               feedback:
-                "Five heads in the first five flips requires one exact sequence. When you search all 30 flips, a run can start in many places and either side can repeat.",
+                "Even if the first five flips don’t all come up heads, you might still find five heads in a row later on.",
             },
             {
               id: "even-out",
@@ -175,7 +175,7 @@ export const streaksLesson: Lesson = {
             },
             {
               id: "rare",
-              label: "Long streaks are a sign that the coin is biased.",
+              label: "A long streak means the coin favors one side.",
               correct: false,
               misconception: "streaks-are-rare",
               feedback:
@@ -202,7 +202,7 @@ export const streaksLesson: Lesson = {
               label: "In 10 flips.",
               correct: false,
               feedback:
-                "If you miss the streak in the first 10 flips, the next 20 give you more chances to find it.",
+                "Imagine keeping the first 10 flips and adding 20 more. A streak you already found still counts, and you have more chances to find one.",
             },
             {
               id: "same",
@@ -271,12 +271,12 @@ export const streaksLesson: Lesson = {
         type: "choice",
         config: {
           label:
-            "A product’s daily sales have risen five days in a row. What does that streak alone tell you about tomorrow?",
+            "A shop sold more coffee each day for five days. What can you conclude about tomorrow’s sales from that streak alone?",
           options: [
             {
               id: "rise",
               label:
-                "The five increases make another rise more likely even without knowing what drove them.",
+                "Another increase is more likely because sales have been rising.",
               correct: false,
               feedback:
                 "A promotion, a weekend or plain chance could produce a run. To make a forecast, look for what drove the sales.",
@@ -287,7 +287,7 @@ export const streaksLesson: Lesson = {
               correct: false,
               misconception: "gamblers-fallacy",
               feedback:
-                "A trend can continue or end. A record of five increases leaves both possibilities open.",
+                "A run of increases doesn’t make a drop due. A promotion could keep sales rising for several days.",
             },
             {
               id: "unknown",
@@ -302,7 +302,7 @@ export const streaksLesson: Lesson = {
     },
   ],
   recap: [
-    `About ${chanceOfFour} out of 100 batches of 30 fair flips have a streak of four or more.`,
+    `In about ${chanceOfFour} out of 100 sequences of 30 fair flips, the same side comes up at least four times in a row.`,
     "The next fair flip still has a 50% chance of heads, however long the streak so far.",
     "When a streak seems to predict what comes next, ask what would link one outcome to the next.",
   ],

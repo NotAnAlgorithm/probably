@@ -11,11 +11,11 @@ export const authoredStreakRounds: SpotConfig["rounds"] = [
   {
     fake: "THTTHHHTTHHTTHTHTHTHTHHTTHHTHT",
     explanation:
-      "The made-up sequence got to three heads early, then switched sides often. It had 20 switches in all.",
+      "The made-up sequence has three heads in a row near the start and switches sides 20 times in all.",
   },
   {
     fake: "HTTTTTTHHHTHTHTTHTHHTHTHTHHTHT",
     explanation:
-      "This time the author deliberately included six tails. A long streak is a clue, but either process can produce one.",
+      "This time we put six tails in a row in the made-up sequence. The longest streak alone can’t tell you how a sequence was made.",
   },
 ];
