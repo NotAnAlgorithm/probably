@@ -111,6 +111,32 @@ export function PrevalenceExplorer({
     <div className={widgetStyles.stack}>
       {!finished && (
         <div ref={controls} className={styles.controls}>
+          <p>
+            The base rate is how common the condition is before testing. The
+            crowd rounds to whole people.
+          </p>
+          <div>
+            {[...new Set([1000, 100, 20, config.predictAt, 2])]
+              .filter((n) => scale.includes(n))
+              .map((n) => (
+                <Button
+                  key={n}
+                  aria-pressed={denominator === n}
+                  onClick={() =>
+                    onChange(
+                      exploreAt(
+                        state,
+                        scale.indexOf(n) * prevalenceStep,
+                        scale,
+                        config.predictAt,
+                      ),
+                    )
+                  }
+                >
+                  {oneIn(n)}
+                </Button>
+              ))}
+          </div>
           <Slider
             label={`How common is ${condition}?`}
             min={0}
@@ -140,7 +166,8 @@ export function PrevalenceExplorer({
       </p>
       {!state.checkedPrediction && (
         <p>
-          Move the slider to {oneIn(config.predictAt)} to check your estimate.
+          Select or move the slider to {oneIn(config.predictAt)} to check your
+          estimate.
         </p>
       )}
       {comparison && (

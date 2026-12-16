@@ -15,6 +15,7 @@ test("includes the endpoints, baseline and exact prediction target in increasing
   expect(stops[0]).toBe(1000);
   expect(stops.at(-1)).toBe(2);
   expect(stops).toContain(100);
+  expect(stops).toContain(20);
   expect(stops).toContain(83);
   expect(denominatorAt(prevalenceScale(5), 85.25)).toBe(5);
   expect(prevalenceScale(999)[0]).toBe(1000);

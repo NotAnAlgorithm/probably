@@ -22,6 +22,7 @@ export function prevalenceScale(predictAt: number) {
     { length: scaleIntervals + 1 },
     (_, index) => 1000 * (2 / 1000) ** (index / scaleIntervals),
   );
+  stops[scalePosition(20)] = 20;
   stops[scalePosition(baseline)] = baseline;
   if (predictAt > 2 && predictAt < 1000) {
     const position = Math.max(
