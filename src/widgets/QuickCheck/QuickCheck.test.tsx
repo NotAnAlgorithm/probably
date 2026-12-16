@@ -40,7 +40,7 @@ test("resumes an unfinished baseline and records answers without giving feedback
   ).toBeDefined();
   expect(
     screen.getByRole<HTMLInputElement>("radio", {
-      name: "The person who draws 100",
+      name: "The person who draws 100 times",
     }).checked,
   ).toBe(true);
   fireEvent.click(screen.getByRole("button", { name: "Finish quick check" }));

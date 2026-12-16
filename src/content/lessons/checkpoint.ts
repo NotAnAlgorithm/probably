@@ -17,7 +17,7 @@ const items: ReviewItem[] = [
     type: "choice",
     pair: "gamblers-fallacy",
     prompt:
-      "A fair spinner with two equal sections, red and blue, has landed on blue four times in a row. What is the chance the next spin is red?",
+      "A fair spinner is half red and half blue. It lands on blue four times in a row. What’s the chance the next spin lands on red?",
     options: [
       { id: "higher", label: "More than 50%" },
       { id: "half", label: "50%" },
@@ -55,7 +55,7 @@ const items: ReviewItem[] = [
     type: "choice",
     pair: "sample-size-ignored",
     prompt:
-      "Half the people in a town take the bus. Two random surveys ask 20 and 200 people, respectively. Which survey is more likely to report that at least 65% take the bus?",
+      "Half the people in a town take the bus. Two surveys pick people at random, one asking 20 people and the other 200. Which survey is more likely to find that at least 65% take the bus?",
     options: [
       { id: "large", label: "The survey of 200 people" },
       { id: "equal", label: "They are equally likely" },
@@ -74,12 +74,12 @@ const items: ReviewItem[] = [
     id: "small-clubs",
     type: "choice",
     prompt:
-      "Several clubs with only a few members show up at both ends of a ranking by the share of members who volunteer. Why might that happen?",
+      "You rank clubs by the percentage of members who volunteer. Why might small clubs appear near both the top and the bottom?",
     options: [
       {
         id: "variability",
         label:
-          "Shares in small clubs can swing more when a few people volunteer.",
+          "A few volunteers can change the percentage more in a small club.",
       },
       {
         id: "high",
@@ -105,7 +105,7 @@ const items: ReviewItem[] = [
     type: "choice",
     pair: "grand-total-denominator",
     prompt:
-      "Twelve damaged packages carried a fragile label. The warehouse shipped 300 packages, including 60 marked fragile. What share of the fragile packages arrive damaged?",
+      "Twelve damaged packages carried a fragile label. The warehouse shipped 300 packages, including 60 marked fragile. What share of the fragile packages arrived damaged?",
     options: [
       { id: "twenty", label: "20%" },
       { id: "four", label: "4%" },
@@ -121,7 +121,7 @@ const items: ReviewItem[] = [
     type: "choice",
     pair: "inverse-conditional",
     prompt:
-      "Of 80 gardeners who grow tomatoes, 50 water every day. Another 10 gardeners who don’t grow tomatoes also water every day. About what share of the daily waterers grow tomatoes?",
+      "Of the 80 gardeners who grow tomatoes, 50 water their gardens every day. Another 10 gardeners water daily but don’t grow tomatoes. Of all the gardeners who water daily, about what percentage grow tomatoes?",
     options: [
       { id: "sixty-three", label: "63%" },
       { id: "eighty-three", label: "83%" },
@@ -156,7 +156,7 @@ const items: ReviewItem[] = [
     id: "two-lakes",
     type: "choice",
     prompt:
-      "The same sensor tests water from two lakes. Pollution is more common in Lake A. The sensor catches the same share of polluted samples and gives false alarms at the same rate in both lakes. Where is a flagged sample more likely to be polluted?",
+      "A sensor tests water from two lakes. Pollution is more common in Lake A. The sensor catches the same share of polluted samples and gives false alarms at the same rate in both lakes. Where is a flagged sample more likely to be polluted?",
     options: [
       { id: "b", label: "Lake B" },
       { id: "a", label: "Lake A" },
@@ -164,7 +164,7 @@ const items: ReviewItem[] = [
     ],
     answer: "a",
     explanation:
-      "When pollution is more common, more of the flagged samples actually contain the pollutant, even with the same sensor.",
+      "The sensor works the same way in both lakes. Because pollution is more common in Lake A, a larger share of its flagged samples contain the pollutant.",
     revisit: {
       slug: "positive-test",
       step: "explore",
@@ -237,7 +237,7 @@ export const checkpointLesson: Lesson = {
   },
   hook: "Try the ideas from the course in eight new situations.",
   intro:
-    "Decide what to count in each situation. Rate the chance your answer is correct, including any counts you enter. You’ll review the answers together after the last question.",
+    "For each question, rate how likely you are to have the whole answer right, including any counts. You’ll review all eight answers at the end.",
   minutes: 10,
   seed,
   misconceptions: [
@@ -265,7 +265,7 @@ export const checkpointLesson: Lesson = {
       id: "calibration",
       phase: "explain",
       kind: "widget",
-      prompt: "How well did your confidence match?",
+      prompt: "How did your confidence compare with your accuracy?",
       stage: false,
       widget: {
         type: "calibration-summary",
@@ -292,6 +292,6 @@ export const checkpointLesson: Lesson = {
   recap: [
     "Name the group first. Then count the outcomes you care about within it.",
     "When a result looks extreme, ask how many observations it came from.",
-    "Compare how sure you felt with what the answer turned out to be.",
+    "Which answer surprised you most? Try explaining it without looking back.",
   ],
 };

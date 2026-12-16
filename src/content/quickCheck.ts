@@ -16,10 +16,10 @@ export const quickCheckItems: CheckItem[] = [
   {
     id: "sample-size-ignored",
     prompt:
-      "A bag is half blue beads and half white beads. One person draws 10 beads and another draws 100, replacing each bead as they go. Who is more likely to draw at least 70% blue?",
+      "A bag holds equal numbers of blue and white beads. One person draws 10 times and another draws 100 times. Each puts the bead back after every draw. Who is more likely to get blue on at least 70% of their draws?",
     options: [
-      { id: "smaller", label: "The person who draws 10" },
-      { id: "larger", label: "The person who draws 100" },
+      { id: "smaller", label: "The person who draws 10 times" },
+      { id: "larger", label: "The person who draws 100 times" },
       { id: "same", label: "Both are equally likely" },
     ],
     answer: "smaller",
@@ -27,7 +27,7 @@ export const quickCheckItems: CheckItem[] = [
   {
     id: "grand-total-denominator",
     prompt:
-      "Of 100 bike riders, 40 wear a helmet. Ten of those 40 rode in the rain. What share of the helmet wearers rode in the rain?",
+      "Of 100 cyclists, 40 wore helmets. Ten of those 40 rode in the rain. What share of the helmet wearers rode in the rain?",
     options: [
       { id: "ten", label: "10%" },
       { id: "forty", label: "40%" },
@@ -62,7 +62,7 @@ export const quickCheckItems: CheckItem[] = [
 export const quickCheckLesson: Lesson = {
   slug: "quick-check",
   title: "Quick check",
-  hook: "Answer five short questions to see how your thinking changes by the end of the course.",
+  hook: "Give your best answer to each question, even if you’re unsure.",
   minutes: 3,
   seed: 29,
   misconceptions: quickCheckItems.map(({ id }) => id),
@@ -72,7 +72,7 @@ export const quickCheckLesson: Lesson = {
       kind: "widget",
       phase: "commit",
       stage: false,
-      prompt: "Five starting questions",
+      prompt: "What do you think?",
       widget: {
         type: "quick-check",
         config: { mode: "pre", items: quickCheckItems },
@@ -81,7 +81,7 @@ export const quickCheckLesson: Lesson = {
   ],
   recap: [
     "Your answers are saved in this browser.",
-    "The checkpoint will ask about the same ideas in new situations.",
-    "You’ll compare your answers after the lessons.",
+    "The checkpoint asks about the same ideas in new situations.",
+    "Use this browser for the checkpoint to compare your answers.",
   ],
 };
