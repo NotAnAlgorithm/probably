@@ -79,101 +79,97 @@ export function ChoiceQuestion({
     );
   }
 
-  if (
-    config.reasoning &&
-    !config.reasoning.answers[value?.reasoning ?? -1]?.correct
-  )
-    return (
-      <ReasoningQuestion
-        question={config.reasoning}
-        selected={value?.reasoning}
-        onSelect={(reasoning) => onChange({ reasoning })}
-      />
-    );
   const counts = countStatus(config, value);
   const ready =
     !config.counts || (value?.checked && (deferred || counts.correct));
   return (
     <div className={styles.stack}>
       {config.reasoning && (
-        <p role="status">
-          {config.reasoning.answers[value?.reasoning ?? -1]?.feedback}
-        </p>
+        <ReasoningQuestion
+          question={config.reasoning}
+          selected={value?.reasoning}
+          onSelect={(reasoning) => onChange({ reasoning })}
+        />
       )}
-      {config.counts && (
+      {(!config.reasoning ||
+        config.reasoning.answers[value?.reasoning ?? -1]?.correct) && (
         <>
-          <p>{config.label}</p>
-          <p>Enter whole numbers for each count.</p>
-          {config.counts.map((field, index) => (
-            <label key={field.label} className={choiceStyles.count}>
-              {field.label}
-              <input
-                type="text"
-                inputMode="numeric"
-                value={counts.entries[index]}
-                onChange={(event) => {
-                  const entries = [...counts.entries];
-                  entries[index] = event.currentTarget.value;
-                  onChange({
-                    entries,
-                    checked: false,
-                    reasoning: value?.reasoning,
-                  });
-                }}
-              />
-            </label>
-          ))}
-          {!ready && (
-            <Button
-              disabled={!counts.filled}
-              onClick={() => onChange({ ...value, checked: true })}
-            >
-              {deferred ? "Use these counts" : "Check counts"}
-            </Button>
-          )}
-          <div role="status">
-            {value?.checked &&
-              !deferred &&
-              !counts.correct &&
-              config.counts.map(
-                (field, i) =>
-                  Number(counts.entries[i]) !== field.expected && (
-                    <p key={field.label}>
-                      {field.hint ?? "Check the count for " + field.label}
-                    </p>
-                  ),
+          {config.counts && (
+            <>
+              <p>{config.label}</p>
+              <p>Enter whole numbers for each count.</p>
+              {config.counts.map((field, index) => (
+                <label key={field.label} className={choiceStyles.count}>
+                  {field.label}
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    value={counts.entries[index]}
+                    onChange={(event) => {
+                      const entries = [...counts.entries];
+                      entries[index] = event.currentTarget.value;
+                      onChange({
+                        entries,
+                        checked: false,
+                        reasoning: value?.reasoning,
+                      });
+                    }}
+                  />
+                </label>
+              ))}
+              {!ready && (
+                <Button
+                  disabled={!counts.filled}
+                  onClick={() => onChange({ ...value, checked: true })}
+                >
+                  {deferred ? "Use these counts" : "Check counts"}
+                </Button>
               )}
-          </div>
-        </>
-      )}
-      {ready && (
-        <>
-          <SegmentedControl
-            label={
-              config.counts
-                ? "Which percentage follows from your counts?"
-                : config.label
-            }
-            options={config.options.map(({ id, label }) => ({
-              value: id,
-              label,
-            }))}
-            value={value?.option}
-            onChange={(option) => onChange({ ...value, option })}
-            stacked
-          />
-          {config.requireConfidence && (
-            <ConfidencePicker
-              value={value?.confidence}
-              onChange={(confidence) => onChange({ ...value, confidence })}
-            />
+              <div role="status">
+                {value?.checked &&
+                  !deferred &&
+                  !counts.correct &&
+                  config.counts.map(
+                    (field, i) =>
+                      Number(counts.entries[i]) !== field.expected && (
+                        <p key={field.label}>
+                          {field.hint ?? "Check the count for " + field.label}
+                        </p>
+                      ),
+                  )}
+              </div>
+            </>
           )}
-          <Button
-            disabled={!submission}
-            onClick={() => submission && onComplete(submission)}
-          >
-            {deferred ? "Lock in my answer" : "Check my answer"}
-          </Button>
+          {ready && (
+            <>
+              <SegmentedControl
+                label={
+                  config.counts
+                    ? "Which percentage follows from your counts?"
+                    : config.label
+                }
+                options={config.options.map(({ id, label }) => ({
+                  value: id,
+                  label,
+                }))}
+                value={value?.option}
+                onChange={(option) => onChange({ ...value, option })}
+                stacked
+              />
+              {config.requireConfidence && (
+                <ConfidencePicker
+                  value={value?.confidence}
+                  onChange={(confidence) => onChange({ ...value, confidence })}
+                />
+              )}
+              <Button
+                disabled={!submission}
+                onClick={() => submission && onComplete(submission)}
+              >
+                {deferred ? "Lock in my answer" : "Check my answer"}
+              </Button>
+            </>
+          )}
         </>
       )}
     </div>

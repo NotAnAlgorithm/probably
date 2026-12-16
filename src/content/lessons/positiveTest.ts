@@ -56,6 +56,13 @@ const workplaceQuestion: Choice = {
         "The positive results include 19 workers who use the drug and 49 who don’t.",
     },
     {
+      id: "complement",
+      label: "72%",
+      correct: false,
+      feedback:
+        "Of the 68 positive results, 49 were false alarms. The question asks about the other 19 workers.",
+    },
+    {
       id: "two",
       label: "2%",
       correct: false,
