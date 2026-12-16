@@ -283,3 +283,29 @@ test("entering a fresh lesson from the scrolled list keeps the setup in view", a
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
   await expect(page.getByText(/One hospital has 10 births/)).toBeInViewport();
 });
+
+test("the quick check comes first and starting directly remains optional", async ({
+  page,
+}, info) => {
+  await page.goto("./");
+  const actions = page.getByRole("navigation", { name: "Course actions" });
+  const check = actions.getByRole("link", { name: "Take the quick check" });
+  const start = actions.getByRole("link", { name: "Start the course" });
+  await expect(check).toHaveAttribute("href", /#\/check$/);
+  await expect(start).toBeInViewport();
+  const left = await check.boundingBox();
+  const right = await start.boundingBox();
+  if (info.project.name === "desktop") expect(left!.x).toBeLessThan(right!.x);
+  else expect(left!.y).toBeLessThan(right!.y);
+  await page.keyboard.press("Tab");
+  await expect(check).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(start).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#\/learn\/streaks$/);
+  await button(page, "Heads");
+  await page.getByRole("link", { name: "Probably", exact: true }).click();
+  await expect(
+    actions.getByRole("link", { name: "Continue learning" }),
+  ).toHaveAttribute("href", /#\/learn\/streaks$/);
+});
