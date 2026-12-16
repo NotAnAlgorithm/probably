@@ -66,6 +66,13 @@ const lesson: Lesson = {
     "Explain the difference.",
   ],
 };
+test("fresh lessons start at the heading even from a scrolled course list", () => {
+  render(<LessonPlayer lesson={lesson} />);
+  expect(document.activeElement).toBe(
+    screen.getByRole("heading", { level: 1 }),
+  );
+  expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "instant" });
+});
 const key = "pl:v1:engine-test";
 const button = (name: string) =>
   screen.getByRole<HTMLButtonElement>("button", { name });

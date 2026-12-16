@@ -50,7 +50,7 @@ export function LessonPlayer({
   const focus = useRef<{ id: string; animate: boolean } | undefined>(
     canRevisit || (active > 0 && !finished)
       ? { id: target(canRevisit ? requested : active), animate: false }
-      : undefined,
+      : { id: heading, animate: false },
   );
   const progressBar = useRef<HTMLDivElement>(null);
   const visible = lesson.steps.slice(0, active + 1);
@@ -73,7 +73,12 @@ export function LessonPlayer({
     element.focus({ preventScroll: true });
     window.scrollTo({
       top:
-        window.scrollY + element.getBoundingClientRect().top - barHeight - gap,
+        id === heading
+          ? 0
+          : window.scrollY +
+            element.getBoundingClientRect().top -
+            barHeight -
+            gap,
       behavior: animate && !reducedMotion ? "smooth" : "instant",
     });
   }
@@ -101,6 +106,11 @@ export function LessonPlayer({
           </p>
         )}
       </div>
+      {requested >= 0 && !canRevisit && (
+        <p role="status">
+          This review comes later in the lesson. Continue from here to reach it.
+        </p>
+      )}
       <p>{lesson.hook}</p>
       {lesson.intro && <p>{lesson.intro}</p>}
       {visible.map((step, index) => {

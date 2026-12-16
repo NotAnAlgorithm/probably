@@ -1,12 +1,20 @@
+import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router";
 import { courseOutline } from "../content/courseOutline";
 import { PositiveTestPreview } from "./PositiveTestPreview";
 import styles from "./Home.module.css";
 
 export function Home() {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }, []);
   return (
     <>
-      <h1>Thinking in chances</h1>
+      <h1 ref={heading} tabIndex={-1}>
+        Thinking in chances
+      </h1>
       <PositiveTestPreview />
       <section className={styles.course} aria-labelledby="course-title">
         <h2 id="course-title">The course</h2>
