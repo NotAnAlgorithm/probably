@@ -17,23 +17,23 @@ const attributes = {
 };
 
 const prediction: Choice = {
-  label: "Which share is higher?",
+  label: "Which share was higher?",
   requireConfidence: true,
   options: [
     {
       id: "fever-among-flu",
-      label: "The share of flu patients who have a fever",
+      label: "The share of flu patients who had a fever was higher.",
       correct: true,
     },
     {
       id: "flu-among-fever",
-      label: "The share of fever patients who have flu",
+      label: "The share of fever patients who had flu was higher.",
       correct: false,
       misconception: "inverse-conditional",
     },
     {
       id: "same",
-      label: "The shares are the same",
+      label: "The shares were the same.",
       correct: false,
       feedback: "The two groups are different sizes.",
     },
@@ -94,7 +94,7 @@ export const outOfWhomLesson: Lesson = {
       id: "reconcile",
       phase: "reconcile",
       kind: "widget",
-      prompt: "Compare the two shares",
+      prompt: "Which share was higher?",
       stage: false,
       widget: {
         type: "reveal-compare",
