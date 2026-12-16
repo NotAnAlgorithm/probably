@@ -97,7 +97,7 @@ export function SampleExplorer({
 
   useLayoutEffect(() => {
     if (exploring && focusSlider.current) {
-      controls.current?.querySelector("input")?.focus();
+      controls.current?.querySelector<HTMLElement>("input, button")?.focus();
       focusSlider.current = false;
     }
   }, [exploring]);
@@ -181,17 +181,28 @@ export function SampleExplorer({
         <>
           {!finished && (
             <div ref={controls} className={widgetStyles.stretch}>
-              <Slider
-                label={slider.label}
-                min={slider.min}
-                max={slider.max}
-                step={1}
-                unit=""
-                value={size}
-                onChange={(next) =>
-                  onChange(moveSampleSize(exploring, next, start))
-                }
-              />
+              {slider.sizes?.map((n) => (
+                <Button
+                  key={n}
+                  aria-pressed={size === n}
+                  onClick={() => onChange(moveSampleSize(exploring, n, start))}
+                >
+                  {n}
+                </Button>
+              ))}
+              {(!slider.sizes || exploring.checked) && (
+                <Slider
+                  label={slider.label}
+                  min={slider.min}
+                  max={slider.max}
+                  step={1}
+                  unit=""
+                  value={size}
+                  onChange={(next) =>
+                    onChange(moveSampleSize(exploring, next, start))
+                  }
+                />
+              )}
             </div>
           )}
           <p>Your prediction: {prediction?.label.toLowerCase()}.</p>
@@ -311,7 +322,23 @@ export function SampleExplorer({
           );
         })}
       </div>
-      {slider && exploring?.checked && <p>{slider.explanation}</p>}
+      {slider && exploring?.checked && (
+        <p>
+          {exploring.prediction === "narrower"
+            ? "You predicted the narrowing."
+            : "The overall spread gets narrower."}{" "}
+          <span>{slider.explanation}</span>
+        </p>
+      )}
+      {buildYear && daysShown === days && (
+        <p>
+          In this simulated year, days above {cutoff} totaled{" "}
+          {panels
+            .map(({ label }, i) => label.toLowerCase() + " " + plots[i].above)
+            .join(", ")}
+          . Another year can give different counts.
+        </p>
+      )}
       {!finished && (
         <Button
           disabled={Boolean(

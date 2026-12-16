@@ -78,7 +78,7 @@ export const smallSamplesLesson: Lesson = {
               [50, 51],
             ],
             explanation:
-              "One birth moves the smaller hospital’s result by ten times as much. To reach 70%, it takes 2 more boys than half at the small hospital and 20 more than half at the large one. Now see how often random days wander away from 50%.",
+              "One birth moves the smaller group by ten times as much. Six out of ten is exactly 60%, so the first day above the cutoff needs 7 boys here or 61 at the larger hospital.",
           },
         },
       },
@@ -104,7 +104,7 @@ export const smallSamplesLesson: Lesson = {
             {
               option: "larger",
               misconception: "sample-size-ignored",
-              message: `The question is about the share of births each day, so the total number of boys across the year is a different count. ${longRun}`,
+              message: `The larger hospital usually records more boys in total, but a single birth moves its daily percentage much less. ${longRun}`,
             },
             {
               option: "same",
@@ -131,10 +131,11 @@ export const smallSamplesLesson: Lesson = {
             min: 5,
             max: 500,
             label: "Births per day",
+            sizes: [10, 50, 100, 500],
             prompt:
               "As the number of births rises, what happens to the spread of the daily percentages?",
             explanation:
-              "Compare how many days land within 5 percentage points of 50%. Each birth has the same chance in both plots, but one birth moves the daily percentage less when the group is larger.",
+              "Daily shares cluster closer to half in much larger groups. Nearby sizes can jump around because the number of boys must be whole and each simulated year varies.",
           },
         },
       },

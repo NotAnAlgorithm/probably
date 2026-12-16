@@ -30,6 +30,7 @@ export const sampleExplorerSchema = z
       .optional(),
     slider: z
       .object({
+        sizes: z.array(sampleSize).min(2).optional(),
         min: sampleSize,
         max: sampleSize,
         label: text,
